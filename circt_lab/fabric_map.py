@@ -1059,6 +1059,16 @@ def pack(arch, fields, tiles, wnet):
                 bits |= word << (cell * lay['cell_bits'] + lay['track_lsb'] + sl['lsb'] + sl['bits'] * s)
     for key, v in fields.items():
         cell, what, ctx = key[:3]
+        if hasattr(arch, 'pack_field'):
+            # group switches: the layout places its own selectors
+            if what == 'trans':
+                if v != ((0, 0), (0, 0)):
+                    raise MapError('rules', 'group switches have no transition rows')
+                continue
+            f = arch.pack_field(key, v)
+            if f is not None:
+                bits |= f[1] << f[0]
+            continue
         if ctx and arch.kind(cell) == 'logic':
             continue           # one context: contexts 1-3's bits are the LUT field
         if ctx and split and what != 'trans':
@@ -1099,7 +1109,11 @@ def check(contract, nl, prob, bits):
     and, in every combination of FSM states, compare what each sink and
     transition row reads with the source's meaning. Unused sinks must read
     constant 0. Returns a list of problems."""
-    sim = ConfigSim(contract, bits)
+    if contract['layout'].get('group'):
+        from fabric_group import GroupSim
+        sim = GroupSim(contract, bits)
+    else:
+        sim = ConfigSim(contract, bits)
     fsms = [b for b, v in nl.blocks.items() if v['kind'] == 'fsm']
     fcell = {b: prob.fsm_cell[b] for b in fsms}
     problems = []
@@ -1178,11 +1192,20 @@ def candidates(pl, seeds, moves, samples):
         yield binding, wl, 'sampled'
 
 
+def make_arch(contract):
+    """The routing graph of a contract: one switch per cell (RRG) or one
+    per group of cells (fabric_group.GroupRRG, layout['group'])."""
+    if contract['layout'].get('group'):
+        from fabric_group import GroupRRG
+        return GroupRRG(contract)
+    return RRG(contract)
+
+
 def compile_designs(contract, designs, seeds=20, moves=4000, samples=3000, tries=400):
     """Place, route, emit and check. Returns a result dict; raises MapError
     with its failure class (resources and rules are proven by the source
     and the contract; routing failures here are heuristic)."""
-    arch = RRG(contract)
+    arch = make_arch(contract)
     nl = Netlist(designs)
     slots = contract['layout'].get('dyn_slots')
     if slots:

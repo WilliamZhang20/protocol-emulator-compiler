@@ -185,13 +185,15 @@ ACTOR = {'states': 4, 'rows': 2, 'inputs': 8, 'outputs': 4, 'row_lsb': 0, 'row_b
 
 
 def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0, ctx_tracks=0b1111, actor=False,
-                  merged_tc=False):
+                  merged_tc=False, group=None):
     """kinds: list of kind names, row-major; contexts: list of 1 or 4;
     dyn_slots: 0 (every selector per context) or D dynamic slots per
     contexted cell (SLOT); actor: logic cells also offer the control-actor
     mode (ACTOR; eight sinks, LUTs still read six); merged_tc: every timer
     cell is the merged timer/counter PE (ACTOR_FABRIC.md A3: grid_timer
-    mode bit 2), so timers and counters share one pool."""
+    mode bit 2), so timers and counters share one pool; group: one switch
+    per block of cells instead of one per cell, {'w', 'h', 'T', 'split'}
+    (fabric_group.py; static switches only)."""
     if len(kinds) != rows * cols or len(contexts) != rows * cols:
         raise ValueError('one kind and one context count per cell')
     if kinds[word_port] != 'crc':
@@ -212,6 +214,10 @@ def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0
         if 'counter' in kinds:
             raise ValueError('merged_tc: counters live in timer cells; no counter cells')
         layout = dict(layout, merged_tc=True)
+    if group:
+        if any(c != 1 for c in contexts) or dyn_slots:
+            raise ValueError('group switches are static (one context)')
+        layout = dict(layout, group=dict(group))
     if actor:
         layout = dict(layout, actor=ACTOR)
         kinds_ = dict(KINDS, logic=dict(KINDS['logic'], sinks=[f's{k}' for k in range(ACTOR['inputs'])],
@@ -245,6 +251,13 @@ def verilog_params(contract):
         p['CTX_TRACKS'] = f"4'd{contract['layout']['ctx_tracks']}"
     if contract['layout'].get('actor'):
         p['ACTOR'] = 1
+    g = contract['layout'].get('group')
+    if g:
+        if (g['w'], g['h']) != (2, 2):
+            raise ValueError('the RTL builds 2 x 2 groups only (mesh.v GROUP)')
+        p['GROUP'] = 1
+        p['GT'] = g['T']
+        p['GSPLIT'] = g['split']
     return p
 
 
@@ -521,7 +534,14 @@ def logic_meshes():
             # switch-only: every program maps with any one of the six
             # removed).
             make_contract(3, 5, ['none'] + [T if k == K else k for k in k35][1:], [1] * 15, 6, 'mesh_3x5_A3B',
-                          actor=True, merged_tc=True)]
+                          actor=True, merged_tc=True),
+            # A3B with one switch per 2 x 2 group of cells (3 wires each way
+            # between neighbouring groups, the turn rule split at track 1)
+            # and the second CRC (cell 8, unused by every program) switch-only
+            # (circt_lab/switch_study/README.md).
+            make_contract(3, 5, ['none'] + [T if k == K else k for k in k35][1:8] + ['none'] +
+                          [T if k == K else k for k in k35][9:], [1] * 15, 6, 'mesh_3x5_A3G',
+                          actor=True, merged_tc=True, group={'w': 2, 'h': 2, 'T': 3, 'split': 1})]
 
 
 if __name__ == '__main__':
