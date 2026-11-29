@@ -216,6 +216,54 @@ Findings:
   coded transmitter and a coded receiver on one chip would need a second
   (not yet measured).
 
+## Family 5: I2C handshakes (`handshake_family.py`, peers `i2c_controller`, `i2c_target`)
+
+Open-drain SCL and SDA, both roles.
+
+**Target** (a random 7-bit address, exact or an aligned range of 2 or 4
+via the address mask, at the reference controller's random half period and
+SDA hold; scripts of writes, reads, register reads with a repeated START,
+and another address followed by a recovery transaction): **13/14 pass** on
+A3G. It uses all 3 logic cells and both shifters, and no timers.
+The failure is timing with a measured bound: the target changes SDA about
+5 clocks after the SCL fall it sees (3 through the pad, then its machine and
+the pad out). At half 5 that lands in the high phase (the referee: SDA
+changed while SCL was high), so **half >= 6 clocks** (about 4.2 MHz SCL at
+50 MHz). That is far inside I2C's data valid times (Fm+ allows 450 ns; this
+takes about 100 ns).
+
+**Controller** (a random SCL half period, register reads and NACKs against
+the reference target, which can stretch SCL after each acknowledge). There
+are three forms of the same bus behaviour:
+
+| form | outcome | gap |
+|---|---|---|
+| `helpers` (as `examples/i2c.spt` is written) | 6/6 refused | mapping: helper functions are not inlined (L3) |
+| `inline` (helpers written out) | 4/4 refused | mapping: a host step after the transaction started (a call is one transaction); before that, a run-time `repeat count - 1`, and the language forbids a function deciding on its own arguments |
+| `split` (one exported call per bus operation, sequenced by the host) | 6/6 pass (half 8–50, stretching up to 300 cycles) | none |
+
+So the hardware runs I2C controllers. The remaining gap is a compiler
+transformation: split a compound function at its quiescent points (after a
+`wait X.done` with every timer stopped and the pins static). The host may
+pause there, because the controller owns SCL and holds it low between
+operations. That is the "host-sequenced where pauses are safe" case of
+function calls.
+
+Found and fixed on the way:
+
+- **Silent miscompile:** a `load` into a frame of more than 8 data bits was
+  cut to 8 bits (mesh.v's holding register is one byte). A 9-bit word
+  (address and acknowledge) lost its top bit, and the generated tests with
+  addresses below 0x40 passed by luck. The lowering now refuses such a load
+  (hardware: a loaded value is one byte), checked against every frame the
+  shifter can have at that call.
+- **Timer `hold` lowered** (clock stretching): grid_timer mode 0 pauses
+  while `aux` is high. The language's hold (the legacy timer's) freezes only
+  while the level is high, so aux = `out && hold`; on a pulse timer, `idle`
+  sets the resting level the hold reads.
+- **Constant bit lists** in `load([0, 0, 1])` become the word the frame's
+  order sends first bit first.
+
 ## Spare capacity so far
 
 | family | shifter | timer | logic | crc | tracks |
@@ -223,6 +271,8 @@ Findings:
 | async serial (16) | 2/2 | 2/5 | 0/3 | 0/1 | 7 |
 | SPI controller (10) | 1/2 | 3/5 | 1/3 (3–4 LUTs) | 0/1 | 11–13 |
 | coded frames (16) | 1/2 | 1/5 | 0/3 | 1/1 | — |
+| I2C target (14) | 2/2 | 0/5 | 3/3 (6 LUTs) | 0/1 | 23 |
+| I2C controller, split (6) | 2/2 | 2/5 | 2/3 (7 LUTs) | 0/1 | 16 |
 
 The blank positions (cells 0 and 8, `NONE`) are where added elements go.
 The first candidate the matrix points to is a **third shifter**, because
@@ -234,7 +284,7 @@ are next.
 
 - **Line-coded receivers:** decode, unstuff and check the CRC residue on
   the chip.
-- **Handshakes:** I2C-like open drain, with an ACK turnaround and clock
-  stretching.
+- **Compound host functions:** split at quiescent points in the compiler,
+  then rerun the `helpers` and `inline` controller forms.
 - **Peer options for the physical layer:** baud drift ±2%, device
   clock-to-out, host delay.

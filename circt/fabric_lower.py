@@ -680,6 +680,46 @@ class Lowering:
         return spec
 
     # ---- exported functions (L3): host plans
+    def wire_bits(self, obj, lst, where):
+        """A list of constant bits, first sent first, as the word the shifter
+        loads under its current frame order (the last `.set`, else declared)."""
+        bits = [_int(v, self.env) for v in lst['values']]
+        if any(b not in (0, 1) for b in bits):
+            raise LowerError('compiler', f'{where}: a bit list holds 0 and 1 only')
+        if obj in self.plan_msb:
+            msb = self.plan_msb[obj]
+        else:
+            orders = {m for m, _ in self.possible_frames(obj)}
+            if len(orders) > 1:
+                raise LowerError('compiler', f'{where}: the frame order here depends on an earlier call; '
+                                 f'`.set` the frame in this function')
+            msb = orders.pop()
+        order = reversed(bits) if msb else bits
+        return sum(b << i for i, b in enumerate(order))
+
+    def possible_frames(self, obj):
+        """(msb_first, data bits) of every frame shifter `obj` can have at a
+        call's start: its declared frame and each `.set` frame of any call."""
+        declared = {f['name']: f['value'] for f in self.res[obj]['fields']}
+        out = set()
+        def add(fields):
+            fr = self.frame(obj, {**declared, **fields})
+            out.add((bool(fr.get('msb_first')), fr['length_minus_1'] + 1))
+        add({})
+        def walk(body):
+            for st in body:
+                if st.get('op') == 'set' and st['target'].get('kind') == 'name' and st['target'].get('name') == obj:
+                    fields = {f['name']: f['value'] for f in st['fields'] if f['name'] in ('frame', 'msb_first')}
+                    if fields:
+                        add(fields)
+                for k in ('body', 'then', 'else'):
+                    if isinstance(st.get(k), list):
+                        walk(st[k])
+        for fn in self.items:
+            if fn['kind'] == 'function':
+                walk(fn['body'])
+        return out
+
     def host_expr(self, e, params):
         k = e['kind']
         if k in ('integer', 'quantity') or (k == 'name' and e['name'] in self.env):
@@ -1230,6 +1270,8 @@ class Lowering:
         if self.logic:
             self.drive_flags()
         self.fn_modes, self.fn_runs, self.loaded = {}, {}, set()
+        self.plan_msb = {}          # shifter -> msb_first of its frame at this point of a plan
+        self.plan_len = {}          # shifter -> data bits of its frame at this point of a plan
         # Output pins a call releases and drives again are bidirectional: the
         # pad's level (driven or not) is an input, as on every io cell.
         self.bidirectional = {e['callee']['object']['name'] for fn in self.items if fn['kind'] == 'function'
@@ -1246,6 +1288,7 @@ class Lowering:
             if not fn.get('exported'):
                 raise LowerError('compiler', f'function {name}: helper functions (inlining) are not lowered yet (L3)')
             params = {p: t for p, t in fn['params']}
+            self.plan_msb, self.plan_len = {}, {}
             plan = {'args': {}, 'steps': [{'op': 'clear'}]}
             ret = fn.get('returns')
             rx = ret.get('via') if ret else None
@@ -1337,8 +1380,10 @@ class Lowering:
                         mode[('sample', x)] = v          # a route: selected by the mode machine
                     if fields:                           # tile registers: a parameter write into the idle tile
                         declared = {f['name']: f['value'] for f in self.res[x]['fields']}
-                        word = _field_word(self.registers['shifter']['frame'],
-                                           self.frame(x, {**declared, **fields}))
+                        fr = self.frame(x, {**declared, **fields})
+                        self.plan_msb[x] = bool(fr.get('msb_first'))
+                        self.plan_len[x] = fr['length_minus_1'] + 1
+                        word = _field_word(self.registers['shifter']['frame'], fr)
                         plan['steps'].append({'op': 'param', 'tile': x, 'reg': 'frame', 'value': word})
                         self.param_tiles.add(x)
                     changed.add(x)
@@ -1378,8 +1423,19 @@ class Lowering:
                         before_fire(f'`{obj}.load`')
                         self.loaded.add(obj)
                         self.param_tiles.add(obj)
-                        plan['steps'].append({'op': 'param', 'tile': obj, 'reg': 'load',
-                                              'value': self.host_expr(e['args'][0]['value'], params)})
+                        arg = e['args'][0]['value']
+                        n = self.plan_len.get(obj) or max(l for _, l in self.possible_frames(obj))
+                        if n > 8:
+                            # mesh.v: the loaded value is a one-byte holding register
+                            # (the held-out handshake matrix found 9 bits cut to 8).
+                            raise LowerError('hardware', f'{name}: `{obj}.load` into a frame of {n} data bits; '
+                                             'a loaded value is one byte')
+                        if arg['kind'] == 'list':
+                            # Constant bits in wire order: the word the frame's order sends that way.
+                            value = self.wire_bits(obj, arg, f'{name}: {obj}.load')
+                        else:
+                            value = self.host_expr(arg, params)
+                        plan['steps'].append({'op': 'param', 'tile': obj, 'reg': 'load', 'value': value})
                         changed.add(obj)
                         continue
                     if obj in self.res and self.res[obj]['resource_kind'] == 'shifter' and meth == 'send' \
@@ -1832,6 +1888,17 @@ class Lowering:
             raise LowerError('compiler', f'not lowered yet: {", ".join(kinds)} (L3/L4)')
         return design
 
+    def reads_field(self, obj, field):
+        """True if any expression of the program reads `obj.field`."""
+        def walk(x):
+            if isinstance(x, dict):
+                if x.get('kind') == 'field' and x.get('field') == field and \
+                        x.get('object', {}).get('kind') == 'name' and x['object'].get('name') == obj:
+                    return True
+                return any(walk(v) for v in x.values())
+            return isinstance(x, list) and any(walk(v) for v in x)
+        return walk(self.items)
+
     def timer(self, name, r, f, ports, connect):
         timing = dict(r['timings'])
         spec = {'kind': 'timer'}
@@ -1844,7 +1911,11 @@ class Lowering:
         if 'period' not in spec:
             raise LowerError('compiler', f'{name}: no `every`')
         spec.setdefault('first', spec['period'])
-        if 'idle' in f and f['idle'] is not None and _int(f['idle'], self.env) != 0:
+        pulse = 'pulse' in f and (f['pulse'] is None or _int(f['pulse'], self.env) != 0)
+        idle = 1 if 'idle' in f and f['idle'] is not None and _int(f['idle'], self.env) != 0 else 0
+        if pulse and 'idle' in f and self.reads_field(name, 'out'):
+            raise LowerError('compiler', f'{name}: a pulse timer\'s level is read; `idle` is not lowered')
+        if idle and not pulse:
             # grid_timer's level idles at 0 (stop clears it): refuse rather
             # than drop the field (the held-out SPI matrix found it dropped).
             raise LowerError('compiler', f'{name}: `idle: 1` is not lowered (the timer level idles at 0); '
@@ -1862,7 +1933,24 @@ class Lowering:
             # corrected `first` (pin_reference sets it).
             connect[f'{name}.aux'] = self.signal(ports['timer.resync'])
             spec['mode'] = 3
-        extra = set(ports) - {'timer.start', 'timer.stop', 'timer.resync'}
+        if 'timer.hold' in ports:
+            # The language's hold (the legacy timer's): freeze while the
+            # level is high and the hold condition holds, so a controller
+            # whose own low drive reads back as `!scl` does not freeze, and
+            # a device holding the line low stretches the high phase.
+            # grid_timer mode 0 pauses while aux is high: aux = out && hold.
+            if 'timer.resync' in ports:
+                raise LowerError('hardware', f'{name}: hold and resync share the timer\'s aux input')
+            # A pulse timer's legacy level rests at idle: idle 1 always
+            # holds, idle 0 never does.
+            c = ports['timer.hold']
+            if pulse and not idle:
+                raise LowerError('compiler', f'{name}: hold on a pulse timer idling at 0 never applies')
+            gated = c['expression'] if pulse else \
+                {'kind': 'binary', 'op': '&&', 'left': c['expression'],
+                 'right': {'kind': 'field', 'object': {'kind': 'name', 'name': name}, 'field': 'out'}}
+            connect[f'{name}.aux'] = self.signal(dict(c, expression=gated))
+        extra = set(ports) - {'timer.start', 'timer.stop', 'timer.resync', 'timer.hold'}
         if extra:
             raise LowerError('compiler', f'{name}: inputs {sorted(extra)} not lowered yet')
         return spec
