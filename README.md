@@ -52,6 +52,9 @@ first run fetches the RTL into `~/.cache/spatial`. Options:
 | `SPATIAL_SIM=icarus` or `verilator` | Choose the simulator. Icarus is the default when installed |
 | `SPATIAL_COCOTB_CONFIG=/path/to/cocotb-config` | Use your own cocotb (e.g. OSS CAD Suite's) instead of the uv environment |
 
+With OSS CAD Suite's Icarus on `PATH`, its bundled cocotb is used automatically:
+the suite's simulators set `PYTHONHOME` to its own Python, so only that cocotb can load.
+
 The interactive console (`spatial run` without `--test`) and `--physical-map`
 belong to the legacy backend.
 

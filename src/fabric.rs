@@ -173,6 +173,15 @@ fn simulator_name() -> String {
     }
 }
 
+/// `cocotb-config` beside `tool` when `tool` comes from OSS CAD Suite (its
+/// bin directory also holds the suite's Python, `tabbypy3`).
+fn bundled_cocotb(tool: &str) -> Option<PathBuf> {
+    let path = std::env::var_os("PATH")?;
+    let dir = std::env::split_paths(&path).find(|d| d.join(tool).is_file())?;
+    let config = dir.join("cocotb-config");
+    (config.is_file() && dir.join("tabbypy3").is_file()).then_some(config)
+}
+
 /// One test's outcome at the pins: its name and, if it failed, the first
 /// failure (`line N: message`).
 pub(crate) struct Outcome {
@@ -230,9 +239,16 @@ pub(crate) fn run(
     let log_path = target.join("simulation.log");
     let build = simulator::cache()?.join(format!("fabric-build-{}-{sim}", &RTL_REVISION[..12]));
     status("running at the chip's pins");
-    // SPATIAL_COCOTB_CONFIG: a cocotb installation of the user's own (e.g.
-    // OSS CAD Suite's `cocotb-config`) instead of the locked uv environment.
-    let own = std::env::var_os("SPATIAL_COCOTB_CONFIG");
+    // SPATIAL_COCOTB_CONFIG: a cocotb installation of the user's own instead
+    // of the locked uv environment. OSS CAD Suite's simulators are wrappers
+    // that set PYTHONHOME to the suite's own Python, so with its Icarus only
+    // its bundled cocotb can load: use that one when it is there.
+    let own = std::env::var_os("SPATIAL_COCOTB_CONFIG").or_else(|| {
+        (sim == "icarus")
+            .then(|| bundled_cocotb("iverilog"))
+            .flatten()
+            .map(Into::into)
+    });
     let mut command = match &own {
         Some(_) => Command::new("make"),
         None => {
