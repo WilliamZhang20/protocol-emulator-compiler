@@ -188,12 +188,41 @@ removes the binding limit for 10 of 13 combinations; after it,
 shifters bind (3 > 2), and then a third shifter in blank cell 0 or 8 is
 justified. Order: the transmit path, then the shifter.
 
+## Family 4: line-coded frames with a CRC (`coded_family.py`, peer `coded_device`)
+
+A frame is sync bytes, payload bytes (LSB first) and a CRC tail (the
+complemented register, MSB first), line-coded NRZ, NRZI or Manchester
+(IEEE), with optional bit stuffing after 5 or 6 ones. The peer
+(`test/peers/coded.py` in the RTL repo) is written from the coding
+definitions; its CRC is checked against the published check values
+(CRC-32 0xCBF43926, CRC-16/USB 0xB4C8).
+
+**Result on A3G: 16/16 pass**, covering NRZ/NRZI/Manchester, stuffing 5
+and 6, CRC-5/USB, CRC-8, CRC-16/USB, CRC-16/CCITT and CRC-32, bit times 4–34,
+1–2 sync bytes and 1–6 payload bytes. Use: crc 1/1, shifter 1/2, timer 1/5,
+logic 0/3.
+
+Findings:
+
+- **A silent miscompile, fixed.** The language's CRC `start: ones|zeros`
+  was ignored by `fabric_lower`, which always started at ones. A CRC-8 frame
+  with `start: zeros` compiled and the device rejected every frame at the
+  pins. The lowering now honours `start` and refuses any other value.
+  The committed images are unchanged (coverage counts 27/2/15 as before).
+- **Language:** `check` (the residue) is required even for a
+  transmit-only CRC. The generator computes it; a transmit-only CRC
+  should not need it.
+- Receive-side coded frames are still to do. A3G has one CRC cell, so a
+  coded transmitter and a coded receiver on one chip would need a second
+  (not yet measured).
+
 ## Spare capacity so far
 
 | family | shifter | timer | logic | crc | tracks |
 |---|---|---|---|---|---|
 | async serial (16) | 2/2 | 2/5 | 0/3 | 0/1 | 7 |
 | SPI controller (10) | 1/2 | 3/5 | 1/3 (3–4 LUTs) | 0/1 | 11–13 |
+| coded frames (16) | 1/2 | 1/5 | 0/3 | 1/1 | — |
 
 The blank positions (cells 0 and 8, `NONE`) are where added elements go.
 The first candidate the matrix points to is a **third shifter**, because
@@ -203,11 +232,9 @@ are next.
 
 ## Next families
 
-- **Line-coded packets:** NRZI, Manchester or bit stuffing, with CRC
-  polynomials and widths. Stresses the CRC cell, shifter coders and LUTs.
+- **Line-coded receivers:** decode, unstuff and check the CRC residue on
+  the chip.
 - **Handshakes:** I2C-like open drain, with an ACK turnaround and clock
   stretching.
-- **Combinations:** two protocols on one chip, to measure the binding
-  resource and justify filling the blank cells.
 - **Peer options for the physical layer:** baud drift ±2%, device
   clock-to-out, host delay.

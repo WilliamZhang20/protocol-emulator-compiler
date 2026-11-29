@@ -2002,7 +2002,16 @@ class Lowering:
         spec = {'kind': 'crc', 'width': _int(f['width'], self.env), 'poly': _int(f['poly'], self.env)}
         if 'check' in f:
             spec['check'] = _int(f['check'], self.env)
-        spec['init_ones'] = True if 'init' not in f else bool(_int(f['init'], self.env))
+        # The register's start value: `start: ones | zeros` (the frontend's
+        # field; ones by default). It was ignored, so `start: zeros`
+        # compiled to all ones (the held-out coded-frame matrix found it).
+        start = f.get('start')
+        if start is None:
+            spec['init_ones'] = True
+        elif isinstance(start, dict) and start.get('kind') == 'name' and start.get('name') in ('ones', 'zeros'):
+            spec['init_ones'] = start['name'] == 'ones'
+        else:
+            raise LowerError('compiler', f'{name}: `start` is `ones` or `zeros`')
         if 'link' in f:
             spec['link'] = f['link']['name']
         for key in ('restart', 'crc.restart'):
