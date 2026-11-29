@@ -77,7 +77,7 @@ Rules (L1, L2):
   receive stream falls back to the shifter's direct host port (there is
   one writer); a second transmit stream is refused (one reader).
 """
-import json
+import copy, json
 import subprocess
 from pathlib import Path
 
@@ -122,6 +122,9 @@ def _int(expr, env):
         return int(expr['value'])
     if k == 'name' and expr['name'] in env:
         return env[expr['name']]
+    if k == 'call' and expr['callee'].get('name') == 'len' and len(expr['args']) == 1 \
+            and expr['args'][0]['value']['kind'] == 'list':
+        return len(expr['args'][0]['value']['values'])          # len of a constant list (an inlined argument)
     if k == 'binary' and expr['op'] in ('/', '*', '+', '-', '<<', '>>', '|', '&'):
         a, b = _int(expr['left'], env), _int(expr['right'], env)
         return {'/': lambda: a // b, '*': lambda: a * b, '+': lambda: a + b, '-': lambda: a - b,
@@ -129,10 +132,62 @@ def _int(expr, env):
     raise LowerError('compiler', f'not a constant: {json.dumps(expr)[:120]}')
 
 
+def _substitute(x, binds):
+    """A copy of IR `x` with each name in `binds` replaced by its expression."""
+    if isinstance(x, dict):
+        if x.get('kind') == 'name' and x.get('name') in binds:
+            return copy.deepcopy(binds[x['name']])
+        return {k: _substitute(v, binds) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_substitute(v, binds) for v in x]
+    return x
+
+
+def inline_helpers(items):
+    """Exported functions with every call of a helper (a function that is
+    not exported) replaced by the helper's body, its parameters bound to
+    the call's arguments; the helpers are dropped. Recursion is refused."""
+    helpers = {i['name']: i for i in items if i['kind'] == 'function' and not i.get('exported')}
+
+    def body(stmts, stack):
+        out = []
+        for st in stmts:
+            e = st.get('expression') if st.get('op') == 'evaluate' else None
+            callee = e['callee'].get('name') if e and e['kind'] == 'call' and e['callee'].get('kind') == 'name' else None
+            if callee in helpers:
+                if callee in stack:
+                    raise LowerError('language', f'function {callee} calls itself; recursion has no lowering')
+                fn = helpers[callee]
+                names = [p for p, _ in fn['params']]
+                binds, pos = {}, 0
+                for a in e['args']:
+                    if a['name'] is None:
+                        if pos >= len(names):
+                            raise LowerError('language', f'{callee}: too many arguments')
+                        binds[names[pos]] = a['value']
+                        pos += 1
+                    else:
+                        binds[a['name']] = a['value']
+                missing = set(names) - set(binds)
+                if missing:
+                    raise LowerError('language', f'{callee}: missing arguments {sorted(missing)}')
+                out += body(_substitute(fn['body'], binds), stack | {callee})
+                continue
+            st = dict(st)
+            for k in ('body', 'then', 'else'):
+                if isinstance(st.get(k), list):
+                    st[k] = body(st[k], stack)
+            out.append(st)
+        return out
+
+    return [dict(i, body=body(i['body'], frozenset())) if i['kind'] == 'function' else i
+            for i in items if not (i['kind'] == 'function' and not i.get('exported'))]
+
+
 class Lowering:
     def __init__(self, ir, name, pads):
         self.ir, self.name, self.pads = ir, name, dict(pads)
-        self.items = ir['items']
+        self.items = inline_helpers(ir['items'])
         self.inputs = ir['connections']['inputs']
         self.env, self.lists = {}, {}
         for i in self.items:

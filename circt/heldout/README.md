@@ -238,7 +238,7 @@ are three forms of the same bus behaviour:
 
 | form | outcome | gap |
 |---|---|---|
-| `helpers` (as `examples/i2c.spt` is written) | 6/6 refused | mapping: helper functions are not inlined (L3) |
+| `helpers` (as `examples/i2c.spt` is written) | 6/6 refused | mapping: helper functions were not inlined (L3; now inlined, so it meets the `inline` form's limit) |
 | `inline` (helpers written out) | 4/4 refused | mapping: a host step after the transaction started (a call is one transaction); before that, a run-time `repeat count - 1`, and the language forbids a function deciding on its own arguments |
 | `split` (one exported call per bus operation, sequenced by the host) | 6/6 pass (half 8–50, stretching up to 300 cycles) | none |
 
