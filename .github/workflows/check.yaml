@@ -74,6 +74,9 @@ jobs:
                    examples/usb_device_rx.spt examples/ps2_host.spt examples/swd.spt; do
             target/debug/spatial run --test "$p"
           done
+      - name: Simulation logs
+        if: failure()
+        run: tail -n 80 examples/target/simulation.log || true
       - name: A new project works from an installed binary (fetches the RTL itself)
         env:
           SPATIAL_SIM: icarus

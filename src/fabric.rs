@@ -303,9 +303,13 @@ pub(crate) fn run(
     };
     let found = outcomes(&log, &tests);
     if found.len() < tests.len() {
+        // The simulator's own last words (a build error, a missing tool).
+        let tail: Vec<&str> = log.lines().rev().take(15).collect();
+        let tail: Vec<&str> = tail.into_iter().rev().collect();
         return Err(format!(
-            "the simulation did not report every test; see {}",
-            log_path.display()
+            "the simulation did not report every test; see {}\n{}",
+            log_path.display(),
+            tail.join("\n")
         )
         .into());
     }
