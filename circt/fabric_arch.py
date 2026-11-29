@@ -553,26 +553,32 @@ def logic_meshes():
     # and receive register (mesh_host 0x20-0x25, 0x30+c; RTL
     # experiment/held-status): extra elastic streams through them.
     out[-1]['host'] = {'held_status': True}
+    # A3H: A3G with a shifter in cell 0 and a timer in cell 8, the two
+    # resources the held-out combined protocols run out of first (RTL
+    # experiment/blank-fill).
+    out.append(_blank_fill(out[-1], 'mesh_3x5_A3H', 'shifter', 'timer'))
     return out
+
+
+def _blank_fill(a3g, name, at0, at8):
+    """A3G with its switch-only cells 0 and 8 filled."""
+    kinds = [c['kind'] for c in a3g['cells']]
+    kinds[0], kinds[8] = at0, at8
+    c = make_contract(3, 5, kinds, [1] * 15, 6, name, actor=True, merged_tc=True,
+                      group={'w': 2, 'h': 2, 'T': 3, 'split': 1})
+    c['latency'] = dict(c['latency'], pad_to_sample=PAD_TO_SAMPLE)
+    c['host'] = dict(a3g.get('host', {}))
+    return c
 
 
 def blank_fill_meshes():
     """Candidates that fill A3G's switch-only cells 0 and 8 with the two
     resources the held-out combined-protocol matrix runs out of first (one
     shifter, one timer), in both orders: circt/heldout/README.md, Family 3.
-    Not chips yet: measured by the matrix before any GDS."""
+    A3H (shifter at 0, timer at 8) is also a chip (logic_meshes; RTL
+    experiment/blank-fill); A3Hb is measured only."""
     a3g = next(c for c in logic_meshes() if c['name'] == 'mesh_3x5_A3G')
-    kinds = [c['kind'] for c in a3g['cells']]
-    out = []
-    for name, at0, at8 in (('mesh_3x5_A3H', 'shifter', 'timer'), ('mesh_3x5_A3Hb', 'timer', 'shifter')):
-        k = list(kinds)
-        k[0], k[8] = at0, at8
-        c = make_contract(3, 5, k, [1] * 15, 6, name, actor=True, merged_tc=True,
-                          group={'w': 2, 'h': 2, 'T': 3, 'split': 1})
-        c['latency'] = dict(c['latency'], pad_to_sample=PAD_TO_SAMPLE)
-        c['host'] = dict(a3g.get('host', {}))
-        out.append(c)
-    return out
+    return [_blank_fill(a3g, 'mesh_3x5_A3H', 'shifter', 'timer'), _blank_fill(a3g, 'mesh_3x5_A3Hb', 'timer', 'shifter')]
 
 
 if __name__ == '__main__':

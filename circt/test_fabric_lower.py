@@ -37,6 +37,8 @@ MUST_COMPILE_LOGIC = MUST_COMPILE | {'usb', 'ethernet_tx_coded', 'crc_link_trace
 # With host-readable holding and receive registers (contract host.held_status):
 # a second stream each way through them.
 MUST_COMPILE_HOST = {'uart_pair_tx', 'uart_pair_rx'}
+# With a third shifter (A3H: cell 0): three serial ports at once.
+MUST_COMPILE_BY_CONTRACT = {'mesh_3x5_A3H': {'uart_trio'}}
 # Proven resource limits (the lowering's hardware refusals), by contract:
 # the USB device's answers (OUT, IN) need a third timer (receive bit clock,
 # turnaround, transmit bit clock) and 3 x 4 has two.
@@ -180,7 +182,8 @@ def main():
     static_control(frontend)
     for contract, must in [(test_mesh(), MUST_COMPILE)] + [(c, (MUST_COMPILE_LOGIC - HARDWARE_REFUSED.get(c['name'], set()))
                                                              | (MUST_COMPILE_HOST if c.get('host', {}).get('held_status')
-                                                                else set()))
+                                                                else set())
+                                                             | MUST_COMPILE_BY_CONTRACT.get(c['name'], set()))
                                                             for c in logic_meshes()]:
         coverage(contract, must, frontend, rtl)
     print('PASS fabric lowering')

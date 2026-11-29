@@ -1166,10 +1166,13 @@ def check(contract, nl, prob, bits):
 
 # ------------------------------------------------------------------- top
 
-def candidates(pl, seeds, moves, samples):
+def candidates(pl, seeds, moves, samples, pools=1):
     """Placements to try, best first: annealed ones (bounding-box cost),
-    then sampled legal ones ordered by the same cost. Wirelength alone
-    cannot see turn classes or mux feeding, so routing decides."""
+    then sampled legal ones ordered by the same cost, in pools of `samples`
+    drawn from one generator. Wirelength alone cannot see turn classes or
+    mux feeding, so routing decides. Later pools only extend the search: the
+    order of the first is the same whatever `pools` is, so a program that
+    routed before gets the same placement."""
     seen = set()
     for seed in range(1, seeds + 1):
         binding, wl = pl.anneal(seed, moves)
@@ -1178,18 +1181,19 @@ def candidates(pl, seeds, moves, samples):
             seen.add(key)
             yield binding, wl, f'anneal {seed}'
     rng = random.Random(12345)
-    pool = []
-    for _ in range(samples):
-        try:
-            binding = pl.random_binding(rng)
-        except MapError:
-            break
-        key = tuple(sorted(binding.items()))
-        if key not in seen:
-            seen.add(key)
-            pool.append((pl.cost(binding), key, binding))
-    for wl, _, binding in sorted(pool, key=lambda x: (x[0], x[1])):
-        yield binding, wl, 'sampled'
+    for k in range(pools):
+        pool = []
+        for _ in range(samples):
+            try:
+                binding = pl.random_binding(rng)
+            except MapError:
+                break
+            key = tuple(sorted(binding.items()))
+            if key not in seen:
+                seen.add(key)
+                pool.append((pl.cost(binding), key, binding))
+        for wl, _, binding in sorted(pool, key=lambda x: (x[0], x[1])):
+            yield binding, wl, 'sampled' if k == 0 else f'sampled (pool {k + 1})'
 
 
 def make_arch(contract):
@@ -1201,7 +1205,7 @@ def make_arch(contract):
     return RRG(contract)
 
 
-def compile_designs(contract, designs, seeds=20, moves=4000, samples=3000, tries=400):
+def compile_designs(contract, designs, seeds=20, moves=4000, samples=3000, tries=400, extra_pools=3, extra_tries=1200):
     """Place, route, emit and check. Returns a result dict; raises MapError
     with its failure class (resources and rules are proven by the source
     and the contract; routing failures here are heuristic)."""
@@ -1229,9 +1233,14 @@ def compile_designs(contract, designs, seeds=20, moves=4000, samples=3000, tries
                            f'the contract has {slots} dynamic slots')
     pl = Placement(arch, nl)
     last, too_long, n = None, None, 0
-    for binding, wl, how in candidates(pl, seeds, moves, samples):
+    # The first `tries` placements are the search every committed image came
+    # from; past them, the rest of the first pool and then fresh ones
+    # (`extra_pools`), up to `extra_tries` more: a larger fabric has more
+    # legal placements (A3G's i2c_target_rw routes at try 279; on A3H, whose
+    # space contains A3G's placement, 400 tries were not enough).
+    for binding, wl, how in candidates(pl, seeds, moves, samples, pools=1 + extra_pools):
         n += 1
-        if n > tries:
+        if n > tries + extra_tries:
             break
         try:
             prob = Problem(arch, nl, pl, binding)
@@ -1257,7 +1266,7 @@ def compile_designs(contract, designs, seeds=20, moves=4000, samples=3000, tries
         return {'max_hops': hops, 'longest_net': longest,'binding': binding, 'wirelength': wl, 'seed': how, 'tried': n, 'iterations': routed['iterations'],
                 'tracks_used': len(tracks), 'bits': bits, 'prob': prob, 'routed': routed, 'netlist': nl,
                 'placement': pl, 'arch': arch}
-    tried = n - 1 if n > tries else n
+    tried = n - 1 if n > tries + extra_tries else n
     if too_long:      # some placement routed, but none within the route-length bound
         raise MapError('timing', f'no placement of {tried} tried meets the route-length bound; shortest: {too_long}')
     raise MapError(last.cls if last else 'routing', f'no placement of {tried} tried routed; last: {last}')

@@ -220,6 +220,22 @@ three serial ports at once among them. The other 7 need a fourth shifter
 or a seventh timer (or a fifth I/O drive), more than one cell of each. The
 two orders route the same, so the choice between them is physical.
 
+**A3H is now a chip** (RTL `experiment/blank-fill`): A3G with a shifter in
+cell 0 and a timer in cell 8. Every chip program compiles for it, plus
+`examples/uart_trio` (three serial ports at once, which A3G refuses for
+shifters 3 > 2), which passes at the mesh and through the chip's host
+pins. Coverage is 31 programs against A3G's 30. Local liberty-mapped
+synthesis gives +14.7% (369.6k against 322.2k µm²), about 456k
+post-PnR. That is near A3B's 475.6k, which passed GDS.
+
+A mapping miss on the way: `i2c_target_rw` did not route on A3H within
+400 placements, although A3G's placement routes on A3H as it stands
+(checked). A3G itself needed 279 tries, and the larger fabric has more
+legal placements. `fabric_map.compile_designs` now continues past the
+400 tries: the rest of the first sample pool, then fresh pools, up to
+1,200 more. The first 400 are unchanged, so no committed image moves. A3H's
+`i2c_target_rw` routes at try 529.
+
 Silicon note: a host-fed stream costs one host link round trip per byte
 (several link commands to poll and write). At a fast line rate a slow host
 leaves gaps on transmit, which an elastic stream allows, and overruns on

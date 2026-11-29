@@ -1,0 +1,38 @@
+// A full-duplex UART and a second receive-only UART at another rate: three
+// shifters at once (A3G has two; A3H's third is in cell 0). The first
+// receiver's bytes go through the SRAM writer, the second's through its
+// shifter's host receive register.
+
+clock 50 MHz
+const BIT0 = 24 cycles
+const BIT1 = 64 cycles
+
+pin tx0: out = sender0.out
+pin rx0: in
+pin rx1: in
+
+timer tbit0 { every: BIT0, first: BIT0, pulse, run: sender0.busy until sender0.done }
+shifter sender0 { frame: [0, data(8), 1], idle: 1, shift: tbit0.tick }
+
+timer rbit0 { every: BIT0, first: BIT0 / 2, pulse, run: rx0.fall until receiver0.done }
+shifter receiver0 { frame: [0, data(8), 1], start: rx0.fall, shift: rbit0.tick, sample: rx0 at rbit0.tick }
+
+timer rbit1 { every: BIT1, first: BIT1 / 2, pulse, run: rx1.fall until receiver1.done }
+shifter receiver1 { frame: [0, data(8), even, 1], start: rx1.fall, shift: rbit1.tick, sample: rx1 at rbit1.tick }
+
+export stream send0: host -> sender0
+export stream recv0: receiver0 -> host
+export stream recv1: receiver1 -> host
+
+// ─── tests ───────────────────────────────────────────────
+
+test "all three ports at once" {
+    attach serial_device(from_chip: tx0, to_chip: rx0, bit: BIT0, bits: 8, parity: "none") as a
+    attach serial_device(from_chip: rx1, to_chip: rx1, bit: BIT1, bits: 8, parity: "even") as b
+    send0.write([0x31, 0x41, 0x59, 0x26])
+    a.write([0x53, 0x58, 0x97, 0x93])
+    b.write([0x23, 0x84, 0x62, 0x64])
+    expect a.read(4) == [0x31, 0x41, 0x59, 0x26]
+    expect recv0.read(4) == [0x53, 0x58, 0x97, 0x93]
+    expect recv1.read(4) == [0x23, 0x84, 0x62, 0x64]
+}
