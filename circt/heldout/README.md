@@ -149,6 +149,45 @@ With the correction the chip tolerates a device output delay of up to
 HALF − 1 clocks (the whole half period); before, HALF − 4. The 3 clocks
 regained are the input path: 60 ns at 50 MHz.
 
+## Family 3: two or three protocols on one chip (`combo_family.py`)
+
+Prefixed async serial links (TX, RX or full) and an SPI controller in one
+program, each tested against its own reference peer.
+
+**Frontend gap found and fixed.** `spatial test-plan` refused 23 of 40
+combinations with the legacy 8x4 chip's counts ("the chip has only 4
+timers", "no channel to the computer is left"). A plan needs no image,
+so plan mode no longer applies them. Existing plans are byte-identical;
+all 40 combinations plan.
+
+**Results on A3G (13 combinations):**
+
+| combination | result |
+|---|---|
+| two receivers; a receiver and a transmitter | pass (shifters 2/2, timers 2/5, logic 0/3) |
+| any two transmitting parts (UART TX + SPI, UART TX + UART TX, UART full + SPI, ...) | **hardware: "2 transmit streams; the word network has one reader into a shifter"** (10 of 13) |
+| three receivers | hardware: shifters 3 > 2 |
+
+The binding resource for combined protocols is **the single transmit
+path**, not shifters. In the RTL every cell has its own path *to* the host
+(`host_valid`/`host_byte`), which is why receivers combine freely. Bytes
+*into* a shifter come only from the one SRAM stream reader over the word
+network (`mesh_soc` `m_rd_data`). A third shifter in a blank cell would
+fix only the three-receiver case; every transmit combination would still
+fail.
+
+**What to build first** (task 11, the per-bank stream pair, made
+concrete). A host-to-shifter path that does not go through the single
+reader, either:
+- a per-shifter host write port: the mirror of the per-cell receive path,
+  a byte register plus valid, paced by the host; or
+- a second reader on the other SRAM bank.
+
+Either is logic beside the shifters and the reader, not a grid cell. It
+removes the binding limit for 10 of 13 combinations; after it,
+shifters bind (3 > 2), and then a third shifter in blank cell 0 or 8 is
+justified. Order: the transmit path, then the shifter.
+
 ## Spare capacity so far
 
 | family | shifter | timer | logic | crc | tracks |
