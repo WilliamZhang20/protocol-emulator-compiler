@@ -11,7 +11,7 @@ def sample(rng):
 
 
 def name(s):
-    return f"spi_m{s['mode']}_h{s['half']}_n{s['n']}"
+    return f"spi_m{s['mode']}_h{s['half']}_n{s['n']}" + (f"_d{s['delay']}" if s.get('delay') else '')
 
 
 def program(s, rng):
@@ -28,6 +28,7 @@ def program(s, rng):
     lead = '\n    lead,\n    end_on_sample,' if cpha else ''
     tx = [rng.randrange(256) for _ in range(s['n'])]
     rx = [rng.randrange(256) for _ in range(s['n'])]
+    dl = f", delay: {s['delay']}" if s.get('delay') else ''
     h = lambda xs: '[' + ', '.join(f'0x{x:02X}' for x in xs) + ']'
     return f"""// Held-out: {name(s)} (generated, heldout/spi_family.py)
 clock 50 MHz
@@ -69,7 +70,7 @@ export fn transfer(data: bytes via bits) -> bytes via bits {{
 always "SCK only moves while CS is low" {{ sck.changed implies cs == 0 }}
 
 test "exchanges bytes with a mode {s['mode']} device" {{
-    attach spi_device(cs: cs, sck: sck, mosi: mosi, miso: miso, mode: {s['mode']}, replies: {h(rx)}) as device
+    attach spi_device(cs: cs, sck: sck, mosi: mosi, miso: miso, mode: {s['mode']}, replies: {h(rx)}{dl}) as device
     expect transfer({h(tx)}) == {h(rx)}
     expect device.read({s['n']}) == {h(tx)}
 }}

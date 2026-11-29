@@ -134,8 +134,20 @@ Still open:
   a cell.
 - **Language:** `idle: 1` on a timer could lower to the register copy
   automatically. The program then wouldn't need `reg sck_n`.
-- **Margin test:** give the SPI peer a clock-to-out delay and sweep it, to
-  measure the margin the correction bought.
+
+**Margin (measured).** The reference device got a clock-to-out option
+(`spi_device(..., delay: D)`): MISO changes D clocks after its shifting
+edge. Mode 0 sweep, 3-byte transfers, with the correction (A3G) and
+without it (the same contract minus `pad_to_sample`):
+
+| HALF | device delay passing, before | with the correction |
+|---|---|---|
+| 4 | 0 only | 0–3 |
+| 8 | 0–4 | 0–7 |
+
+With the correction the chip tolerates a device output delay of up to
+HALF − 1 clocks (the whole half period); before, HALF − 4. The 3 clocks
+regained are the input path: 60 ns at 50 MHz.
 
 ## Spare capacity so far
 
