@@ -176,17 +176,54 @@ network (`mesh_soc` `m_rd_data`). A third shifter in a blank cell would
 fix only the three-receiver case; every transmit combination would still
 fail.
 
-**What to build first** (task 11, the per-bank stream pair, made
-concrete). A host-to-shifter path that does not go through the single
-reader, either:
-- a per-shifter host write port: the mirror of the per-cell receive path,
-  a byte register plus valid, paced by the host; or
-- a second reader on the other SRAM bank.
+**Reclassified: a mapping gap and a missing status bit, not a missing path.**
+A per-shifter host write port already existed: every shifter outside the
+word network takes its bytes from a one-byte holding register, `held`
+(mesh.v parameter register 7, the register `load` uses). The compiler did
+not lower a second stream through it, because the host could not see when
+the register emptied. On the receive side, the per-cell bytes
+(`host_valid`/`host_byte`) existed in the mesh but were unconnected at the
+chip (`project.v`): only the testbench read them.
 
-Either is logic beside the shifters and the reader, not a grid cell. It
-removes the binding limit for 10 of 13 combinations; after it,
-shifters bind (3 > 2), and then a third shifter in blank cell 0 or 8 is
-justified. Order: the transmit path, then the shifter.
+RTL `experiment/held-status` makes both host-readable (mesh_host 0x20/0x21
+holding registers full; 0x22/0x23 receive registers full; 0x24/0x25
+overrun; 0x30+c the received byte, the read popping it): a few flops per
+shifter cell and a read mux. The contract says so (`host.held_status`).
+The lowering now gives the reader to a `via` argument first and the writer
+to a function result first. Each further elastic stream uses its shifter's
+holding or receive register, paced by the host. `examples/uart_pair_tx`
+(reader plus holding register) and `uart_pair_rx` (writer plus receive
+register) pass at the mesh and through the chip's own host pins.
+Coverage on A3G goes from 27 to 30 compiled (`io_saturation`, two transmit
+streams, now compiles).
+
+**Results on A3G with held status (16 combinations, seed 11):** no
+combination is refused for a path any more. Every refusal is a resource
+count:
+
+| binding resource | combinations |
+|---|---|
+| shifters (3–5 > 2) | 11 |
+| timers (6 > 5, merged timer/counter pool) | 9 |
+| I/O drive (5 > 4) | 1 |
+
+(Several are short of more than one resource.) **This is the case for the
+blank cells: one more shifter and one more timer in cells 0 and 8**, as the
+user directed, with nothing else needed first. The every-port-at-once test
+(`combo_family.py` now adds one whenever two serial ports combine) runs all
+streams concurrently.
+
+**Measured, before any GDS** (`fabric_arch.blank_fill_meshes`, the same 16
+combinations; `run.py --contract`): with cell 0 a shifter and cell 8 a timer
+(A3H), or the other way round (A3Hb), **9 of 16 pass at the pins** (from 0),
+three serial ports at once among them. The other 7 need a fourth shifter
+or a seventh timer (or a fifth I/O drive), more than one cell of each. The
+two orders route the same, so the choice between them is physical.
+
+Silicon note: a host-fed stream costs one host link round trip per byte
+(several link commands to poll and write). At a fast line rate a slow host
+leaves gaps on transmit, which an elastic stream allows, and overruns on
+receive, which are flagged in 0x24/0x25 and checked by the chip test.
 
 ## Family 4: line-coded frames with a CRC (`coded_family.py`, peer `coded_device`)
 

@@ -1,0 +1,32 @@
+// Two UART receivers at different baud rates, both receiving at once.
+// The chip's word network has one SRAM writer from a shifter: the first
+// stream takes it, the second delivers each byte to its shifter's one-byte
+// host receive register, which the host polls and empties (a byte that
+// arrives while it is still full is lost and flagged as an overrun).
+
+clock 50 MHz
+const FAST = 16 cycles
+const SLOW = 64 cycles
+
+pin rx0: in
+pin rx1: in
+
+timer bit0 { every: FAST, first: FAST / 2, pulse, run: rx0.fall until receiver0.done }
+shifter receiver0 { frame: [0, data(8), 1], start: rx0.fall, shift: bit0.tick, sample: rx0 at bit0.tick }
+
+timer bit1 { every: SLOW, first: SLOW / 2, pulse, run: rx1.fall until receiver1.done }
+shifter receiver1 { frame: [0, data(8), 1], start: rx1.fall, shift: bit1.tick, sample: rx1 at bit1.tick }
+
+export stream recv0: receiver0 -> host
+export stream recv1: receiver1 -> host
+
+// ─── tests ───────────────────────────────────────────────
+
+test "both receive at once" {
+    attach serial_device(from_chip: rx0, to_chip: rx0, bit: FAST, bits: 8, parity: "none") as a
+    attach serial_device(from_chip: rx1, to_chip: rx1, bit: SLOW, bits: 8, parity: "none") as b
+    a.write([0x10, 0x32, 0x54, 0x76])
+    b.write([0xEF, 0xCD, 0xAB, 0x89])
+    expect recv0.read(4) == [0x10, 0x32, 0x54, 0x76]
+    expect recv1.read(4) == [0xEF, 0xCD, 0xAB, 0x89]
+}

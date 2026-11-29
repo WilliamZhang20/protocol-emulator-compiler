@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE.parent / 'switch_study'))
-from fabric_arch import logic_meshes
+from fabric_arch import blank_fill_meshes, logic_meshes
 from fabric_build import plan, FRONTEND
 from fabric_lower import LowerError, lower, model_ir
 from fabric_map import MapError, compile_designs, hexfile, make_arch, Netlist, Placement, Problem, candidates
@@ -106,9 +106,13 @@ def main():
     ap.add_argument('--contract', default='mesh_3x5_A3G')
     ap.add_argument('--out', type=Path, default=Path('heldout_out'))
     ap.add_argument('--specs', help='JSON list of explicit specs instead of sampling')
+    ap.add_argument('--held-status', action='store_true',
+                    help='the contract with host-readable holding registers (RTL experiment/held-status)')
     a = ap.parse_args()
     fam = importlib.import_module(a.family)
-    con = next(c for c in logic_meshes() if c['name'] == a.contract)
+    con = next(c for c in logic_meshes() + blank_fill_meshes() if c['name'] == a.contract)
+    if a.held_status:
+        con = dict(con, host={'held_status': True})
     a.out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(a.seed)
     specs = json.loads(a.specs) if a.specs else [fam.sample(rng) for _ in range(a.n)]

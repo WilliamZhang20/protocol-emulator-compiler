@@ -188,6 +188,7 @@ class Lowering:
     def __init__(self, ir, name, pads):
         self.ir, self.name, self.pads = ir, name, dict(pads)
         self.items = inline_helpers(ir['items'])
+        self.held_status = False     # the contract's host can read holding-register occupancy
         self.inputs = ir['connections']['inputs']
         self.env, self.lists = {}, {}
         for i in self.items:
@@ -1938,6 +1939,8 @@ class Lowering:
             design['words'] = words
         if self.lags:
             design['lags'] = self.lags
+        if getattr(self, 'held_streams', None):
+            design['held_streams'] = self.held_streams
         if unsupported:
             kinds = sorted({i['kind'] for i in unsupported})
             raise LowerError('compiler', f'not lowered yet: {", ".join(kinds)} (L3/L4)')
@@ -2188,10 +2191,31 @@ class Lowering:
                 raise LowerError('compiler', f'stream {s["name"]}: stages not lowered yet (L5)')
             if s not in tx and s not in rx:
                 raise LowerError('compiler', f'stream {s["name"]}: neither end is the host')
-        tx_sh = [s['to']['name'] for s in tx] + [v for v in dict.fromkeys(self.tx_via)]
-        rx_sh = [s['from']['name'] for s in rx] + [v for v in dict.fromkeys(self.rx_via)]
+        # A `via` argument first: the reader takes it, streams can use holding registers.
+        tx_sh = [v for v in dict.fromkeys(self.tx_via)] + [s['to']['name'] for s in tx]
+        # A function result first: the writer takes it; a receive stream can
+        # use its shifter's direct host byte port.
+        rx_sh = [v for v in dict.fromkeys(self.rx_via)] + [s['from']['name'] for s in rx]
+        # Beyond the first, a transmit stream (elastic: gaps between bytes
+        # are allowed) goes through its shifter's holding register, one byte
+        # per host write (mesh.v register 7), the host refilling it when
+        # its occupancy shows it empty (mesh_host's held status). A `via`
+        # argument stays on the reader.
+        self.held_streams = {}
         if len(tx_sh) > 1:
-            raise LowerError('hardware', f'{len(tx_sh)} transmit streams; the word network has one reader into a shifter')
+            extra = [s for s in tx if s['to']['name'] in tx_sh[1:]]
+            if not self.held_status or len(extra) != len(tx_sh) - 1:
+                why = 'the host cannot see a holding register\'s occupancy on this chip' if not self.held_status \
+                    else 'a second `via` argument'
+                raise LowerError('hardware', f'{len(tx_sh)} transmit streams; the word network has one reader into '
+                                 f'a shifter, and {why}')
+            for s in extra:
+                sh = s['to']['name']
+                if sh in self.loaded or sh in tx_sh[:1]:
+                    raise LowerError('hardware', f'{sh}: its holding register is fed twice')
+                self.held_streams[s['name']] = sh
+                tiles[sh]['io']['auto_pull'] = True
+            tx_sh = tx_sh[:1]
         if len(rx_sh) > 1 and rx_sh[1] in self.rx_via:
             raise LowerError('hardware', 'a function result and another receive stream; one writer')
         words = {}
@@ -2338,6 +2362,7 @@ def lower(ir, name, pads, contract, prefer_lut=False, static_control=False):
     lw.static_control = static_control
     lw.actor = contract['layout'].get('actor')
     lw.latency = contract['latency']
+    lw.held_status = bool(contract.get('host', {}).get('held_status'))
     lw.kinds = contract['kinds']
     lw.registers = contract['registers']
     lw.limits = {'states': contract['layout']['contexts'], 'transitions': contract['layout']['transition_rows']}

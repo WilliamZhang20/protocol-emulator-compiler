@@ -549,6 +549,29 @@ def logic_meshes():
     # (fabric_lower.pin_exact_samples): a shifter's input follows its pad by
     # PAD_TO_SAMPLE clocks (circt/heldout/README.md, the SPI trace).
     out[-1]['latency'] = dict(out[-1]['latency'], pad_to_sample=PAD_TO_SAMPLE)
+    # A3G's host reads every shifter's one-byte holding register occupancy
+    # and receive register (mesh_host 0x20-0x25, 0x30+c; RTL
+    # experiment/held-status): extra elastic streams through them.
+    out[-1]['host'] = {'held_status': True}
+    return out
+
+
+def blank_fill_meshes():
+    """Candidates that fill A3G's switch-only cells 0 and 8 with the two
+    resources the held-out combined-protocol matrix runs out of first (one
+    shifter, one timer), in both orders: circt/heldout/README.md, Family 3.
+    Not chips yet: measured by the matrix before any GDS."""
+    a3g = next(c for c in logic_meshes() if c['name'] == 'mesh_3x5_A3G')
+    kinds = [c['kind'] for c in a3g['cells']]
+    out = []
+    for name, at0, at8 in (('mesh_3x5_A3H', 'shifter', 'timer'), ('mesh_3x5_A3Hb', 'timer', 'shifter')):
+        k = list(kinds)
+        k[0], k[8] = at0, at8
+        c = make_contract(3, 5, k, [1] * 15, 6, name, actor=True, merged_tc=True,
+                          group={'w': 2, 'h': 2, 'T': 3, 'split': 1})
+        c['latency'] = dict(c['latency'], pad_to_sample=PAD_TO_SAMPLE)
+        c['host'] = dict(a3g.get('host', {}))
+        out.append(c)
     return out
 
 

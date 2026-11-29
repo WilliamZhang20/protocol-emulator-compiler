@@ -55,7 +55,16 @@ def serial(p, i, rng):
         tests.append(f'test "{q} both ways" {{\n    attach serial_device(from_chip: {q}tx, to_chip: {q}rx, {peer_args}) as {q}dev\n'
                      f'    {q}send.write({hx(a)})\n    expect {q}dev.read(2) == {hx(a)}\n'
                      f'    {q}dev.write({hx(a[::-1])})\n    expect {q}recv.read(2) == {hx(a[::-1])}\n}}')
-    return dec, tests
+    # The same traffic, for a test of every port at once (armed writes first).
+    b = [rng.randrange(256) for _ in range(4)]
+    to = {'tx': 'tx', 'rx': 'rx', 'full': 'rx'}[p['dir']]
+    frm = {'tx': 'tx', 'rx': 'rx', 'full': 'tx'}[p['dir']]
+    together = ([f"    attach serial_device(from_chip: {q}{frm}, to_chip: {q}{to}, {peer_args}) as {q}dev"],
+                ([f"    {q}send.write({hx(b)})"] if p['dir'] != 'rx' else []) +
+                ([f"    {q}dev.write({hx(b[::-1])})"] if p['dir'] != 'tx' else []),
+                ([f"    expect {q}dev.read(4) == {hx(b)}"] if p['dir'] != 'rx' else []) +
+                ([f"    expect {q}recv.read(4) == {hx(b[::-1])}"] if p['dir'] != 'tx' else []))
+    return dec, tests, together
 
 
 def spi(p, rng):
@@ -67,9 +76,18 @@ def spi(p, rng):
 
 
 def program(s, rng):
-    decs, tests = [], []
+    decs, tests, every = [], [], []
     for i, p in enumerate(s['parts']):
-        d, t = serial(p, i, rng) if p['kind'] == 'serial' else spi(p, rng)
+        if p['kind'] == 'serial':
+            d, t, tog = serial(p, i, rng)
+            every.append(tog)
+        else:
+            d, t = spi(p, rng)
         decs += d; tests += t
+    if len(every) > 1:
+        # every serial port moving at once: the transmit and receive paths concurrently
+        tests.append('test "every port at once" {\n' + '\n'.join(
+            sum((a for a, _, _ in every), []) + sum((w for _, w, _ in every), []) + sum((e for _, _, e in every), []))
+            + '\n}')
     return (f"// Held-out: {name(s)} (generated, heldout/combo_family.py)\nclock 50 MHz\n\n" +
             '\n'.join(decs) + '\n\n' + '\n\n'.join(tests) + '\n')

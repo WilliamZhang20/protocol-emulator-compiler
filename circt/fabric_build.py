@@ -80,7 +80,10 @@ def build(contract, source, frontend=FRONTEND):
     for i in ir['items']:
         if i['kind'] != 'stream':
             continue
-        if i['from'].get('name') == 'host':
+        if i['name'] in design.get('held_streams', {}):
+            # one byte at a time into the shifter's holding register (param 7)
+            streams[i['name']] = {'port': 'held', 'cell': r['binding'][f'{name}/{design["held_streams"][i["name"]]}']}
+        elif i['from'].get('name') == 'host':
             streams[i['name']] = {'port': 'reader'}
         else:
             sh = f'{name}/{i["from"]["name"]}'

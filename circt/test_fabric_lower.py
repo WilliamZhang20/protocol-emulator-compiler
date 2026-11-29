@@ -34,6 +34,9 @@ MUST_COMPILE = {'i2c_target', 'i2c_uart_tx', 'jtag', 'loopback', 'memory_bandwid
 MUST_COMPILE_LOGIC = MUST_COMPILE | {'usb', 'ethernet_tx_coded', 'crc_link_trace',
                                      # the full-protocol workload (ACTOR_FABRIC.md section 10)
                                      'usb_device_rx', 'usb_device', 'usb_device_in', 'ethernet_rx', 'i2c_target_rw', 'spi_target', 'ps2_host'}
+# With host-readable holding and receive registers (contract host.held_status):
+# a second stream each way through them.
+MUST_COMPILE_HOST = {'uart_pair_tx', 'uart_pair_rx'}
 # Proven resource limits (the lowering's hardware refusals), by contract:
 # the USB device's answers (OUT, IN) need a third timer (receive bit clock,
 # turnaround, transmit bit clock) and 3 x 4 has two.
@@ -175,7 +178,9 @@ def main():
     if rtl:
         check_registers(rtl)
     static_control(frontend)
-    for contract, must in [(test_mesh(), MUST_COMPILE)] + [(c, MUST_COMPILE_LOGIC - HARDWARE_REFUSED.get(c['name'], set()))
+    for contract, must in [(test_mesh(), MUST_COMPILE)] + [(c, (MUST_COMPILE_LOGIC - HARDWARE_REFUSED.get(c['name'], set()))
+                                                             | (MUST_COMPILE_HOST if c.get('host', {}).get('held_status')
+                                                                else set()))
                                                             for c in logic_meshes()]:
         coverage(contract, must, frontend, rtl)
     print('PASS fabric lowering')

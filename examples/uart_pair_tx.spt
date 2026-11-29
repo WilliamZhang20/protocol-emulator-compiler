@@ -1,0 +1,41 @@
+// Two UART transmitters at different baud rates, both streaming at once.
+// The chip's word network has one SRAM reader into a shifter: the first
+// stream takes it, the second goes through its shifter's one-byte holding
+// register, which the host refills whenever its occupancy shows it empty
+// (an elastic stream: a gap between bytes only lengthens the idle line).
+
+clock 50 MHz
+const FAST = 16 cycles   // 3.125 Mbaud
+const SLOW = 37 cycles
+
+pin tx0: out = sender0.out
+pin tx1: out = sender1.out
+
+timer bit0 { every: FAST, first: FAST, pulse, run: sender0.busy until sender0.done }
+shifter sender0 { frame: [0, data(8), 1], idle: 1, shift: bit0.tick }
+
+timer bit1 { every: SLOW, first: SLOW, pulse, run: sender1.busy until sender1.done }
+shifter sender1 { frame: [0, data(8), even, 1], idle: 1, shift: bit1.tick }
+
+export stream send0: host -> sender0
+export stream send1: host -> sender1
+
+// ─── tests ───────────────────────────────────────────────
+
+test "each sends alone" {
+    attach serial_device(from_chip: tx0, to_chip: tx0, bit: FAST, bits: 8, parity: "none") as a
+    attach serial_device(from_chip: tx1, to_chip: tx1, bit: SLOW, bits: 8, parity: "even") as b
+    send0.write([0x55, 0x00])
+    expect a.read(2) == [0x55, 0x00]
+    send1.write([0xFF, 0x81])
+    expect b.read(2) == [0xFF, 0x81]
+}
+
+test "both stream at once" {
+    attach serial_device(from_chip: tx0, to_chip: tx0, bit: FAST, bits: 8, parity: "none") as a
+    attach serial_device(from_chip: tx1, to_chip: tx1, bit: SLOW, bits: 8, parity: "even") as b
+    send0.write([0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF])
+    send1.write([0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10])
+    expect a.read(8) == [0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF]
+    expect b.read(8) == [0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10]
+}
