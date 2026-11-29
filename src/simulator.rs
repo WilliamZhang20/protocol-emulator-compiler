@@ -83,6 +83,9 @@ pub(crate) fn uv_project(target: &Path) -> AppResult<Command> {
     let mut command = Command::new("uv");
     command
         .env_remove("VIRTUAL_ENV")
+        // An OSS CAD Suite environment exports PYTHONHOME (its own Python);
+        // the simulator's embedded interpreter would then miss cocotb's pygpi.
+        .env_remove("PYTHONHOME")
         .env("UV_PROJECT_ENVIRONMENT", cache()?.join("python"))
         .args([
             "run",
