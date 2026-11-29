@@ -649,6 +649,11 @@ class Lowering:
         base = v['value'] if inv else v
         if base['kind'] == 'name' and base['name'] in self.regs:
             s_sig = self.register(base['name'])
+            if s_sig not in self.signals:
+                # the source is a LUT register (no FSM to mux): this one is a
+                # LUT too (register() falls back on a hardware refusal)
+                self.reg_sig.pop(name, None)
+                raise LowerError('hardware', f'{where}: a copy of LUT register {base["name"]}')
             m = self.signals[s_sig]
             cases = {st: (1 - c if inv else c) for st, c in m['cases'].items()}
             states = self.fsms[m['fsm']]['states']

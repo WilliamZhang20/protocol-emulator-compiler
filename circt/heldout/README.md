@@ -249,9 +249,36 @@ Findings:
 - **Language:** `check` (the residue) is required even for a
   transmit-only CRC. The generator computes it; a transmit-only CRC
   should not need it.
-- Receive-side coded frames are still to do. A3G has one CRC cell, so a
-  coded transmitter and a coded receiver on one chip would need a second
-  (not yet measured).
+- A3G has one CRC cell, so a coded transmitter and a coded receiver on one
+  chip would need a second (not yet measured).
+
+**Receive side** (`dir: rx`): the chip decodes (NRZ, NRZI or Manchester),
+removes stuffing and checks the CRC itself (`check_crc` tags the frame's
+last byte), against `coded_device`'s transmit mode, which is built from the
+same definitions and loopback-checked against its receiver. Each program
+has a good frame (error 0) and one with a payload bit flipped after the CRC
+(error 1). Findings:
+
+- **Framing by a quiet line is a hardware limit except for Manchester.**
+  `end_follows` needs the end before the next word's first sample, about a
+  bit after the frame. A quiet NRZ/NRZI line shows only after more bits
+  than stuffing allows (6–14). The trace: the six words arrive, the
+  receiver starts a seventh from the idle line, gets a stuffing error, and
+  the end comes too late, so no packet is delivered. Manchester notices
+  idle within a bit and works. NRZ/NRZI frames here are length-delimited (a
+  word count), as a length field allows; idle-delimited HDLC-style framing
+  needs an end that can retract a started word (RTL), or SE0-like
+  signalling.
+- **Timing:** with the word count as the end, every frame was tagged bad.
+  The CRC takes the last bit a clock after its sample, and `check_crc`
+  reads it at the end. One register of delay on the end fixes it. The
+  compiler could enforce this distance.
+- **My program bug, not a gap:** an NRZI receiver must set `idle` (the
+  decoder's starting reference); the default 0 misdecodes a line that idles
+  high.
+- **Compiler crash fixed:** a register copying a LUT register (`reg b = a`
+  where `a` is a LUT) hit a KeyError; it now falls back to a LUT.
+
 
 ## Family 5: I2C handshakes (`handshake_family.py`, peers `i2c_controller`, `i2c_target`)
 
