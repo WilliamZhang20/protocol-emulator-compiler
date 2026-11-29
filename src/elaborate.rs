@@ -397,7 +397,8 @@ fn elaborate_inner<'a>(
         },
         decls: HashMap::new(),
         pads: Vec::new(),
-        fifos: vec![Fifo::default(); hardware::SHIFTERS],
+        // A plan is not bound by the legacy chip's counts (any number of shifters).
+        fifos: vec![Fifo::default(); if plan_only { 64 } else { hardware::SHIFTERS }],
         shared_dispatch: None,
         tiles: HashMap::new(),
         pin_decls: HashMap::new(),
@@ -437,7 +438,9 @@ fn elaborate_inner<'a>(
             } else if let Some(index) = requested_index {
                 index
             } else {
-                (0..capacity)
+                // A plan keeps counting past the legacy capacity (distinct
+                // indices; the default backend allocates its own cells).
+                (0..if plan_only { usize::MAX } else { capacity })
                     .find(|candidate| {
                         !chip
                             .decls
@@ -447,7 +450,9 @@ fn elaborate_inner<'a>(
                     .unwrap_or(capacity)
             };
             counts[kind as usize] += 1;
-            if index >= capacity {
+            // A test plan needs no image: the legacy chip's counts do not
+            // bound it (the default backend counts its own contract's cells).
+            if index >= capacity && !plan_only {
                 return Err(Error::new(
                     name.span,
                     format!(
@@ -587,7 +592,7 @@ fn elaborate_inner<'a>(
         let pad = chip.pads[decl.index];
         if !chip.edges.contains_key(&(pad, falling)) {
             let index = chip.edges.len();
-            if index >= hardware::EDGE_CELLS {
+            if index >= hardware::EDGE_CELLS && !chip.plan_only {
                 return Err(Error::new(
                     span,
                     "the chip has only 8 edge cells; use fewer distinct pin rises and falls",

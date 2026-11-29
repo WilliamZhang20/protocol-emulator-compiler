@@ -381,14 +381,22 @@ pub(crate) fn lower(
             "a PX8 protocol controller cannot run alongside exported functions yet",
         ));
     }
-    let free_channel = (0..SHIFTERS).find(|&k| !chip.fifos[k].pull && !chip.fifos[k].push);
+    let free = |k: &usize| !chip.fifos[*k].pull && !chip.fifos[*k].push;
+    let free_channel = (0..SHIFTERS).find(free);
     let shared_start = if free_channel.is_none() {
         chip.shared_dispatch
     } else {
         None
     };
     let shared_dispatch = shared_start.is_some();
-    let channel = free_channel.or_else(|| shared_start.map(|(channel, _, _)| channel)).ok_or_else(|| {
+    // A test plan's FIFO table goes past the legacy chip's SHIFTERS: only
+    // when the legacy channels are used up and none is shared, a plan takes
+    // one beyond (the default backend has its own channels).
+    let beyond = (SHIFTERS..chip.fifos.len()).find(free);
+    let channel = free_channel
+        .or_else(|| shared_start.map(|(channel, _, _)| channel))
+        .or(beyond)
+        .ok_or_else(|| {
             Error::new(
                 function_parts(exported[0]).1.span,
                 "no channel to the computer is left for exported functions",
