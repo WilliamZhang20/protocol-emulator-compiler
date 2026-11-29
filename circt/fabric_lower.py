@@ -2100,6 +2100,75 @@ class Lowering:
                 raise LowerError('hardware', f'{name}: first {t["first"]} after the pin latency correction')
             if t.get('mode') == 3:
                 t['phase'] = t['first']
+        self.pin_exact_samples(tiles, connect)
+
+    def pin_lag(self, timer, connect):
+        """Clocks from `timer`'s level edge to an output pin it drives: 0 for
+        a pin driven by the level itself, 1 through a one-LUT register copy
+        (`reg sck_n = !t.out`); None if its level reaches no pin."""
+        lags = []
+        for d, v in connect.items():
+            if not d.endswith('_out.value'):
+                continue
+            if v == f'{timer}.level':
+                lags.append(0)
+            elif isinstance(v, str) and v.startswith('lut:') and \
+                    self.luts.get(v[4:], {}).get('leaves') == [f'{timer}.level']:
+                lags.append(1)
+        return min(lags) if lags else None
+
+    def pin_exact_samples(self, tiles, connect):
+        """`sample: P at T.rise|fall` where T's level drives an output pin:
+        times are at the pins, so P must be read as it is when that edge is
+        at T's pin. The shifter sees an input pin `pad_to_sample` clocks late
+        (the mesh_3x5_A3G trace: in_bit follows the pad by 3), and a register
+        copy of the level shows the edge one clock late, so the sample moves
+        by both. The shifter has no sample delay: a derived timer (same start
+        and stop, every 2 periods, first moved) strobes it. Bound: the moved
+        sample must come before T's next edge (delay < every), or it would
+        cross the shift; a faster clock is refused with that bound.
+        Only contracts whose latency table has `pad_to_sample` do this."""
+        lat = self.latency
+        if 'pad_to_sample' not in lat:
+            return
+        pins_in = {n for n, _ in self.events.values()}
+        for s, v in list(tiles.items()):
+            if v['kind'] != 'shifter' or v['step'].get('sample') != 'sample':
+                continue
+            at, data = connect.get(f'{s}.sample'), connect.get(f'{s}.in')
+            if not (isinstance(at, str) and isinstance(data, str) and data in pins_in):
+                continue
+            t, _, edge = at.rpartition('.')
+            tt = tiles.get(t, {})
+            if edge not in ('rise', 'fall') or tt.get('kind') != 'timer' or tt.get('mode') or f'{t}.aux' in connect:
+                continue
+            lag = self.pin_lag(t, connect)
+            if lag is None:
+                continue
+            delay, period = lat['pad_to_sample'] + lag, tt['period']
+            # A word that ends at its sample (end_on_sample) whose end stops T
+            # also moves T's stop by `delay`; the stop takes a clock to reach
+            # T, and must land before T's next edge (else one extra edge).
+            ends = v['frame'].get('end_on_sample') and connect.get(f'{t}.stop') == f'{s}.stop'
+            if ends and delay + 1 >= period:
+                raise LowerError('hardware', f'{s}: its word ends at the sample of {data} at {at}, which stops {t}; '
+                                             f'read at that edge on the pin, the end comes {delay} clocks later '
+                                             f'and its stop one more, past {t}\'s next edge ({period} clocks): '
+                                             f'{t} needs every >= {delay + 2} cycles')
+            if delay >= period:
+                raise LowerError('hardware', f'{s}: samples {data} at {at}; read at that edge on the pin, the sample '
+                                             f'comes {delay} clocks later ({lat["pad_to_sample"]} input path'
+                                             f'{" + 1 drive register" if lag else ""}), past {t}\'s next edge '
+                                             f'({period} clocks): {t} needs every >= {delay + 1} cycles')
+            d = f'{t}~{edge}'
+            if d not in tiles:
+                tiles[d] = {'kind': 'timer', 'period': 2 * period,
+                            'first': tt['first'] + (period if edge == 'fall' else 0) + delay}
+                for port in ('start', 'stop'):
+                    if f'{t}.{port}' in connect:
+                        connect[f'{d}.{port}'] = connect[f'{t}.{port}']
+            connect[f'{s}.sample'] = f'{d}.tick'
+            self.pin_samples = getattr(self, 'pin_samples', []) + [(s, at, delay)]
 
 
 def model_ir(frontend, source):

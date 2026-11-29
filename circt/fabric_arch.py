@@ -144,6 +144,9 @@ REGISTERS = {
 # first + start_to_shift at the pad when the shifter's active starts the
 # timer that shifts it.
 LATENCY = {'edge_to_sample': 1, 'start_to_shift': 2}
+# An input pad reaches a shifter's sampled bit this many clocks later
+# (io synchronizer and register; measured on mesh_3x5_A3G).
+PAD_TO_SAMPLE = 3
 
 # Route timing (FABRIC_REORG.md step 5). Routes are combinational across
 # switches. One hop measured 137 ps before layout (IHP liberty, a chain of
@@ -512,7 +515,7 @@ def logic_meshes():
     def mesh(name, rows, cols, kinds, wp):
         return make_contract(rows, cols, kinds, [4 if k in (I, S, C) else 1 for k in kinds], wp, name)
     k35 = [T, L, I, L, T, S, C, S, C, I, T, K, L, K, T]
-    return [mesh('mesh_3x5_L3', 3, 5, k35, 6),
+    out = [mesh('mesh_3x5_L3', 3, 5, k35, 6),
             mesh('mesh_3x4_L3', 3, 4, [T, L, I, L, S, C, S, I, T, K, L, K], 5),
             # The area-reduced 3 x 5 (FABRIC_REORG.md O3, single protocol):
             # contexts only on the four cells programs switch (io (0,2),
@@ -542,6 +545,11 @@ def logic_meshes():
             make_contract(3, 5, ['none'] + [T if k == K else k for k in k35][1:8] + ['none'] +
                           [T if k == K else k for k in k35][9:], [1] * 15, 6, 'mesh_3x5_A3G',
                           actor=True, merged_tc=True, group={'w': 2, 'h': 2, 'T': 3, 'split': 1})]
+    # A3G samples pins exactly at timer edges that drive pins
+    # (fabric_lower.pin_exact_samples): a shifter's input follows its pad by
+    # PAD_TO_SAMPLE clocks (circt/heldout/README.md, the SPI trace).
+    out[-1]['latency'] = dict(out[-1]['latency'], pad_to_sample=PAD_TO_SAMPLE)
+    return out
 
 
 if __name__ == '__main__':

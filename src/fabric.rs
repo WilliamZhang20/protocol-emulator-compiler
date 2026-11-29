@@ -21,9 +21,9 @@ use std::{
 /// cells (GDS, gl_test and precheck passed).
 pub(crate) const CONTRACT: &str = "mesh_3x5_A3G";
 /// The RTL commit that implements [`CONTRACT`]: protocol-emulator
-/// `experiment/group-switch` (the chip RTL is 8ae6b71's; this commit adds
-/// the `serial_device` peer the held-out matrix uses).
-pub(crate) const RTL_REVISION: &str = "9cdcfb151a0ac682e679ea4629b7cd9ad02c7c8a";
+/// `experiment/group-switch` (the chip RTL is 8ae6b71's; later commits add
+/// the `serial_device` peer and the pin-exact `spi`/`jtag` images).
+pub(crate) const RTL_REVISION: &str = "00cfae4e583e921e467a25ec9b38aa4b6fa6db29";
 const HARDWARE: &str = "https://github.com/WilliamZhang20/protocol-emulator.git";
 
 const FILES: [(&str, &str); 6] = [

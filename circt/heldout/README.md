@@ -92,18 +92,50 @@ SCK via a reg (fails)  sck  0000000011110000111...    rise @8, fall @12
                        miso 1110000000000111          changes @13 = fall + 1
 ```
 
-**What fixes it**, in order of cost:
+**Fixed in the compiler (2026-11-29, no hardware).**
 
-1. **Compiler (contract change, no hardware).** Model `level_to_pad` and
-   `pad_to_sample`. A `sample X at T.rise|fall`, where T's level drives an
-   output pin, then has a known pin-time skew. Either compensate it with a
-   sample timer phase-shifted by the skew (one more timer: SPI would use
-   4/5), or refuse when the skew exceeds the margin, and state it. This
-   also turns mode 0's accidental pass into a checked one.
-2. **Hardware for CPOL=1:** an output-invert bit per pad (zero lag, no
-   path through the switches) or a timer idle-level bit. Either removes
-   the extra cycle. The fix is a few latches, not a cell, so it doesn't
-   need a blank cell position.
+The cycle table from the mode 0 trace:
+- the SCK pad equals the timer level, with no lag;
+- the shifter's sample strobe coincides with the SCK pad edge;
+- the shifter's `in_bit` follows the MISO pad by exactly 3 clocks.
+
+A3G's contract now carries `pad_to_sample: 3`. `fabric_lower.pin_exact_samples`
+handles every shifter that samples a pin at `T.rise|fall`, where T's level
+drives an output pin directly or through a one-LUT register copy:
+- the sample moves by 3 clocks, plus 1 for the register copy, onto a
+  derived timer: same start and stop, every 2 periods, `first` moved;
+- this costs one timer from the pool of five;
+- two bounds are refused with their numbers. The moved sample must come
+  before T's next edge (delay < every). A word that ends at its sample
+  (`end_on_sample`) and stops T must also stop it before that edge
+  (delay + 1 < every).
+
+| SPI mode | HALF | result |
+|---|---|---|
+| 0 | 3 | hardware: `sck_clock needs every >= 4 cycles` |
+| 0 | 4, 8 | pass (the sample now at the SCK edge; was zero margin) |
+| 1 | 4 | hardware: `needs every >= 5` (end at sample stops SCK) |
+| 1 | 5, 8 | pass |
+| 2 (inverted SCK via reg) | 4 | hardware: `needs every >= 5` |
+| 2 | 5, 8 | pass |
+| 3 | 5 | hardware: `needs every >= 6` |
+| 3 | 6, 13 | pass |
+
+All four SPI modes are now covered on A3G, each with a stated minimum SCK
+half period (mode 0: 4, mode 1: 5, mode 2: 5, mode 3: 6 clocks).
+
+Two committed programs change: `spi` and `jtag` (TDO at TCK rise). Both
+pass at the pins; the other 24 A3G images are byte-identical.
+
+Still open:
+- **Hardware for faster SPI:** an output-invert bit per pad (CPOL=1
+  without the register) and a sample-delay field in the shifter (no
+  derived timer, no bound from the shift order). A few latches each, not
+  a cell.
+- **Language:** `idle: 1` on a timer could lower to the register copy
+  automatically. The program then wouldn't need `reg sck_n`.
+- **Margin test:** give the SPI peer a clock-to-out delay and sweep it, to
+  measure the margin the correction bought.
 
 ## Spare capacity so far
 

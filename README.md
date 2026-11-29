@@ -29,9 +29,10 @@ switches, checks the configuration with an independent decoder, and runs the
 tests at the chip's pins. Its target is `mesh_3x5_A3G` (a 3 x 5 grid of
 timers, shifters, logic cells, a CRC and I/O cells, one switch per 2 x 2 group
 of cells), the chip that passed GDS, gate-level tests and precheck (RTL
-`8ae6b71`). The runner pins protocol-emulator `9cdcfb1` on
+`8ae6b71`). The runner pins protocol-emulator `00cfae4` on
 `experiment/group-switch`: the same chip RTL plus the held-out matrix's
-`serial_device` peer (`src/fabric.rs`, `RTL_REVISION`).
+`serial_device` peer and the committed images this compiler produces
+(`src/fabric.rs`, `RTL_REVISION`).
 
 - `spatial check` compiles and prints the placement, one line per cell.
 - `spatial build` writes `target/main.mesh_3x5_A3G.{hex,plan.json,mesh.json}`:
