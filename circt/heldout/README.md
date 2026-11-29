@@ -285,6 +285,16 @@ are next.
 - **Line-coded receivers:** decode, unstuff and check the CRC residue on
   the chip.
 - **Compound host functions:** split at quiescent points in the compiler,
-  then rerun the `helpers` and `inline` controller forms.
+  then rerun the `helpers` and `inline` controller forms. Three pieces:
+  host steps after a `fire` at a quiescent point (a mid-call mode switch for
+  the sample route); host loops in plans (`for b in payload`, a run-time
+  `repeat`) in the plan executor; and the NACK test `if X.post_bits & 1 ==
+  1`. The host has no direct read of post bits, but a post bit unequal to
+  the frame's post value tags the word as an error, which reaches the host as
+  a packet error (`pk_err`). Because the post value is both the bit driven
+  (1, released) and the bit checked, the tag marks an ACK, not a NAK. So the
+  test is "no error tag", with each byte ending a packet. That is a mapping
+  (the hardware has it); the split form's separate 1-bit `ack` call is the
+  other way.
 - **Peer options for the physical layer:** baud drift ±2%, device
   clock-to-out, host delay.
