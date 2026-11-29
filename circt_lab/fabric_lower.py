@@ -1844,6 +1844,11 @@ class Lowering:
         if 'period' not in spec:
             raise LowerError('compiler', f'{name}: no `every`')
         spec.setdefault('first', spec['period'])
+        if 'idle' in f and f['idle'] is not None and _int(f['idle'], self.env) != 0:
+            # grid_timer's level idles at 0 (stop clears it): refuse rather
+            # than drop the field (the held-out SPI matrix found it dropped).
+            raise LowerError('compiler', f'{name}: `idle: 1` is not lowered (the timer level idles at 0); '
+                                         f'drive the pin with `!{name}.out` and use the opposite edges')
         for port, sink in (('timer.start', 'start'), ('timer.stop', 'stop')):
             if port in ports:
                 connect[f'{name}.{sink}'] = self.signal(ports[port])
@@ -1878,6 +1883,8 @@ class Lowering:
                 for arg in v['args'][1:]:
                     if arg['value'].get('kind') == 'name' and arg['value']['name'] == 'msb_first':
                         msb = True
+                    elif arg['value'].get('kind') == 'name' and arg['value']['name'] == 'lsb_first':
+                        msb = False     # the shifter's default order (the frontend accepts both)
                     else:
                         raise LowerError('compiler', f'{name}: data() argument {json.dumps(arg)[:60]}')
             elif v['kind'] == 'name' and v['name'] in ('odd', 'even'):
