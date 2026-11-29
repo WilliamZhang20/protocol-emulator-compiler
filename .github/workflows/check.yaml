@@ -33,11 +33,50 @@ jobs:
           SPATIAL_RTL_DIR: ${{ github.workspace }}/legacy-actor-rtl
         run: |
           cargo build --locked
-          for example in examples/*.spt; do target/debug/spatial run --test "$example"; done
+          for example in examples/*.spt; do target/debug/spatial --legacy run --test "$example"; done
           python3 tests/ethernet_cases.py target/debug/spatial
       - name: A new project works from an installed binary
         env:
           SPATIAL_RTL_DIR: ${{ github.workspace }}/legacy-actor-rtl
+        run: |
+          cargo install --locked --path . --root /tmp/spatial
+          cd /tmp && /tmp/spatial/bin/spatial new hello && cd hello && /tmp/spatial/bin/spatial --legacy run --test
+  # The default backend: the CIRCT fabric flow (circt/) on the actor chip at
+  # the RTL revision src/fabric.rs pins (one source of truth).
+  default-backend:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v6
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: '2026-10-26'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch the default chip's RTL
+        run: |
+          rev=$(grep -oP 'RTL_REVISION: &str = "\K[0-9a-f]{40}' src/fabric.rs)
+          git init -q chip-rtl
+          git -C chip-rtl fetch -q --depth=1 https://github.com/WilliamZhang20/protocol-emulator.git "$rev"
+          git -C chip-rtl checkout -q --detach FETCH_HEAD
+      - name: The compiler covers every program on every contract
+        env:
+          RTL_ROOT: ${{ github.workspace }}/chip-rtl
+        run: |
+          cargo build --locked
+          python3 circt/test_fabric_lower.py
+      - name: Programs pass at the chip's pins
+        env:
+          SPATIAL_RTL_DIR: ${{ github.workspace }}/chip-rtl
+          SPATIAL_SIM: icarus
+        run: |
+          for p in examples/loopback.spt examples/uart.spt examples/spi.spt examples/i2c_target_rw.spt \
+                   examples/usb_device_rx.spt examples/ps2_host.spt examples/swd.spt; do
+            target/debug/spatial run --test "$p"
+          done
+      - name: A new project works from an installed binary (fetches the RTL itself)
+        env:
+          SPATIAL_SIM: icarus
         run: |
           cargo install --locked --path . --root /tmp/spatial
           cd /tmp && /tmp/spatial/bin/spatial new hello && cd hello && /tmp/spatial/bin/spatial run --test
@@ -68,7 +107,7 @@ jobs:
       - name: Build frontend, dialect and RTL tests
         run: |
           cargo build --locked --bin spatial
-          CIRCT_PREFIX=/tmp/circt/firtool-1.164.0 OUT=/tmp/spatial-circt-map circt_lab/build.sh
+          CIRCT_PREFIX=/tmp/circt/firtool-1.164.0 OUT=/tmp/spatial-circt-map circt/lab/build.sh
           make -C fabric-rtl tile-fabric-v2-experiment grid-fabric-experiment ROUTING_YOSYS=yosys
       - name: Check source images against same-fabric RTL
         env:
@@ -84,4 +123,4 @@ jobs:
           GRID_UART_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-uart.mem
           GRID_CRC_PROFILE_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-crc-profiles.json
           GRID_JTAG_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-jtag.mem
-        run: circt_lab/test.sh
+        run: circt/lab/test.sh

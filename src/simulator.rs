@@ -62,7 +62,7 @@ pub(crate) struct Failure {
 
 /// Shared by every project; upstream makefiles break on paths with spaces,
 /// which a project directory may have.
-fn cache() -> AppResult<PathBuf> {
+pub(crate) fn cache() -> AppResult<PathBuf> {
     Ok(std::env::var_os("XDG_CACHE_HOME")
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".cache")))
@@ -70,15 +70,16 @@ fn cache() -> AppResult<PathBuf> {
         .join("spatial"))
 }
 
-/// Unpack the simulator and the plan, and return the command that runs them.
-fn simulation(target: &Path, plan: &Json, only: Option<&str>) -> AppResult<Command> {
+/// Unpack the simulator into `target/sim` and return `uv run` in its locked
+/// environment (cocotb), for the caller to append a command to. Shared with
+/// the default backend's mesh runner (`fabric.rs`).
+pub(crate) fn uv_project(target: &Path) -> AppResult<Command> {
     let sim = target.join("sim");
     for (name, content) in FILES {
         let path = sim.join(name);
         fs::create_dir_all(path.parent().expect("files live in a directory"))?;
         fs::write(path, content)?;
     }
-    fs::write(target.join("plan.json"), serde_json::to_vec(plan)?)?;
     let mut command = Command::new("uv");
     command
         .env_remove("VIRTUAL_ENV")
@@ -91,7 +92,16 @@ fn simulation(target: &Path, plan: &Json, only: Option<&str>) -> AppResult<Comma
             "3.12",
             "--project",
         ])
-        .arg(&sim)
+        .arg(&sim);
+    Ok(command)
+}
+
+/// Unpack the simulator and the plan, and return the command that runs them.
+fn simulation(target: &Path, plan: &Json, only: Option<&str>) -> AppResult<Command> {
+    let sim = target.join("sim");
+    let mut command = uv_project(target)?;
+    fs::write(target.join("plan.json"), serde_json::to_vec(plan)?)?;
+    command
         .arg("python")
         .arg(sim.join("run.py"))
         .arg(target)

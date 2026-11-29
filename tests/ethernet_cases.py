@@ -41,7 +41,7 @@ def main():
             path = Path(directory) / (name + ".spt")
             path.write_text(text)
             result = subprocess.run(
-                [binary, "run", "--test=real-time link pulses and a stored frame", str(path)],
+                [binary, "--legacy", "run", "--test=real-time link pulses and a stored frame", str(path)],
                 capture_output=True, text=True,
             )
             output = result.stdout + result.stderr

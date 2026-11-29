@@ -1,5 +1,6 @@
 //! The `spatial` command: create, check, build and test programs.
 mod console;
+mod fabric;
 mod preview;
 mod project;
 mod simulator;
@@ -20,6 +21,10 @@ type AppResult<T> = Result<T, Box<dyn std::error::Error>>;
     about = "Compile and test programs for the spatial protocol chip"
 )]
 struct Cli {
+    /// Use the legacy lane backend (the 8x4 lane chip) instead of the
+    /// default CIRCT fabric flow (`circt/`, the actor chip).
+    #[arg(long, global = true)]
+    legacy: bool,
     #[command(subcommand)]
     command: Command,
 }
@@ -498,6 +503,20 @@ fn shell_quote(text: &str) -> String {
     }
 }
 
+/// The default backend: check the source with the frontend (rendered
+/// errors), then compile it with the CIRCT fabric flow into `out`.
+fn fabric_build(project: &Project, out: &Path) -> AppResult<fabric::Compiled> {
+    spatial::test_plan(&project.text).map_err(|e| {
+        let on = color(io::stderr().is_terminal());
+        Reported(e.render(&project.display_path(), &project.text, on))
+    })?;
+    let compiled = fabric::compile(project, out)?;
+    print!("{}", compiled.report);
+    Ok(compiled)
+}
+
+const LEGACY_ONLY: &str = "is a legacy-backend feature; add --legacy";
+
 /// Compile and print the hardware summary.
 fn build(project: &Project) -> AppResult<spatial::Build> {
     let build = spatial::compile(&project.text).map_err(|e| {
@@ -575,6 +594,53 @@ fn build_best_physical_candidate(project: &Project, path: &Path) -> AppResult<sp
 ///   To see why a test failed, run it on its own:
 ///     spatial run --test="talks to a terminal" examples/uart.spt
 /// ```
+/// Print the default backend's test outcomes; true if every test passed.
+fn fabric_report(outcomes: &[fabric::Outcome], total: usize) -> bool {
+    let on = color(io::stdout().is_terminal());
+    let tests = |n: usize| if n == 1 { "test" } else { "tests" };
+    if outcomes.len() < total {
+        println!("  running 1 of {total} tests on {}", fabric::CONTRACT);
+    } else {
+        println!(
+            "  running {} {} on {}",
+            outcomes.len(),
+            tests(outcomes.len()),
+            fabric::CONTRACT
+        );
+    }
+    let width = outcomes
+        .iter()
+        .map(|o| o.name.chars().count())
+        .max()
+        .unwrap_or(0);
+    for outcome in outcomes {
+        let dots = ".".repeat(width - outcome.name.chars().count() + 2);
+        match &outcome.failure {
+            None => println!("  test {} {dots} {}", outcome.name, paint(on, "32", "pass")),
+            Some(why) => {
+                println!(
+                    "  test {} {dots} {}",
+                    outcome.name,
+                    paint(on, "1;31", "FAIL")
+                );
+                println!("       {why}");
+            }
+        }
+    }
+    let failed = outcomes.iter().filter(|o| o.failure.is_some()).count();
+    println!();
+    if failed == 0 {
+        println!("  {} {} passed", outcomes.len(), tests(outcomes.len()));
+    } else {
+        println!(
+            "  {failed} of {} {} failed",
+            outcomes.len(),
+            tests(outcomes.len())
+        );
+    }
+    failed == 0
+}
+
 fn report(
     project: &Project,
     file: Option<&Path>,
@@ -1341,7 +1407,9 @@ fn frontend_mlir(program: &spatial::LogicalProgram, source_name: &str) -> AppRes
 }
 
 fn run() -> AppResult<bool> {
-    match Cli::parse().command {
+    let cli = Cli::parse();
+    let legacy = cli.legacy;
+    match cli.command {
         Command::FrontendMlir { file } => {
             let source = fs::read_to_string(&file)?;
             let program = spatial::extract_logical_program(&source).map_err(|error| {
@@ -1537,6 +1605,16 @@ fn run() -> AppResult<bool> {
                 shell_quote(&name.display().to_string())
             );
         }
+        Command::Check { file, physical_map } if !legacy => {
+            if physical_map.is_some() {
+                return Err(format!("--physical-map {LEGACY_ONLY}").into());
+            }
+            let project = Project::find(file.as_deref())?;
+            let scratch = project.target().join("check");
+            let compiled = fabric_build(&project, &scratch);
+            let _ = fs::remove_dir_all(&scratch);
+            compiled?;
+        }
         Command::Check { file, physical_map } => {
             let project = Project::find(file.as_deref())?;
             let compiled = build(&project)?;
@@ -1647,6 +1725,16 @@ fn run() -> AppResult<bool> {
                 }
             }
         }
+        Command::Build { file } if !legacy => {
+            let project = Project::find(file.as_deref())?;
+            let compiled = fabric_build(&project, &project.target())?;
+            for ext in ["hex", "plan.json", "mesh.json"] {
+                println!(
+                    "  wrote  {}",
+                    fabric::suffixed(&compiled.stem, ext).display()
+                );
+            }
+        }
         Command::Build { file } => {
             let project = Project::find(file.as_deref())?;
             let build = build(&project)?;
@@ -1654,6 +1742,39 @@ fn run() -> AppResult<bool> {
             let image = project.target().join("image.bin");
             fs::write(&image, &build.image)?;
             println!("  wrote  {}", image.display());
+        }
+        Command::Run {
+            test,
+            physical_map,
+            file,
+        } if !legacy => {
+            if physical_map.is_some() {
+                return Err(format!("--physical-map {LEGACY_ONLY}").into());
+            }
+            let Some(test) = test else {
+                return Err(format!(
+                    "the interactive console (`spatial run` without --test) {LEGACY_ONLY}"
+                )
+                .into());
+            };
+            let project = Project::find(file.as_deref())?;
+            let compiled = fabric_build(&project, &project.target())?;
+            println!();
+            let only = Some(test.as_str()).filter(|name| !name.is_empty());
+            if let Some(name) = only.filter(|name| !compiled.tests.iter().any(|t| t == name)) {
+                return Err(format!(
+                    "no test named \"{name}\"; tests: {}",
+                    compiled.tests.join(", ")
+                )
+                .into());
+            }
+            if compiled.tests.is_empty() {
+                return Err("this program has no tests; add `test \"name\" { ... }`".into());
+            }
+            let animation = preview::Animation::start("spatial run --test", "running on the RTL");
+            let outcomes = fabric::run(&project, &compiled, only, &|s| animation.status(s));
+            drop(animation);
+            return Ok(fabric_report(&outcomes?, compiled.tests.len()));
         }
         Command::Run {
             test,

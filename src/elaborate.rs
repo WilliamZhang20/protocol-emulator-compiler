@@ -155,7 +155,7 @@ pub(crate) struct Chip<'a> {
     /// graphs expose the two PX8 FIRE outputs instead of actor outputs.
     pub protocol_action_lines: HashMap<String, [Option<Line>; 3]>,
     /// `machine` and `compare` names: they compile only for the reorganised
-    /// fabric (circt_lab/fabric_build.py). With `plan_only` (a test plan,
+    /// fabric (circt/fabric_build.py). With `plan_only` (a test plan,
     /// which needs no image) anything reading them is left unconnected;
     /// otherwise it is refused.
     pub fabric_only: HashMap<String, &'static str>,
@@ -540,7 +540,7 @@ fn elaborate_inner<'a>(
                         name.span,
                         format!(
                             "`{}` is a {}: it compiles only for the reorganised fabric \
-                             (protocol-emulator-compiler circt_lab/fabric_build.py), not this chip",
+                             (protocol-emulator-compiler circt/fabric_build.py), not this chip",
                             name.text,
                             if matches!(item, Item::Machine { .. }) {
                                 "machine"
@@ -909,7 +909,7 @@ fn elaborate_inner<'a>(
                 if let (Some(enable), false) = (enable, chip.plan_only) {
                     return Err(Error::new(
                         enable.span,
-                        "this chip's pins have no fabric drive enable; a `while` pin needs the mesh (circt_lab/fabric_build.py)",
+                        "this chip's pins have no fabric drive enable; a `while` pin needs the mesh (circt/fabric_build.py)",
                     ));
                 }
                 chip.pin(name, mode, source.as_ref())?

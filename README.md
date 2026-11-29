@@ -15,56 +15,103 @@ spatial run --test
 | --- | --- |
 | `spatial new NAME` | Create `NAME/main.spt` |
 | `spatial check` | Check the program fits the chip |
-| `spatial build` | Write `target/image.bin` |
+| `spatial build` | Write the configuration vector, tests and interface to `target/` |
 | `spatial run --test` | Build, then run every `test` in RTL simulation (`--test=NAME` for one) |
-| `spatial run` | Build, then type test statements at the program on a simulated chip |
+| `spatial --legacy run` | Build for the legacy chip, then type test statements at the program in simulation |
 
-`spatial check` and `spatial build` show both resource totals and the physical
-assignment for each named tile: tile index, configuration address, and the
-pulse or level lines it drives. Pin-edge cells appear under their generated
-`uioN.rise` or `uioN.fall` names.
+Commands find the nearest `main.spt`, or take a file: `spatial run --test examples/spi.spt`.
+
+## Backends
+
+**The default backend is the CIRCT fabric flow** (`circt/`): it lowers the
+program to actors on the actor chip, places and routes it on the chip's
+switches, checks the configuration with an independent decoder, and runs the
+tests at the chip's pins. Its target is `mesh_3x5_A3G` (a 3 x 5 grid of
+timers, shifters, logic cells, a CRC and I/O cells, one switch per 2 x 2 group
+of cells), the chip that passed GDS, gate-level tests and precheck (RTL
+`8ae6b71`). The runner pins protocol-emulator `9cdcfb1` on
+`experiment/group-switch`: the same chip RTL plus the held-out matrix's
+`serial_device` peer (`src/fabric.rs`, `RTL_REVISION`).
+
+- `spatial check` compiles and prints the placement, one line per cell.
+- `spatial build` writes `target/main.mesh_3x5_A3G.{hex,plan.json,mesh.json}`:
+  the configuration vector, the tests and the interface.
+- `spatial run --test` builds, then runs every `test` at the mesh pins in the
+  RTL's own runner (`test/Makefile.mesh`), against the RTL's reference peers.
+
+A refusal names its class: `hardware` (proven by counting resources),
+`compiler` (not lowered yet), or `routing` (no routing found; heuristic).
+
+Running tests needs Python 3.10+, [uv](https://docs.astral.sh/uv/) (the
+locked cocotb environment), git, make, and Icarus Verilog or Verilator. The
+first run fetches the RTL into `~/.cache/spatial`. Options:
+
+| Variable | Effect |
+| --- | --- |
+| `SPATIAL_RTL_DIR=/path/to/protocol-emulator` | Use a local RTL checkout. It must contain `test/Makefile.mesh` |
+| `SPATIAL_SIM=icarus` or `verilator` | Choose the simulator. Icarus is the default when installed |
+| `SPATIAL_COCOTB_CONFIG=/path/to/cocotb-config` | Use your own cocotb (e.g. OSS CAD Suite's) instead of the uv environment |
+
+The interactive console (`spatial run` without `--test`) and `--physical-map`
+belong to the legacy backend.
+
+### The legacy backend (`--legacy`)
+
+`spatial --legacy check|build|run` uses the original compiler for the 8x4
+lane chip (`HARDWARE_REVISION`, writing `target/image.bin`).
+
+`spatial --legacy check` and `spatial --legacy build` show both resource
+totals and the physical assignment for each named tile: tile index,
+configuration address, and the pulse or level lines it drives. Pin-edge cells
+appear under their generated `uioN.rise` or `uioN.fall` names.
 
 To compare configured edges against coordinates extracted from an OpenDB
-placement, pass the coordinate JSON to `spatial check`:
+placement, pass the coordinate JSON to `spatial --legacy check`:
 
 ```sh
-spatial check examples/memory_dual_channel.spt \
+spatial --legacy check examples/memory_dual_channel.spt \
   --physical-map docs/spatial-placement-vector-output.json
-spatial run --test --physical-map docs/spatial-placement-vector-output.json \
+spatial --legacy run --test --physical-map docs/spatial-placement-vector-output.json \
   examples/memory_dual_channel.spt
 ```
 
 This reports per-edge and aggregate Manhattan distances between placed state
-centroids and GPIO terminals, then searches unique timer-index assignments for
-the same workload. Missing physical endpoints are counted and excluded from
-the cost. These coordinates are a placement-locality proxy; they are not
-routed wire lengths, timing, or PPA results.
-With `spatial run --test --physical-map`, the compiler recompiles the timer
-index candidate with the lowest modeled distance and runs the program tests
-against that image.
+centroids and GPIO terminals. It then searches unique timer-index assignments
+for the same workload. Missing physical endpoints are counted and excluded
+from the cost. These coordinates are a placement-locality proxy, not routed
+wire lengths, timing or PPA results. With `--legacy run --test
+--physical-map`, the compiler recompiles the timer-index candidate with the
+lowest modelled distance and runs the program's tests against that image.
 
-Commands find the nearest `main.spt`, or take a file: `spatial run --test examples/spi.spt`.
-Running tests also needs [uv](https://docs.astral.sh/uv/), git, make, a C++
-compiler and Verilator 5.036 or newer. The first run fetches and builds the RTL
-once into `~/.cache/spatial`.
+The legacy simulator needs Verilator 5.036 or newer. Programs mapped to
+protocol actors need actor ABI 2, which the pinned legacy revision (ABI 1)
+lacks: simulation checks the RTL for the ABI marker and reports a mismatch
+before building. `SPATIAL_RTL_DIR` must then contain `test/Makefile`. For
+RTL cycle occupancy, set `SPATIAL_PROFILE_RTL=1`. The run report then
+includes:
 
-Most of this branch targets the 8×4 RTL revision in `HARDWARE_REVISION`.
-Programs mapped to protocol actors require the newer actor ABI 2 in the
-local RTL experiment; the pinned revision uses ABI 1. Actor images built by
-this compiler must not be loaded onto ABI 1 hardware. Simulation checks the
-RTL source for the ABI marker and reports a mismatch before building.
-For testing against a local architecture worktree, set
-`SPATIAL_RTL_DIR=/path/to/protocol-emulator` when running `spatial run`.
-The local checkout must contain `test/Makefile`; simulation builds that checkout
-and leaves the compiler repository's hardware pin unchanged.
-For RTL cycle occupancy, set `SPATIAL_PROFILE_RTL=1` as well. The run report
-then includes per-test sequencer event/FIFO wait share, shifter-active share,
-maximum concurrent shifters, SRAM-port busy fraction, and correlated TX FIFO
-empty stalls. For stored streams it also reports the controller scheduling
-interval from an SRAM data read to an engine FIFO push; this is not SRAM macro
-latency. Full state occupancy is retained as an `RTL_PROFILE` record in
-`target/simulation.log`. This probe is RTL-only and does not report physical
-wire locality; use routed implementation reports for that.
+- per-test sequencer event and FIFO wait share;
+- shifter-active share and the maximum number of concurrent shifters;
+- SRAM-port busy fraction and correlated TX FIFO empty stalls;
+- for stored streams, the controller's scheduling interval from an SRAM
+  data read to an engine FIFO push (not SRAM macro latency).
+
+The full state occupancy is kept as an `RTL_PROFILE` record in
+`target/simulation.log`.
+
+## Repository layout
+
+- `src/`: the frontend (parser, elaboration, test plans, `model-ir`), the
+  CLI (`main.rs`, `fabric.rs` for the default backend), and the legacy
+  backend.
+- `circt/`: the default compiler: `fabric_arch` (contracts),
+  `fabric_lower` (actors from the frontend's IR), `fabric_map` (place, route,
+  emit, check), `fabric_group` (group switches) and `fabric_build`.
+  - its tests: `test_fabric_lower.py`, `test_fabric_map.py`;
+  - `heldout/`: the held-out protocol matrix;
+  - `switch_study/`: the switch-sharing study.
+- `circt/lab/`: experiments (the grid and lane prototypes, the MLIR
+  dialect, temporal and coded-stream images) and their own `test.sh`.
 
 ## Examples
 
@@ -154,7 +201,7 @@ Editor highlighting for VS Code, Vim, Neovim, Emacs, Helix and Zed: [`editors/`]
 
 These describe protocol behaviour; how the compiler implements them is
 the target's business (the reorganised fabric uses contexted switches and
-the word network's compare, see `circt_lab/fabric_lower.py`). They compile
+the word network's compare, see `circt/fabric_lower.py`). They compile
 only for the reorganised fabric: `spatial build` and `spatial check`
 refuse them, and `spatial test-plan` and `spatial model-ir` accept them.
 

@@ -4,7 +4,7 @@ The question: Spatial, RipTide and other spatial or dataflow programming
 models. What can they do for `.spt` and this compiler, what can't they, and
 how should the frontend serve both spatial mapping and the space of
 protocols? The evidence comes from the actor chip (`mesh_3x5_A3G`, GDS
-passed) and its 26 programs, plus the held-out matrix (`circt_lab/heldout`).
+passed) and its 26 programs, plus the held-out matrix (`circt/heldout`).
 
 ## 1. What a protocol program is (and an accelerator program is not)
 
@@ -67,7 +67,7 @@ Control flow becomes dataflow operators (steer, carry, invariant, merge,
 order), and RipTide runs those **in the NoC routers**, not in PEs, so PEs
 do arithmetic only. The NoC is statically routed, and firing is elastic.
 
-**What it shows us, measured** (`circt_lab/heldout/lut_census.py`, 26
+**What it shows us, measured** (`circt/heldout/lut_census.py`, 26
 programs on A3G):
 
 | LUT function | count |
@@ -214,7 +214,7 @@ latency.
      the compiler fails;
    - **language:** the frontend can't say it;
    - **timing:** it compiles but is late at the pin.
-   - `circt_lab/heldout/run.py` implements this classification.
+   - `circt/heldout/run.py` implements this classification.
 6. **Spec-driven reference peers.** Each family's peer is written from the
    family's spec (`test/peers/serial.py`), not from the program, so the
    matrix referees the chip with something the compiler never saw.
