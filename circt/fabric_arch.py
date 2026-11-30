@@ -253,7 +253,7 @@ def verilog_params(contract):
     if contract['layout'].get('ctx_tracks', 0b1111) != 0b1111:
         p['CTX_TRACKS'] = f"4'd{contract['layout']['ctx_tracks']}"
     if contract['layout'].get('actor'):
-        p['ACTOR'] = 1
+        p['ACTOR'] = 2 if contract['layout']['actor'].get('registered') else 1
     g = contract['layout'].get('group')
     if g:
         if (g['w'], g['h']) != (2, 2):
@@ -568,6 +568,13 @@ def _blank_fill(a3g, name, at0, at8):
                       group={'w': 2, 'h': 2, 'T': 3, 'split': 1})
     c['latency'] = dict(c['latency'], pad_to_sample=PAD_TO_SAMPLE)
     c['host'] = dict(a3g.get('host', {}))
+    # Registered actor outputs (mesh.v ACTOR=2): a selection arrives one clock
+    # after its inputs, so no path crosses an actor combinationally and the
+    # chip's static timing covers every route (RTL tools/sta/sweep.sh found
+    # combinational actor chains up to 12.5 ns past the clock on A3H). The
+    # lowering delays the paths that meet a selection to match
+    # (fabric_lower.balance_latency).
+    c['layout'] = dict(c['layout'], actor=dict(c['layout']['actor'], registered=True))
     return c
 
 

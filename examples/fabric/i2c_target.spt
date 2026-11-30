@@ -85,12 +85,15 @@ test "a repeated START readdresses within one transaction" {
     expect data.read(4) == [0x01, 0x02, 0x03, 0x05]
 }
 
-// The fastest bus measured to work on the reorganised fabric: 10 clocks per
-// SCL period (5 MHz at 50 MHz). At 8 the acknowledge of a data byte, raised
-// by the shifter's word event after the synchronised SCL rise, comes after
-// SCL has fallen (FABRIC_REORG.md, I2C target timing envelope).
-test "a fast bus: 10 clocks per SCL period" {
-    attach i2c_controller(scl: scl, sda: sda, half: 5, hold: 1) as ctl
+// The fastest bus measured to work with registered control actors
+// (mesh_3x5_A3H, RTL mesh.v ACTOR=2): 12 clocks per SCL period (4.2 MHz at
+// 50 MHz). The actor's registered output moves the acknowledge one clock
+// later than on a combinational actor, whose bound was 10 (at 8 the
+// acknowledge of a data byte, raised by the shifter's word event after the
+// synchronised SCL rise, comes after SCL has fallen: FABRIC_REORG.md, I2C
+// target timing envelope).
+test "a fast bus: 12 clocks per SCL period" {
+    attach i2c_controller(scl: scl, sda: sda, half: 6, hold: 1) as ctl
     ctl.write([0x90, 0xA5, 0x5A])
     ctl.write([0x90, 0xFF])
     expect ctl.read(5) == [0, 0, 0, 0, 0]

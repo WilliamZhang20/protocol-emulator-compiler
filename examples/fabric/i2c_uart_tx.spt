@@ -76,8 +76,9 @@ export stream send: host -> sender
 
 // ─── tests ───────────────────────────────────────────────
 
+// half 6: the fastest I2C bus with registered control actors (i2c_target.spt).
 test "I2C writes and a UART transmission at the same time" {
-    attach i2c_controller(scl: scl, sda: sda, half: 5, hold: 1) as ctl
+    attach i2c_controller(scl: scl, sda: sda, half: 6, hold: 1) as ctl
     attach uart_device(from_chip: tx, to_chip: terminal_rx, bit: BIT) as terminal
     ctl.write([0x90, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77])
     ctl.write([0x92, 0x99])

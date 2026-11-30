@@ -1118,16 +1118,157 @@ class Lowering:
                         'outs': sel[m] + [[ac['select']['zero']] * ac['outputs']] * (ac['states'] - len(f['states'])),
                         'luts': [], 'flags': [],
                         # each local passes the inputs it selects in some state (rows only
-                        # change the state, a register): loop-checked by the mapper
-                        'comb': {f'q{j}': sorted({f's{sl - ac["select"]["input_first"]}' for row in sel[m]
+                        # change the state, a register): loop-checked by the mapper.
+                        # Registered outputs (mesh.v ACTOR=2) pass nothing combinationally.
+                        'comb': {} if ac.get('registered') else
+                                {f'q{j}': sorted({f's{sl - ac["select"]["input_first"]}' for row in sel[m]
                                                   for sl in [row[j]] if sl >= ac['select']['input_first']})
                                  for j in range(len(outs[m]))}}
             for k, sig in enumerate(ins[m]):
                 connect[f'{t}.s{k}'] = sig
             report[m] = {'transition_clocks': 1, 'states': len(f['states']), 'inputs': len(ins[m]),
                          'outputs': len(outs[m]), 'actor': t}
+            if ac.get('registered'):
+                report[m]['output_clocks'] = 1
         self.fsms = {}
         self.control_report = report
+        if ac.get('registered'):
+            self.balance_registered_actors(tiles, connect)
+
+    def balance_registered_actors(self, tiles, connect):
+        """Registered actor outputs (mesh.v ACTOR=2) arrive one clock after
+        the inputs they select. Every signal gets a lag (clocks behind its
+        source-level timing): an actor output one more than its inputs, a
+        tile output or LUT the same as its inputs. Wherever inputs of one
+        consumer (an actor, a tile, a pad, a LUT's leaves and enable) differ,
+        the earlier ones are delayed to the latest (identity-LUT registers,
+        `delay`), so each consumer sees them in their source relative timing.
+        That covers a pulse an actor passes through (usb_device's tx.start
+        is a selected `go`: the shifter's shift tick is delayed with it, and
+        through the shifter so are the EOP counters that read its busy) and
+        a pulse ANDed with a selected one (ACTOR_FABRIC.md section 13).
+        End conditions (a timer's stop, a counter's clear) and a start fed by
+        another tile's status are neither aligned nor followed: one clock
+        late only runs that timer or counter a clock longer, or starts that
+        frame a clock later as a whole, and they close the loops
+        (usb_device: tx -> eop -> tx_bit.stop; swd: bits.active ->
+        clock.start -> clock.rise -> actor -> bits.sample, where the shifter's
+        shift must be delayed with its selected sample).
+        Between actors that read each other (directly or through other
+        actors: i2c's bus and byte machines) every edge is a loop edge, taken
+        at its lag, whichever the walk reaches first: delaying one machine's
+        other inputs to its partner's lag gains nothing (the partner reads it
+        back a clock late too) and costs logic (i2c_target_rw: a fourth
+        logic cell). Any other loop input is taken at its lag as found (no
+        delay can align a loop). Pins are the boundary. A pad drive is aligned like any
+        consumer, so a delayed tile reaches its pins later as a whole. An
+        input pin (its level or an edge event) is never delayed and sets no
+        lag: what the far end sends follows our own pin edges when we clock
+        it (swd: delaying SWDIO to a lagged SWCLK timer read every bit one
+        early), and is on its own time when it clocks us.
+        Reported per aligned consumer in `control_report['_balanced']`."""
+        self.ctl_depth = getattr(self, 'ctl_depth', {})
+        actors = {t for t, v in tiles.items() if v.get('mode') == 'control'}
+        ends = {'stop', 'clear'}
+        inputs = {}                                    # block -> its connect keys
+        for k in connect:
+            if '.' in k and isinstance(connect[k], str):
+                inputs.setdefault(k.rsplit('.', 1)[0], []).append(k)
+        lag, busy, balanced = {}, set(), {}
+        reads = {a: {connect[k].split('.', 1)[0] for k in inputs.get(a, [])} & actors for a in actors}
+
+        def reach(src, dst):
+            """Does actor dst read actor src's output, directly or through actors?"""
+            todo, seen = [src], {src}
+            while todo:
+                x = todo.pop()
+                for y in actors:
+                    if x in reads[y] and y not in seen:
+                        if y == dst:
+                            return True
+                        seen.add(y)
+                        todo.append(y)
+            return False
+        mutual = lambda a, b: a in actors and b in actors and reach(a, b) and reach(b, a)
+        pins = {n for n, _ in self.events.values()}
+
+        def of(v):
+            """The lag of a signal (settling what produces it)."""
+            if not isinstance(v, str):
+                return 0
+            if v in self.ctl_depth and v.startswith('lut:~dly'):
+                return self.ctl_depth[v]
+            if v.startswith('lut:') and v[4:] in self.luts:
+                return settle_lut(v[4:])
+            blk = v.split('.', 1)[0]
+            if blk in inputs or blk in tiles:
+                return settle(blk)
+            return 0
+
+        def align(items, what):
+            """items: [(read, write)]; delay each to the latest lag."""
+            lags = []
+            for rd, wr in items:
+                if rd() in pins:
+                    continue
+                lags.append((of(rd()), rd, wr))
+            top = max((l for l, _, _ in lags), default=0)
+            for l, rd, wr in lags:
+                if l < top:
+                    wr(self.delay(rd(), top - l))
+                    balanced[what] = top
+            return top
+
+        def settle(blk):
+            if blk in lag:
+                return lag[blk]
+            if blk in busy:                            # a loop: taken at its lag as found
+                return 0
+            busy.add(blk)
+            keys = [k for k in inputs.get(blk, []) if k.rsplit('.', 1)[1] not in ends
+                    and not (k.rsplit('.', 1)[1] == 'start' and connect[k].split('.', 1)[0] in tiles
+                             and connect[k].split('.', 1)[0] not in actors)]
+            fresh = [k for k in keys if not _loops_back(connect[k], blk)
+                     and not mutual(connect[k].split('.', 1)[0], blk)]
+            top = align([(lambda k=k: connect[k], lambda v, k=k: connect.__setitem__(k, v)) for k in fresh], blk)
+            busy.discard(blk)
+            lag[blk] = top + (1 if blk in actors else 0)
+            if blk in actors:
+                for j in range(self.actor['outputs']):
+                    self.ctl_depth[f'{blk}.q{j}'] = lag[blk]
+            return lag[blk]
+
+        def _loops_back(v, blk):
+            """Is v produced by a block now being settled (a loop input)?"""
+            if not isinstance(v, str):
+                return False
+            if v.startswith('lut:') and v[4:] in self.luts:
+                return f'lut:{v[4:]}' in busy
+            return v.split('.', 1)[0] in busy
+
+        def settle_lut(n):
+            key = f'lut:{n}'
+            if key in lag:
+                return lag[key]
+            if key in busy:
+                return 0
+            busy.add(key)
+            l = self.luts[n]
+            items = [(lambda i=i, l=l: l['leaves'][i], lambda v, i=i, l=l: l['leaves'].__setitem__(i, v))
+                     for i in range(len(l['leaves'])) if not _loops_back(l['leaves'][i], key)]
+            if isinstance(l.get('enable'), str) and not _loops_back(l['enable'], key):
+                items.append((lambda l=l: l['enable'], lambda v, l=l: l.__setitem__('enable', v)))
+            top = align(items, key)
+            busy.discard(key)
+            lag[key] = top
+            return top
+        for blk in sorted(set(inputs) | actors):
+            settle(blk)
+        for n in list(self.luts):
+            if not n.startswith('~dly'):
+                settle_lut(n)
+        if balanced:
+            self.control_report['_balanced'] = balanced
 
     def machines_to_luts(self, connect):
         """Every machine becomes one-hot state registers in logic tiles and
