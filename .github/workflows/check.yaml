@@ -15,32 +15,6 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - run: RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
-      - uses: YosysHQ/setup-oss-cad-suite@v4
-        with:
-          version: '2026-10-26'
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      # The legacy compiler emits actor ABI 2 for some examples. The default
-      # pinned hardware predates that ABI; use the matching experimental RTL
-      # for this legacy-backend regression, not the new SRAM-fabric top.
-      - name: Checkout legacy actor ABI 2 RTL
-        uses: actions/checkout@v4
-        with:
-          repository: WilliamZhang20/protocol-emulator
-          ref: c05303461c8a7d197702c53310dda13065539c1b
-          path: legacy-actor-rtl
-      - name: Run legacy backend examples on compatible RTL
-        env:
-          SPATIAL_RTL_DIR: ${{ github.workspace }}/legacy-actor-rtl
-        run: |
-          cargo build --locked
-          for example in examples/*.spt; do target/debug/spatial --legacy run --test "$example"; done
-          python3 tests/ethernet_cases.py target/debug/spatial
-      - name: A new project works from an installed binary
-        env:
-          SPATIAL_RTL_DIR: ${{ github.workspace }}/legacy-actor-rtl
-        run: |
-          cargo install --locked --path . --root /tmp/spatial
-          cd /tmp && /tmp/spatial/bin/spatial new hello && cd hello && /tmp/spatial/bin/spatial --legacy run --test
   # The default backend: the CIRCT fabric flow (circt/) on the actor chip at
   # the RTL revision src/fabric.rs pins (one source of truth).
   default-backend:

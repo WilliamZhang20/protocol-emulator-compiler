@@ -6,8 +6,7 @@
 //! program for [`CONTRACT`], and writes `NAME.hex`, `NAME.plan.json` and
 //! `NAME.mesh.json`. Tests run at the mesh pins in the RTL's own runner
 //! (`test/Makefile.mesh` at [`RTL_REVISION`]), inside the locked `uv`
-//! environment `sim/` provides (cocotb). `--legacy` selects the old lane
-//! backend instead (`simulator.rs`).
+//! environment `sim/` provides (cocotb, `simulator.rs`).
 use crate::{AppResult, project::Project, simulator};
 use std::{
     collections::BTreeMap,

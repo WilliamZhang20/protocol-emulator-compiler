@@ -1,5 +1,9 @@
 # Architecture laboratory
 
+> **Legacy (2026-11-30):** this lab studied the 8x4 lane chip. `model-graph`
+> was removed with the legacy backend; `model-ir`, `model-protocol`,
+> `model-memory` and `model-stream` remain.
+
 The laboratory compares explicitly specified hypotheses. Its outputs are models,
 not proofs of protocol correctness, RTL performance, physical timing, or area.
 Keep the workload, compiler revision, hardware revision, candidate parameters,

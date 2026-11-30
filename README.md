@@ -17,7 +17,6 @@ spatial run --test
 | `spatial check` | Check the program fits the chip |
 | `spatial build` | Write the configuration vector, tests and interface to `target/` |
 | `spatial run --test` | Build, then run every `test` in RTL simulation (`--test=NAME` for one) |
-| `spatial --legacy run` | Build for the legacy chip, then type test statements at the program in simulation |
 
 Commands find the nearest `main.spt`, or take a file: `spatial run --test examples/spi.spt`.
 
@@ -59,58 +58,17 @@ first run fetches the RTL into `~/.cache/spatial`. Options:
 With OSS CAD Suite's Icarus on `PATH`, its bundled cocotb is used automatically:
 the suite's simulators set `PYTHONHOME` to its own Python, so only that cocotb can load.
 
-The interactive console (`spatial run` without `--test`) and `--physical-map`
-belong to the legacy backend.
-
-### The legacy backend (`--legacy`)
-
-`spatial --legacy check|build|run` uses the original compiler for the 8x4
-lane chip (`HARDWARE_REVISION`, writing `target/image.bin`).
-
-`spatial --legacy check` and `spatial --legacy build` show both resource
-totals and the physical assignment for each named tile: tile index,
-configuration address, and the pulse or level lines it drives. Pin-edge cells
-appear under their generated `uioN.rise` or `uioN.fall` names.
-
-To compare configured edges against coordinates extracted from an OpenDB
-placement, pass the coordinate JSON to `spatial --legacy check`:
-
-```sh
-spatial --legacy check examples/memory_dual_channel.spt \
-  --physical-map docs/spatial-placement-vector-output.json
-spatial --legacy run --test --physical-map docs/spatial-placement-vector-output.json \
-  examples/memory_dual_channel.spt
-```
-
-This reports per-edge and aggregate Manhattan distances between placed state
-centroids and GPIO terminals. It then searches unique timer-index assignments
-for the same workload. Missing physical endpoints are counted and excluded
-from the cost. These coordinates are a placement-locality proxy, not routed
-wire lengths, timing or PPA results. With `--legacy run --test
---physical-map`, the compiler recompiles the timer-index candidate with the
-lowest modelled distance and runs the program's tests against that image.
-
-The legacy simulator needs Verilator 5.036 or newer. Programs mapped to
-protocol actors need actor ABI 2, which the pinned legacy revision (ABI 1)
-lacks: simulation checks the RTL for the ABI marker and reports a mismatch
-before building. `SPATIAL_RTL_DIR` must then contain `test/Makefile`. For
-RTL cycle occupancy, set `SPATIAL_PROFILE_RTL=1`. The run report then
-includes:
-
-- per-test sequencer event and FIFO wait share;
-- shifter-active share and the maximum number of concurrent shifters;
-- SRAM-port busy fraction and correlated TX FIFO empty stalls;
-- for stored streams, the controller's scheduling interval from an SRAM
-  data read to an engine FIFO push (not SRAM macro latency).
-
-The full state occupancy is kept as an `RTL_PROFILE` record in
-`target/simulation.log`.
+The legacy lane backend (`--legacy`: the 8x4 lane chip, `target/image.bin`,
+its interactive console, `--physical-map`, and its own simulator) was
+removed on 2026-11-30; it is in the history (e.g. commit 793db53). The
+frontend still elaborates against that chip's resource model when it checks
+a program (`src/elaborate.rs`, `hardware.rs`, `control.rs`, `px8.rs`); making
+that check hardware-independent is the next step.
 
 ## Repository layout
 
-- `src/`: the frontend (parser, elaboration, test plans, `model-ir`), the
-  CLI (`main.rs`, `fabric.rs` for the default backend), and the legacy
-  backend.
+- `src/`: the frontend (parser, elaboration, test plans, `model-ir`) and
+  the CLI (`main.rs`, `fabric.rs`).
 - `circt/`: the default compiler: `fabric_arch` (contracts),
   `fabric_lower` (actors from the frontend's IR), `fabric_map` (place, route,
   emit, check), `fabric_group` (group switches) and `fabric_build`.
@@ -568,9 +526,8 @@ models report their assumptions and are not RTL or physical verification.
 A `parallel` block may send different-length constant streams to the two
 shifters. The controller interleaves their SRAM data, marks each stream's last
 byte, and then drains the longer stream; FIFO backpressure can stall both.
-`spatial model-graph FILE` reports the selected transfer schedule and exact
-shared-SRAM image layout. See [the architecture laboratory](docs/architecture-laboratory.md)
-for its scope and limits.
+(`spatial model-graph`, which reported the legacy chip's transfer schedule
+and SRAM image layout, was removed with the legacy backend.)
 
 `spatial model-ir FILE` extracts logical protocol state machines without
 allocating the current chip. `spatial model-protocol` compares their reachable,
