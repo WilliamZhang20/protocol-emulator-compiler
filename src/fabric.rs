@@ -17,13 +17,14 @@ use std::{
     process::{Command, Stdio},
 };
 
-/// The chip the default backend targets: one switch per 2 x 2 group of
-/// cells (GDS, gl_test and precheck passed).
-pub(crate) const CONTRACT: &str = "mesh_3x5_A3G";
+/// The chip the default backend targets: A3G plus blank-cell fill (a
+/// shifter at cell 0, a timer at cell 8) and registered control actors
+/// (GDS, gl_test and precheck passed).
+pub(crate) const CONTRACT: &str = "mesh_3x5_A3H";
 /// The RTL commit that implements [`CONTRACT`]: protocol-emulator
-/// `experiment/group-switch` (the chip RTL is 8ae6b71's; later commits add
-/// the `serial_device` peer and the pin-exact `spi`/`jtag` images).
-pub(crate) const RTL_REVISION: &str = "0c1156bfcf67dd8d50f5d81a19f28e6b01dcff17";
+/// `experiment/blank-fill` (the chip RTL is 2634bc4's, CI run 46367538911;
+/// 3bfb547 only fixes an experiment bench).
+pub(crate) const RTL_REVISION: &str = "3bfb54714bdad006fb966822af45dadc3478771b";
 const HARDWARE: &str = "https://github.com/WilliamZhang20/protocol-emulator.git";
 
 const FILES: [(&str, &str); 6] = [
