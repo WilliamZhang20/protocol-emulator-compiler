@@ -171,8 +171,15 @@ def main():
         rtl = None
     if rtl:
         committed = Path(rtl) / 'experiments/grid_fabric/reorg/compiled'
+        if committed.exists() and os.environ.get('RTL_WRITE'):
+            # RTL_WRITE=1: refresh the RTL repository's copy (then commit it there).
+            (committed / f'{C3["name"]}.json').write_text(json.dumps(C3, indent=1) + '\n')
+            for name, (b, _) in vectors.items():
+                (committed / f'{name}.{C3["name"]}.hex').write_text(hexfile(C3, b))
+            print(f'wrote {C3["name"]}.json and {len(vectors)} vectors into {committed}')
         if committed.exists():
-            assert json.loads((committed / f'{C3["name"]}.json').read_text()) == C3, 'RTL contract differs from test_mesh()'
+            assert json.loads((committed / f'{C3["name"]}.json').read_text()) == C3, \
+                'RTL contract differs from test_mesh(): rerun with RTL_WRITE=1 and commit it in the RTL repository'
             for name, (b, _) in vectors.items():
                 assert (committed / f'{name}.{C3["name"]}.hex').read_text() == hexfile(C3, b), \
                     f'RTL repository holds a stale {name} vector: rerun fabric_map.py --hex'
