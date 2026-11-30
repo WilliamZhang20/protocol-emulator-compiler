@@ -1,5 +1,8 @@
 # The spatial programming model for protocols: what to borrow (2026-11-28)
 
+**Status: adopted (2026-11-30) as the frontend direction.** Section 3 is
+the plan; claims below are scoped to what the evidence shows.
+
 The question: Spatial, RipTide and other spatial or dataflow programming
 models. What can they do for `.spt` and this compiler, what can't they, and
 how should the frontend serve both spatial mapping and the space of
@@ -15,7 +18,12 @@ A protocol program has **two contracts** (ACTOR_FABRIC.md):
   turnaround, a sample is mid-bit. Latency is fixed and part of the
   meaning. A late answer is wrong even if its value is right.
 - **Elastic streams.** Bytes between the host, SRAM and the shifters, where
-  only order and values matter. They need bounded buffering, not timing.
+  only order and values matter. They need no timing, but they are not
+  free of bounds: where a stream meets a wire-timed end (a shifter that
+  emits at the bit rate) or a host of unknown speed, its rate and buffer
+  bound must be stated (a minimum host rate, or back-pressure such as the
+  held-status flag). Only stated bounds prove finite buffers and freedom
+  from deadlock; without them a depth is a tested guess.
 
 Accelerator languages are built for the second contract and throughput
 (initiation interval). Protocol hardware is mostly the first contract,
@@ -72,12 +80,15 @@ programs on A3G):
 
 | LUT function | count |
 |---|---|
-| 1 input (wire, not, wire with enable = steer) | 8 |
+| 1 input (wire 2, wire with enable = steer 2, not 2) | 6 |
 | 2-input gate (and, or, nor, and-not) | 17 |
-| subtotal: RipTide-style glue | 23 of 50 (46%) |
+| subtotal: RipTide-style glue (6 + 17) | 23 of 50 LUTs (46%) |
 | mux (3-input selection) | 4 |
 | other 3- and 4-input functions | 23 |
-| (cells in control-actor mode) | 10 |
+| (cells in control-actor mode, not LUTs) | 10 |
+
+(Recounted 2026-11-30 with `circt/heldout/lut_census.py`; the 1-input row
+read 8 before, which did not add up. LUT total 6 + 17 + 4 + 23 = 50.)
 
 So RipTide's premise holds here: half the LUT work is glue. But:
 
@@ -147,9 +158,14 @@ latency.
 ### Kahn process networks and synchronous dataflow (StreamIt, Ptolemy)
 
 **Helps:**
-- Elastic streams with known rates (a shifter emits one byte per 8 or 10
-  bits) give static FIFO depths and deadlock freedom.
-- This sizes our 2-byte FIFOs and SRAM regions by proof, not by test.
+- Where every rate is known and fixed (synchronous dataflow), static FIFO
+  depths and deadlock freedom follow.
+- Ours are fixed only in part. A shifter's rate is set by the wire (one
+  byte per 8 or 10 bits), but a host's is set by its software, and a
+  receiver's by the far end. A stream therefore needs a stated bound at
+  each such end: a minimum rate the host promises, or back-pressure that
+  stalls the producer. With those bounds, our 2-byte FIFOs and SRAM
+  regions are sized by proof; without them, only by test.
 
 **Cannot help:** wire time.
 
@@ -208,12 +224,18 @@ latency.
      or (if ever built) a switch glue slot.
    - This also gives causality checking (Esterel) a natural home.
 5. **Stated bounds in every "impossible"** (the gap framework).
-   - **hardware:** resource counts, or an exact router finding no routing
-     on N placements within K steps;
+   - **hardware:** resource counts, which are a proof; or an exact
+     (SAT) router finding no routing on the N placements it tried within
+     K steps. That is a bounded result, not proof that no mapping exists:
+     the report states N and K, and a later search may still succeed;
    - **mapping:** an exact router or a hand configuration succeeds where
      the compiler fails;
    - **language:** the frontend can't say it;
-   - **timing:** it compiles but is late at the pin.
+   - **timing:** it compiles but is late at the pin, or the circuit its
+     configuration forms misses the clock. The RTL repo's
+     `tools/sta/sweep.sh` times each program's configured circuit on the
+     real GDS (2026-11-29, A3H: the programs that chain two control
+     actors miss 20 ns by up to 12.5 ns, worst case over actor states).
    - `circt/heldout/run.py` implements this classification.
 6. **Spec-driven reference peers.** Each family's peer is written from the
    family's spec (`test/peers/serial.py`), not from the program, so the
