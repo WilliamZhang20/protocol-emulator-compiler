@@ -1,0 +1,207 @@
+{
+ "tiered": {
+  "crc_link_trace": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "ethernet_rx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 3,
+   "hops": 1,
+   "s": 0.0
+  },
+  "ethernet_tx_coded": {
+   "ok": true,
+   "tried": 1,
+   "wires": 4,
+   "hops": 1,
+   "s": 0.1
+  },
+  "i2c_target": {
+   "ok": true,
+   "tried": 1,
+   "wires": 9,
+   "hops": 1,
+   "s": 0.1
+  },
+  "i2c_target_rw": {
+   "ok": true,
+   "tried": 5,
+   "wires": 12,
+   "hops": 2,
+   "s": 0.5
+  },
+  "i2c_uart_tx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 10,
+   "hops": 1,
+   "s": 0.1
+  },
+  "jtag": {
+   "ok": true,
+   "tried": 1,
+   "wires": 4,
+   "hops": 1,
+   "s": 0.1
+  },
+  "loopback": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "memory_bandwidth": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "memory_bandwidth_bit2": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "memory_bandwidth_fast": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "protocol_control": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "protocol_control_controller": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "protocol_control_extended_actor": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "protocol_control_extended_actor_fast": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "ps2": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "ps2_host": {
+   "ok": true,
+   "tried": 1,
+   "wires": 4,
+   "hops": 1,
+   "s": 0.1
+  },
+  "spi": {
+   "ok": true,
+   "tried": 1,
+   "wires": 5,
+   "hops": 1,
+   "s": 0.1
+  },
+  "spi_target": {
+   "ok": true,
+   "tried": 1,
+   "wires": 5,
+   "hops": 2,
+   "s": 0.1
+  },
+  "stored_bytes": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "swd": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.1
+  },
+  "uart": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "uart_pair_rx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 2,
+   "hops": 1,
+   "s": 0.0
+  },
+  "uart_pair_tx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "uart_trio": {
+   "ok": true,
+   "tried": 1,
+   "wires": 6,
+   "hops": 1,
+   "s": 0.1
+  },
+  "usb": {
+   "ok": true,
+   "tried": 18,
+   "wires": 20,
+   "hops": 2,
+   "s": 2.0
+  },
+  "usb_device": {
+   "ok": true,
+   "tried": 1,
+   "wires": 14,
+   "hops": 1,
+   "s": 0.1
+  },
+  "usb_device_in": {
+   "ok": true,
+   "tried": 1,
+   "wires": 13,
+   "hops": 1,
+   "s": 0.1
+  },
+  "usb_device_rx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  }
+ }
+}

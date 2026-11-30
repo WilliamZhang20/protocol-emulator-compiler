@@ -1,0 +1,201 @@
+{
+ "windows_T1": {
+  "crc_link_trace": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "ethernet_rx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.1
+  },
+  "ethernet_tx_coded": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.1
+  },
+  "i2c_target": {
+   "ok": true,
+   "tried": 1,
+   "wires": 4,
+   "hops": 1,
+   "s": 0.1
+  },
+  "i2c_target_rw": {
+   "ok": false,
+   "cls": "routing",
+   "why": "routing: i2c_target_rw/scl_fall: no path to ('ipin', 12, 1)",
+   "tried": 400
+  },
+  "i2c_uart_tx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 5,
+   "hops": 1,
+   "s": 0.1
+  },
+  "jtag": {
+   "ok": true,
+   "tried": 1,
+   "wires": 3,
+   "hops": 1,
+   "s": 0.1
+  },
+  "loopback": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.1
+  },
+  "memory_bandwidth": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "memory_bandwidth_bit2": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "memory_bandwidth_fast": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "protocol_control": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "protocol_control_controller": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "protocol_control_extended_actor": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "protocol_control_extended_actor_fast": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "ps2": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "ps2_host": {
+   "ok": true,
+   "tried": 3,
+   "wires": 4,
+   "hops": 1,
+   "s": 0.3
+  },
+  "spi": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.1
+  },
+  "spi_target": {
+   "ok": false,
+   "cls": "routing",
+   "why": "routing: spi_target/sck_rise: no path to ('ipin', 5, 1)",
+   "tried": 400
+  },
+  "stored_bytes": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.0
+  },
+  "swd": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.1
+  },
+  "uart": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.1
+  },
+  "uart_pair_rx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 2,
+   "hops": 1,
+   "s": 0.1
+  },
+  "uart_pair_tx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 1,
+   "hops": 1,
+   "s": 0.0
+  },
+  "uart_trio": {
+   "ok": false,
+   "cls": "routing",
+   "why": "routing: uart_trio/sender0.active: no path to ('ipin', 11, 0)",
+   "tried": 400
+  },
+  "usb": {
+   "ok": false,
+   "cls": "routing",
+   "why": "routing: usb/bit.tick: no path to ('ipin', 3, 4)",
+   "tried": 400
+  },
+  "usb_device": {
+   "ok": false,
+   "cls": "routing",
+   "why": "routing: usb_device/turn.tick: no path to ('ipin', 1, 0)",
+   "tried": 400
+  },
+  "usb_device_in": {
+   "ok": false,
+   "cls": "routing",
+   "why": "routing: usb_device_in/eop.reached: no path to ('ipin', 3, 3)",
+   "tried": 400
+  },
+  "usb_device_rx": {
+   "ok": true,
+   "tried": 1,
+   "wires": 0,
+   "hops": 0,
+   "s": 0.1
+  }
+ }
+}

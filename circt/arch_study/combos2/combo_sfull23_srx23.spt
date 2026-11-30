@@ -1,0 +1,44 @@
+// Held-out: combo_sfull23_srx23 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 23 cycles
+const u0_MID = 11 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), even, 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+pin u0_rx: in
+timer u0_rx_bit { every: u0_BIT, first: u0_MID, pulse, run: u0_rx.fall until u0_receiver.done }
+shifter u0_receiver { frame: [0, data(8, lsb_first), even, 1], start: u0_rx.fall, shift: u0_rx_bit.tick, sample: u0_rx at u0_rx_bit.tick }
+export stream u0_recv: u0_receiver -> host
+const u1_BIT = 23 cycles
+const u1_MID = 11 cycles
+pin u1_rx: in
+timer u1_rx_bit { every: u1_BIT, first: u1_MID, pulse, run: u1_rx.fall until u1_receiver.done }
+shifter u1_receiver { frame: [0, data(8, lsb_first), 1], start: u1_rx.fall, shift: u1_rx_bit.tick, sample: u1_rx at u1_rx_bit.tick }
+export stream u1_recv: u1_receiver -> host
+
+test "u0_ both ways" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    u0_send.write([0xDE, 0x7A])
+    expect u0_dev.read(2) == [0xDE, 0x7A]
+    u0_dev.write([0x7A, 0xDE])
+    expect u0_recv.read(2) == [0x7A, 0xDE]
+}
+
+test "u1_ receives" {
+    attach serial_device(from_chip: u1_rx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u1_dev.write([0xE5, 0x7F])
+    expect u1_recv.read(2) == [0xE5, 0x7F]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    attach serial_device(from_chip: u1_rx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u0_send.write([0x87, 0xA3, 0xE6, 0x30])
+    u0_dev.write([0x30, 0xE6, 0xA3, 0x87])
+    u1_dev.write([0x64, 0xAC, 0xD1, 0xA7])
+    expect u0_dev.read(4) == [0x87, 0xA3, 0xE6, 0x30]
+    expect u0_recv.read(4) == [0x30, 0xE6, 0xA3, 0x87]
+    expect u1_recv.read(4) == [0x64, 0xAC, 0xD1, 0xA7]
+}

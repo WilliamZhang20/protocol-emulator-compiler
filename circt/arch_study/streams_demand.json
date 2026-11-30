@@ -1,0 +1,8249 @@
+[
+ {
+  "name": "combo_spi1h8_sfull23",
+  "fits": false,
+  "why": "rules: combo_spi1h8_sfull23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ],
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_stx16_stx16",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx16_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    2,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx64_spi1h5",
+  "fits": false,
+  "why": "rules: combo_stx64_spi1h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_srx16_spi0h5",
+  "fits": false,
+  "why": "rules: combo_sfull37_srx16_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ],
+   [
+    2,
+    "tx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    407
+   ],
+   [
+    0,
+    "rx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull37_srx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_stx64_spi0h5",
+  "fits": false,
+  "why": "rules: combo_stx37_stx64_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_sfull64_sfull16",
+  "fits": false,
+  "why": "rules: combo_spi1h8_sfull64_sfull16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    160
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx16_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_sfull16",
+  "fits": false,
+  "why": "rules: combo_spi0h8_sfull16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_stx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull64_spi1h8_sfull23",
+  "fits": false,
+  "why": "rules: combo_sfull64_spi1h8_sfull23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ],
+   [
+    2,
+    "tx",
+    230,
+    false
+   ],
+   [
+    2,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    704
+   ],
+   [
+    2,
+    "tx",
+    230
+   ],
+   [
+    0,
+    "rx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    230
+   ],
+   [
+    2,
+    "rx",
+    230
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx16_spi0h8",
+  "fits": false,
+  "why": "rules: combo_stx16_spi0h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_srx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx64_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx64_sfull23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_spi0h5",
+  "fits": false,
+  "why": "rules: combo_srx37_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_sfull37",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_sfull23_srx64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull23_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ],
+   [
+    1,
+    "rx",
+    230
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx16_srx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_spi1h5_srx23",
+  "fits": false,
+  "why": "rules: combo_sfull23_spi1h5_srx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    230
+   ],
+   [
+    0,
+    "rx",
+    230
+   ],
+   [
+    2,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    230
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx37_spi1h5",
+  "fits": false,
+  "why": "rules: combo_srx37_spi1h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_sfull64_srx37",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull64_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ],
+   [
+    1,
+    "rx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h5_sfull37",
+  "fits": false,
+  "why": "rules: combo_spi0h5_sfull37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_sfull16",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_stx64",
+  "fits": false,
+  "why": "rules: combo_spi0h8_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_stx16_sfull64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx16_sfull64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    2,
+    "tx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx16_spi1h5",
+  "fits": false,
+  "why": "rules: combo_srx16_spi1h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_srx37",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx16_srx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_spi0h5",
+  "fits": false,
+  "why": "rules: combo_srx64_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_srx37_srx64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx37_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h5_stx23",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_spi1h5",
+  "fits": false,
+  "why": "rules: combo_sfull23_spi1h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    230
+   ],
+   [
+    0,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_sfull37",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ],
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_sfull37_spi0h8",
+  "fits": false,
+  "why": "rules: combo_stx37_sfull37_spi0h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    128,
+    true
+   ],
+   [
+    2,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    370
+   ],
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "tx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull64_srx64_spi1h8",
+  "fits": false,
+  "why": "rules: combo_sfull64_srx64_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    128,
+    true
+   ],
+   [
+    2,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    640
+   ],
+   [
+    0,
+    "rx",
+    640
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h5_sfull23",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ],
+   [
+    1,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_srx16",
+  "fits": false,
+  "why": "rules: combo_spi0h5_srx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull64_spi1h8",
+  "fits": false,
+  "why": "rules: combo_sfull64_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    640
+   ],
+   [
+    0,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_srx64_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_stx23",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_spi0h5",
+  "fits": false,
+  "why": "rules: combo_stx37_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_srx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_stx16_stx23",
+  "fits": false,
+  "why": "rules: combo_spi0h8_stx16_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ],
+   [
+    2,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h5_stx64_srx37",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx64_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_srx23_spi1h5",
+  "fits": false,
+  "why": "rules: combo_srx37_srx23_spi1h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ],
+   [
+    2,
+    "tx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    370
+   ],
+   [
+    1,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "rx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull37_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_sfull16",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_stx37_stx37",
+  "fits": false,
+  "why": "rules: combo_spi1h8_stx37_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    2,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "tx",
+    370
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    370
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h8_srx16_stx23",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx16_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    230
+   ],
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_srx23_srx23",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ],
+   [
+    2,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    253
+   ],
+   [
+    2,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_sfull23_stx64",
+  "fits": false,
+  "why": "rules: combo_spi1h8_sfull23_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ],
+   [
+    2,
+    "tx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ],
+   [
+    2,
+    "tx",
+    704
+   ],
+   [
+    1,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx37_stx16_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx23_spi0h8",
+  "fits": false,
+  "why": "rules: combo_srx23_spi0h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_srx64_srx37",
+  "fits": false,
+  "why": "rules: combo_spi0h5_srx64_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_sfull64_srx64",
+  "fits": false,
+  "why": "rules: combo_spi1h8_sfull64_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ],
+   [
+    1,
+    "rx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx16_sfull37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_srx23",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_sfull37",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_srx16_sfull16",
+  "fits": false,
+  "why": "rules: combo_spi1h8_srx16_sfull16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    176,
+    false
+   ],
+   [
+    2,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    176
+   ],
+   [
+    1,
+    "rx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx23_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx23_sfull64_srx37",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_spi0h8_stx37",
+  "fits": false,
+  "why": "rules: combo_stx37_spi0h8_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ],
+   [
+    2,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "tx",
+    370
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    370
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx16_sfull16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_stx64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_stx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_stx37",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_sfull64",
+  "fits": false,
+  "why": "rules: combo_spi0h8_sfull64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    1,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_sfull23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx23_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_srx64_sfull16",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ],
+   [
+    2,
+    "tx",
+    176,
+    false
+   ],
+   [
+    2,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    176
+   ],
+   [
+    1,
+    "rx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx37_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_stx16",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_spi0h8",
+  "fits": false,
+  "why": "rules: combo_sfull23_spi0h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    253
+   ],
+   [
+    0,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx23_srx37_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_srx23_sfull64",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ],
+   [
+    2,
+    "tx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_spi1h8",
+  "fits": false,
+  "why": "rules: combo_sfull16_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    160
+   ],
+   [
+    0,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx16_sfull37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx23_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx64_sfull16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_srx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_sfull16_sfull16",
+  "fits": false,
+  "why": "rules: combo_spi0h8_sfull16_sfull16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    160
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h5_stx37_stx37",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx37_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    2,
+    "tx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_stx64",
+  "fits": false,
+  "why": "rules: combo_spi1h8_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_sfull64_srx37",
+  "fits": false,
+  "why": "rules: combo_spi0h8_sfull64_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    1,
+    "rx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx23_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_srx37_sfull37",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx37_sfull37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ],
+   [
+    2,
+    "tx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    370
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h5_sfull23",
+  "fits": false,
+  "why": "rules: combo_spi0h5_sfull23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ],
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_stx64",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx16_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx23_stx23_stx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_spi0h5_srx16",
+  "fits": false,
+  "why": "rules: combo_sfull16_spi0h5_srx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    176
+   ],
+   [
+    0,
+    "rx",
+    176
+   ],
+   [
+    2,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h5_sfull16",
+  "fits": false,
+  "why": "rules: combo_spi0h5_sfull16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_srx64",
+  "fits": false,
+  "why": "rules: combo_spi1h8_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx23_spi1h8",
+  "fits": false,
+  "why": "rules: combo_stx23_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx23_sfull37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_srx37_sfull64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx37_sfull64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    640
+   ],
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx37_sfull64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_stx16",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_srx23",
+  "fits": false,
+  "why": "rules: combo_spi0h5_srx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx23_srx64_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx64_spi0h5",
+  "fits": false,
+  "why": "rules: combo_stx64_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_stx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull64_srx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull64_srx23_sfull37",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ],
+   [
+    2,
+    "tx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    230
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_srx37_stx23",
+  "fits": false,
+  "why": "rules: combo_spi1h8_srx37_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ],
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_spi0h5_sfull23",
+  "fits": false,
+  "why": "rules: combo_srx37_spi0h5_sfull23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ],
+   [
+    0,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx23_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_spi0h5",
+  "fits": false,
+  "why": "rules: combo_sfull16_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    160
+   ],
+   [
+    0,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_srx23_srx16",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ],
+   [
+    2,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ],
+   [
+    2,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    160
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h8_srx37_sfull23",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx37_sfull23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ],
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h5_sfull37_srx16",
+  "fits": false,
+  "why": "rules: combo_spi0h5_sfull37_srx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull23_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_stx23_stx16",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ],
+   [
+    2,
+    "tx",
+    160
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    160
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull37_sfull23",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ],
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_spi0h8",
+  "fits": false,
+  "why": "rules: combo_srx64_spi0h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_stx23_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_sfull37",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ],
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_sfull37_sfull37",
+  "fits": false,
+  "why": "rules: combo_spi1h8_sfull37_sfull37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ],
+   [
+    2,
+    "tx",
+    370,
+    false
+   ],
+   [
+    2,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "tx",
+    370
+   ],
+   [
+    1,
+    "rx",
+    370
+   ],
+   [
+    2,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "rx",
+    370
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx37_sfull16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_sfull23_stx16",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull23_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ],
+   [
+    2,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ],
+   [
+    2,
+    "tx",
+    176
+   ],
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx23_stx16_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_stx37_sfull37",
+  "fits": false,
+  "why": "rules: combo_spi0h8_stx37_sfull37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    370,
+    false
+   ],
+   [
+    2,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    2,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    370
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull23_srx37_stx16",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_srx64",
+  "fits": false,
+  "why": "rules: combo_spi0h5_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_sfull64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_sfull64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_sfull16_srx64",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx23_sfull16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx16_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx16_stx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx23_sfull23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_srx64",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_srx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx64_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_spi1h8",
+  "fits": false,
+  "why": "rules: combo_sfull37_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    407
+   ],
+   [
+    0,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_srx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_stx37_srx64",
+  "fits": false,
+  "why": "rules: combo_spi0h5_stx37_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    2,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_srx37",
+  "fits": false,
+  "why": "rules: combo_spi1h8_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_spi1h8_stx23",
+  "fits": false,
+  "why": "rules: combo_srx64_spi1h8_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ],
+   [
+    0,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_stx64_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull16_sfull64_spi1h8",
+  "fits": false,
+  "why": "rules: combo_sfull16_sfull64_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    128,
+    true
+   ],
+   [
+    2,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "tx",
+    640
+   ],
+   [
+    0,
+    "rx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "tx",
+    640
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull64_sfull16",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ],
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_sfull37_srx37",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    370
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi0h8_stx37",
+  "fits": false,
+  "why": "rules: combo_spi0h8_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_sfull64",
+  "fits": false,
+  "why": "rules: combo_spi0h5_sfull64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    1,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_srx37_srx37",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    370
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull64_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_stx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_srx16_sfull37",
+  "fits": false,
+  "why": "rules: combo_spi0h5_srx16_sfull37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_sfull16_srx64",
+  "fits": false,
+  "why": "rules: combo_spi1h8_sfull16_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ],
+   [
+    2,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    160
+   ],
+   [
+    2,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx23_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_srx23",
+  "fits": false,
+  "why": "rules: combo_spi1h8_srx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_spi0h8_sfull64",
+  "fits": false,
+  "why": "rules: combo_srx64_spi0h8_sfull64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ],
+   [
+    2,
+    "tx",
+    640,
+    false
+   ],
+   [
+    2,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    640
+   ],
+   [
+    0,
+    "rx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    640
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h5_srx37",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_spi0h5_stx23",
+  "fits": false,
+  "why": "rules: combo_srx16_spi0h5_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ],
+   [
+    2,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    230
+   ],
+   [
+    0,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_sfull37_sfull23",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "rx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    253
+   ],
+   [
+    1,
+    "rx",
+    370
+   ],
+   [
+    2,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h8_srx64_stx37",
+  "fits": false,
+  "why": "rules: combo_spi1h8_srx64_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_spi1h8",
+  "fits": false,
+  "why": "rules: combo_sfull23_spi1h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    0,
+    "rx",
+    253,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    253
+   ],
+   [
+    0,
+    "rx",
+    253
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_srx16_stx64",
+  "fits": false,
+  "why": "rules: combo_spi0h8_srx16_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ],
+   [
+    2,
+    "tx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    704
+   ],
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull64_spi0h5_stx16",
+  "fits": false,
+  "why": "rules: combo_sfull64_spi0h5_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    640
+   ],
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    0,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    160
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx23_srx16_spi1h5",
+  "fits": false,
+  "why": "rules: combo_stx23_srx16_spi1h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ],
+   [
+    2,
+    "tx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    253
+   ],
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_srx64_stx37",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx64_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    370
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx23_stx37_srx64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h8_stx23_srx64",
+  "fits": false,
+  "why": "rules: combo_spi1h8_stx23_srx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    253,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    253
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_srx23_srx16",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx23_srx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ],
+   [
+    2,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ],
+   [
+    2,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx23_srx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    253,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull37_srx64_sfull64",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    704,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    704
+   ],
+   [
+    1,
+    "rx",
+    640
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_stx64_sfull64",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h5_sfull64_stx23",
+  "fits": false,
+  "why": "rules: combo_spi0h5_sfull64_stx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    640,
+    false
+   ],
+   [
+    1,
+    "rx",
+    640,
+    false
+   ],
+   [
+    2,
+    "tx",
+    253,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    640
+   ],
+   [
+    2,
+    "tx",
+    253
+   ],
+   [
+    1,
+    "rx",
+    640
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    253
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull37_stx64_sfull37",
+  "fits": false,
+  "why": "resources: not enough shifter 5 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    0,
+    "rx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    704,
+    false
+   ],
+   [
+    2,
+    "tx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    407,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    704
+   ],
+   [
+    2,
+    "tx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    407
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    407
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull37_sfull16",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "tx",
+    407,
+    false
+   ],
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    176
+   ],
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull64_spi0h5",
+  "fits": false,
+  "why": "rules: combo_sfull64_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    704,
+    false
+   ],
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    704
+   ],
+   [
+    0,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_srx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi0h8_sfull37_srx16",
+  "fits": false,
+  "why": "rules: combo_spi0h8_sfull37_srx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    128,
+    true
+   ],
+   [
+    0,
+    "rx",
+    128,
+    true
+   ],
+   [
+    1,
+    "tx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    407,
+    false
+   ],
+   [
+    2,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    407
+   ],
+   [
+    1,
+    "rx",
+    407
+   ],
+   [
+    2,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    176
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h5_stx23_stx64",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx23_stx64: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    230,
+    false
+   ],
+   [
+    2,
+    "tx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    230
+   ],
+   [
+    2,
+    "tx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull16_srx23_spi0h5",
+  "fits": false,
+  "why": "rules: combo_sfull16_srx23_spi0h5: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    160,
+    false
+   ],
+   [
+    0,
+    "rx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ],
+   [
+    2,
+    "tx",
+    80,
+    true
+   ],
+   [
+    2,
+    "rx",
+    80,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    160
+   ],
+   [
+    0,
+    "rx",
+    160
+   ],
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "rx",
+    230
+   ]
+  ]
+ },
+ {
+  "name": "combo_spi1h5_srx23",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx23: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_stx16_stx23",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    2,
+    "tx",
+    230,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    230
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx37_srx37_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    407,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ],
+   [
+    2,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx16_sfull16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_spi0h8_stx16",
+  "fits": false,
+  "why": "rules: combo_srx64_spi0h8_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "rx",
+    704,
+    false
+   ],
+   [
+    1,
+    "tx",
+    128,
+    true
+   ],
+   [
+    1,
+    "rx",
+    128,
+    true
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    2,
+    "tx",
+    160
+   ],
+   [
+    0,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_srx16",
+  "fits": false,
+  "why": "rules: combo_spi1h5_srx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    160
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_sfull23_stx16_spi0h8",
+  "fits": false,
+  "why": "rules: combo_sfull23_stx16_spi0h8: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    230,
+    false
+   ],
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "tx",
+    160,
+    false
+   ],
+   [
+    2,
+    "tx",
+    128,
+    true
+   ],
+   [
+    2,
+    "rx",
+    128,
+    true
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    230
+   ],
+   [
+    1,
+    "tx",
+    160
+   ],
+   [
+    0,
+    "rx",
+    230
+   ]
+  ],
+  "held_2r2w": [
+   [
+    1,
+    "tx",
+    160
+   ]
+  ]
+ },
+ {
+  "name": "combo_srx16_stx16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx23_srx64_sfull64",
+  "fits": false,
+  "why": "resources: not enough shifter 4 > 3",
+  "streams": [
+   [
+    0,
+    "rx",
+    230,
+    false
+   ],
+   [
+    1,
+    "rx",
+    704,
+    false
+   ],
+   [
+    2,
+    "tx",
+    704,
+    false
+   ],
+   [
+    2,
+    "rx",
+    704,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    704
+   ],
+   [
+    2,
+    "rx",
+    704
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "rx",
+    704
+   ]
+  ]
+ },
+ {
+  "name": "combo_sfull16_srx37",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "tx",
+    176,
+    false
+   ],
+   [
+    0,
+    "rx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_srx64_sfull16",
+  "fits": true,
+  "why": "",
+  "streams": [
+   [
+    0,
+    "rx",
+    640,
+    false
+   ],
+   [
+    1,
+    "tx",
+    176,
+    false
+   ],
+   [
+    1,
+    "rx",
+    176,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "rx",
+    176
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_spi1h5_stx37",
+  "fits": false,
+  "why": "rules: combo_spi1h5_stx37: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    80,
+    true
+   ],
+   [
+    0,
+    "rx",
+    80,
+    true
+   ],
+   [
+    1,
+    "tx",
+    370,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    1,
+    "tx",
+    370
+   ]
+  ],
+  "held_2r2w": []
+ },
+ {
+  "name": "combo_stx37_spi0h5_stx16",
+  "fits": false,
+  "why": "rules: combo_stx37_spi0h5_stx16: unknown signal open",
+  "streams": [
+   [
+    0,
+    "tx",
+    370,
+    false
+   ],
+   [
+    1,
+    "tx",
+    80,
+    true
+   ],
+   [
+    1,
+    "rx",
+    80,
+    true
+   ],
+   [
+    2,
+    "tx",
+    160,
+    false
+   ]
+  ],
+  "held_1r1w": [
+   [
+    0,
+    "tx",
+    370
+   ],
+   [
+    2,
+    "tx",
+    160
+   ]
+  ],
+  "held_2r2w": [
+   [
+    2,
+    "tx",
+    160
+   ]
+  ]
+ }
+]

@@ -84,12 +84,16 @@ def build(contract, source, frontend=FRONTEND):
             # one byte at a time into the shifter's holding register (param 7)
             streams[i['name']] = {'port': 'held', 'cell': r['binding'][f'{name}/{design["held_streams"][i["name"]]}']}
         elif i['from'].get('name') == 'host':
-            streams[i['name']] = {'port': 'reader'}
+            nl = r['netlist']
+            to2 = nl.words and nl.words.get('tx2_shifter') == f'{name}/{i["to"]["name"]}'
+            streams[i['name']] = {'port': 'reader2' if to2 else 'reader'}
         else:
             sh = f'{name}/{i["from"]["name"]}'
             nl = r['netlist']
             if nl.words and nl.words.get('rx_shifter') == sh:
                 streams[i['name']] = {'port': 'writer'}
+            elif nl.words and nl.words.get('rx2_shifter') == sh:
+                streams[i['name']] = {'port': 'writer2'}
             else:
                 streams[i['name']] = {'port': 'host', 'cell': r['binding'][sh]}
     interface = {'contract': contract['name'], 'params': verilog_params(contract), 'streams': streams,

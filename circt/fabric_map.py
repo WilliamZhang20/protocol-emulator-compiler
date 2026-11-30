@@ -117,7 +117,10 @@ class Netlist:
             tx = [q(n) for n, t in d['tiles'].items() if t.get('tx_port')]
             if len(rx) > 1 or len(tx) > 1 or not (rx or tx):
                 raise MapError('rules', f'{dn}: words need one rx_port and/or one tx_port shifter')
-            self.words = dict(d['words'], design=dn, rx_shifter=rx[0] if rx else None, tx_shifter=tx[0] if tx else None)
+            rx2 = [q(n) for n, t in d['tiles'].items() if t.get('rx2_port')]
+            tx2 = [q(n) for n, t in d['tiles'].items() if t.get('tx2_port')]
+            self.words = dict(d['words'], design=dn, rx_shifter=rx[0] if rx else None, tx_shifter=tx[0] if tx else None,
+                              rx2_shifter=rx2[0] if rx2 else None, tx2_shifter=tx2[0] if tx2 else None)
             for k, local in (('avail', 1), ('match', 2), ('mismatch', 3)):
                 self.signals['#' + k] = {'type': 'base', 'block': '#wp', 'local': local}
         self.signals['#0'] = {'type': 'const', 'value': 0}
@@ -996,6 +999,10 @@ def tile_config(arch, nl, pl, binding):
             ((binding[w['tx_shifter']] if w['tx_shifter'] else 15) << 113)
     else:
         wn = (15 << 109) | (15 << 113)
+    if arch.c.get('host', {}).get('streams2'):
+        # mesh.v STREAMS2: the second receive and transmit cells (15 none).
+        wn |= ((binding[w['rx2_shifter']] if w and w.get('rx2_shifter') else 15) << 117) | \
+            ((binding[w['tx2_shifter']] if w and w.get('tx2_shifter') else 15) << 121)
     return tiles, wn
 
 
@@ -1109,7 +1116,10 @@ def check(contract, nl, prob, bits):
     and, in every combination of FSM states, compare what each sink and
     transition row reads with the source's meaning. Unused sinks must read
     constant 0. Returns a list of problems."""
-    if contract['layout'].get('group'):
+    if contract['layout'].get('group', {}).get('overlap'):
+        from fabric_overlap import OverlapSim
+        sim = OverlapSim(contract, bits)
+    elif contract['layout'].get('group'):
         from fabric_group import GroupSim
         sim = GroupSim(contract, bits)
     else:
@@ -1199,6 +1209,9 @@ def candidates(pl, seeds, moves, samples, pools=1):
 def make_arch(contract):
     """The routing graph of a contract: one switch per cell (RRG) or one
     per group of cells (fabric_group.GroupRRG, layout['group'])."""
+    if contract['layout'].get('group', {}).get('overlap'):
+        from fabric_overlap import OverlapRRG       # overlapping groups (mesh.v GROUP=2)
+        return OverlapRRG(contract)
     if contract['layout'].get('group'):
         from fabric_group import GroupRRG
         return GroupRRG(contract)

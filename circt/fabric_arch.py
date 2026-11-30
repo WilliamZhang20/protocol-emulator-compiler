@@ -15,6 +15,7 @@ and the virtual 'arrive at a cell' node). `ConfigSim` decodes a
 configuration vector with its own code (it shares nothing with the
 emitter) for the independent check.
 """
+import copy
 import json
 from pathlib import Path
 
@@ -261,12 +262,32 @@ def verilog_params(contract):
         p['GROUP'] = 1
         p['GT'] = g['T']
         p['GSPLIT'] = g['split']
+        if g.get('overlap'):
+            # mesh.v GROUP=2: each group's cells, 4 bits each (15 none), GNG groups.
+            p['GROUP'] = 2
+            word = 0
+            for i, cs in enumerate(g['cells']):
+                for m in range(4):
+                    word |= (sorted(cs)[m] if m < len(cs) else 15) << (16 * i + 4 * m)
+            p['GCELLS'] = f"{16 * len(g['cells'])}'h{word:0{4 * len(g['cells'])}x}"
+            p['GNG'] = len(g['cells'])
+        elif g.get('cells'):
+            # mesh.v GMAP: each cell's group, 4 bits per cell; GNG groups.
+            of = {c: i for i, cs in enumerate(g['cells']) for c in cs}
+            p['GMAP'] = f"{4 * n}'h{sum(of[c] << (4 * c) for c in range(n)):0{n}x}"
+            p['GNG'] = len(g['cells'])
+    if contract.get('host', {}).get('streams2'):
+        p['STREAMS2'] = 1
     return p
 
 
 def config_bits(contract):
     lay = contract['layout']
-    return contract['rows'] * contract['cols'] * lay['cell_bits'] + lay['wnet_bits']
+    n = contract['rows'] * contract['cols'] * lay['cell_bits'] + lay['wnet_bits']
+    if lay.get('group', {}).get('overlap'):
+        from fabric_overlap import OverlapGeometry   # the wire selectors, after the word network
+        n += 5 * OverlapGeometry(contract).nwires
+    return n
 
 
 class Grid:
@@ -557,6 +578,31 @@ def logic_meshes():
     # resources the held-out combined protocols run out of first (RTL
     # experiment/blank-fill).
     out.append(_blank_fill(out[-1], 'mesh_3x5_A3H', 'shifter', 'timer'))
+    # A3H with cells 4, 9 and 14 on one switch (the last column's two ragged
+    # groups merged): arch_study/README.md variant col4, RTL
+    # experiment/switch-col4 (mesh.v GMAP). Measured, not yet the chip.
+    c4 = copy.deepcopy(out[-1])
+    c4['name'] = 'mesh_3x5_A3H_col4'
+    c4['layout']['group'] = dict(c4['layout']['group'], cells=[[0, 1, 5, 6], [2, 3, 7, 8], [4, 9, 14], [10, 11], [12, 13]])
+    out.append(c4)
+    # A3H with a second stream reader and writer (RTL experiment/bank-streams,
+    # mesh.v STREAMS2): a second transmit stream and a second receive stream
+    # run from and into SRAM without the host pacing them byte by byte
+    # (arch_study/README.md section 3). Measured, not yet the chip.
+    # A3H with a switch over every 2 x 2 window of cells (eight, overlapping:
+    # an interior cell sits under four), two wires each way between windows
+    # two columns apart: arch_study/README.md variant windows_T2, RTL
+    # experiment/switch-windows (mesh.v GROUP=2). Measured, not yet the chip.
+    wn = copy.deepcopy(out[-1])
+    wn['name'] = 'mesh_3x5_A3H_win'
+    wn['layout']['group'] = dict(wn['layout']['group'], T=2, overlap=True, cells=[
+        [0, 1, 5, 6], [1, 2, 6, 7], [2, 3, 7, 8], [3, 4, 8, 9], [5, 6, 10, 11], [6, 7, 11, 12], [7, 8, 12, 13],
+        [8, 9, 13, 14]])
+    out.append(wn)
+    s2 = copy.deepcopy(out[-3])
+    s2['name'] = 'mesh_3x5_A3H_s2'
+    s2['host'] = dict(s2['host'], streams2=True)
+    out.append(s2)
     return out
 
 

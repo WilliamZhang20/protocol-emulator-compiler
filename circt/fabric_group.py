@@ -1,71 +1,109 @@
-"""Group switches (switch_study/README.md): one switch per 2 x 2 block of
-cells instead of one per cell. The RTL is src/mesh.v GROUP=1 in the RTL
+"""Group switches (switch_study/README.md): one switch per group of cells
+instead of one per cell. The RTL is src/mesh.v GROUP=1 in the RTL
 repository; this module is the compiler's routing graph (GroupRRG), its
 encoding and an independent decoder (GroupSim) for fabric_map.check.
 
 Encoding (the RTL implements the same text):
-- Groups: cell (row, col) is in group (row // 2, col // 2); a group's
-  members are its cells in ascending order (m = 0..NM-1). Ragged at the
-  edge of the grid.
-- A group's sides, in the order N, S, W, E, that have a neighbouring
-  group. W_in: for each such side, T wires from that neighbour (its
-  outgoing wires toward this group), t = 0..T-1.
+- Groups: by default cell (row, col) is in group (row // 2) * GC +
+  (col // 2), GC = ceil(cols / 2) (2 x 2 blocks, ragged at the edge);
+  layout['group']['cells'], when given, lists the groups' cells instead
+  (RTL GMAP: each cell's group). A group's members are its cells in
+  ascending order (m = 0..NM-1).
+- Links: group g has a link to group h when a cell of g has a grid
+  neighbour in h; its direction is the first (cell of g ascending, then
+  N, S, W, E) that reaches h. A group's links are ordered by direction
+  (N, S, W, E), then by h: with 2 x 2 blocks, the sides that have a
+  neighbouring group. W_in: for each link, T wires from that neighbour
+  (its outgoing wires toward this group), t = 0..T-1.
 - Sink selector (each member's own sink field, 5 bits per sink, as today):
   0 zero, 1 one, 2 + 4m + k local k of member m, 2 + 4 NM + j wire
   W_in[j], anything else zero.
-- Outgoing wire (side d, track t): 0 zero, 1 + 4m + k local k of member m,
-  1 + 4 NM + j the j-th wire of W_in that has track index t, does not come
-  from side d (no U-turn) and either comes from the side opposite d
-  (straight) or turns legally: onto a vertical output (d = N, S) only
-  for t < SPLIT, onto a horizontal one only for t >= SPLIT (the mesh's
-  turn rule: wires keep their index, so no loop can close).
-- Storage: the group's outgoing-wire selectors in order (sides N, S, W, E
-  that exist, then t) q = 0, 1, ...: 5 bits each in member q // 9's
-  context-0 track field, bits [5 (q % 9) +: 5].
+- Outgoing wire (link l of direction d, track t): 0 zero, 1 + 4m + k
+  local k of member m, 1 + 4 NM + j the j-th wire of W_in that has track
+  index t, comes over a link whose direction is not d (no U-turn) and
+  either is the opposite of d (straight) or turns legally: onto a vertical
+  output (d = N, S) only for t < SPLIT, onto a horizontal one only for
+  t >= SPLIT (the mesh's turn rule: wires keep their index, so no loop
+  can close).
+- Storage: the group's outgoing-wire selectors in order (links, then t)
+  q = 0, 1, ...: 5 bits each in member q // 9's context-0 track field,
+  bits [5 (q % 9) +: 5].
 """
 from fabric_arch import Grid, DIRS
 
-SIDE_DELTA = {'north': (-1, 0), 'south': (1, 0), 'west': (0, -1), 'east': (0, 1)}
 OPP = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
 SLOTS_PER_CELL = 9
+
+
+def group_cells(contract):
+    """The groups' cells (each list ascending), group id = position."""
+    g = contract['layout']['group']
+    if g.get('cells'):
+        return [sorted(x) for x in g['cells']]
+    rows, cols = contract['rows'], contract['cols']
+    gw, gh = g['w'], g['h']
+    gcols = (cols + gw - 1) // gw
+    out = [[] for _ in range(((rows + gh - 1) // gh) * gcols)]
+    for c in range(rows * cols):
+        out[(c // cols) // gh * gcols + (c % cols) // gw].append(c)
+    return out
 
 
 class GroupGeometry(Grid):
     def __init__(self, contract):
         super().__init__(contract)
         g = contract['layout']['group']
-        self.gw, self.gh, self.T, self.split = g['w'], g['h'], g['T'], g['split']
-        self.grows = (self.rows + self.gh - 1) // self.gh
-        self.gcols = (self.cols + self.gw - 1) // self.gw
-        self.members = {}
-        for c in range(self.n):
-            r, k = self.pos(c)
-            self.members.setdefault((r // self.gh, k // self.gw), []).append(c)
-        self.group = {c: g for g, cs in self.members.items() for c in cs}
+        self.T, self.split = g['T'], g['split']
+        self.members = dict(enumerate(group_cells(contract)))
+        self.group = {c: gi for gi, cs in self.members.items() for c in cs}
+        assert sorted(self.group) == list(range(self.n)) and sum(map(len, self.members.values())) == self.n, \
+            'groups must partition the cells'
         self.tracks = self.T
+        # links[g]: [(label, direction, h)] in encoding order. The label is
+        # the direction, or direction:h where g has two links that way.
+        self.links = {}
+        for gi, cs in self.members.items():
+            found = {}
+            for a in cs:
+                for d in DIRS:
+                    b = self.neighbour(a, d)
+                    if b is not None and self.group[b] != gi:
+                        found.setdefault(self.group[b], d)
+            ls = sorted(((d, h) for h, d in found.items()), key=lambda x: (DIRS.index(x[0]), x[1]))
+            dup = {d for d, _ in ls if sum(1 for e, _ in ls if e == d) > 1}
+            self.links[gi] = [(f'{d}:{h}' if d in dup else d, d, h) for d, h in ls]
+        self.lmap = {(gi, lab): (d, h) for gi, ls in self.links.items() for lab, d, h in ls}
+        self.back = {(gi, lab): next(l2 for l2, _, h2 in self.links[h] if h2 == gi)
+                     for gi, ls in self.links.items() for lab, d, h in ls}
+        self.gdist = {}
+        for s in self.members:
+            dist, todo = {s: 0}, [s]
+            for x in todo:
+                for _, _, h in self.links[x]:
+                    if h not in dist:
+                        dist[h] = dist[x] + 1; todo.append(h)
+            self.gdist[s] = dist
 
-    def gneighbour(self, g, side):
-        dr, dc = SIDE_DELTA[side]
-        r, c = g[0] + dr, g[1] + dc
-        return (r, c) if 0 <= r < self.grows and 0 <= c < self.gcols else None
+    def gneighbour(self, g, label):
+        return self.lmap[(g, label)][1]
 
     def sides(self, g):
-        return [s for s in DIRS if self.gneighbour(g, s) is not None]
+        """The group's link labels, in encoding order."""
+        return [lab for lab, _, _ in self.links[g]]
 
     def win(self, g):
-        """W_in: (side it comes from, t) in encoding order."""
+        """W_in: (link label it comes over, t) in encoding order."""
         return [(s, t) for s in self.sides(g) for t in range(self.T)]
+
+    def legal(self, g, d, t, s, tt):
+        """May outgoing link d (a label), track t, take the wire arriving
+        over link s, track tt?"""
+        dd, sd = self.lmap[(g, d)][0], self.lmap[(g, s)][0]
+        return tt == t and sd != dd and (sd == OPP[dd] or (t < self.split) == (dd in ('north', 'south')))
 
     def allowed(self, g, d, t):
         """The incoming wires an outgoing (d, t) may take, in W_in order."""
-        out = []
-        for s, tt in self.win(g):
-            if tt != t or s == d:
-                continue
-            straight = s == OPP[d]
-            if straight or (t < self.split) == (d in ('north', 'south')):
-                out.append((s, tt))
-        return out
+        return [(s, tt) for s, tt in self.win(g) if self.legal(g, d, t, s, tt)]
 
     def wire_slot(self, g, d, t):
         """(member cell, bit offset in its track field) of outgoing (d, t)."""
@@ -98,7 +136,7 @@ class GroupRRG(GroupGeometry):
         for g, ms in self.members.items():
             nm = len(ms)
             locs = [(('opin', c, k), 4 * m + k) for m, c in enumerate(ms) for k in range(self.nlocals(c))]
-            win = [(('track', self.gneighbour(g, s), OPP[s], t), j) for j, (s, t) in enumerate(self.win(g))]
+            win = [(('track', self.gneighbour(g, s), self.back[(g, s)], t), j) for j, (s, t) in enumerate(self.win(g))]
             for c in ms:
                 for k in range(self.nsinks(c)):
                     for a, i in locs:
@@ -114,13 +152,12 @@ class GroupRRG(GroupGeometry):
                     for a, i in locs:
                         edge(a, w, 1 + i)
                     for j, (s, tt) in enumerate(self.allowed(g, d, t)):
-                        edge(('track', self.gneighbour(g, s), OPP[s], tt), w, 1 + 4 * nm + j)
+                        edge(('track', self.gneighbour(g, s), self.back[(g, s)], tt), w, 1 + 4 * nm + j)
 
     def manhattan(self, a, b):
         if a is None or b is None:
             return 0
-        (ra, ca), (rb, cb) = self.group[a], self.group[b]
-        return abs(ra - rb) + abs(ca - cb)
+        return self.gdist[self.group[a]][self.group[b]]
 
     def cell_of(self, node):
         if node[0] == 'track':
@@ -174,7 +211,7 @@ class GroupSim(GroupGeometry):
 
     def _win(self, g, j, depth):
         s, t = self.win(g)[j]
-        return self.wire(self.gneighbour(g, s), OPP[s], t, depth + 1)
+        return self.wire(self.gneighbour(g, s), self.back[(g, s)], t, depth + 1)
 
     def wire(self, g, d, t, depth=0):
         if depth > 4 * self.n:
@@ -190,10 +227,7 @@ class GroupSim(GroupGeometry):
             return self.local(self.members[g][m], k)
         j = v - 1 - 4 * nm
         # The j-th legal incoming wire for (d, t), recomputed from the rule.
-        legal = []
-        for jj, (s, tt) in enumerate(self.win(g)):
-            if tt == t and s != d and (s == OPP[d] or (t < self.split) == (d in ('north', 'south'))):
-                legal.append(jj)
+        legal = [jj for jj, (s, tt) in enumerate(self.win(g)) if self.legal(g, d, t, s, tt)]
         return self._win(g, legal[j], depth) if j < len(legal) else ('const', 0)
 
     def select(self, cell, v, ctx=None):

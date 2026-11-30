@@ -1,0 +1,44 @@
+// Held-out: combo_sfull23_stx37 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 23 cycles
+const u0_MID = 11 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), even, 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+pin u0_rx: in
+timer u0_rx_bit { every: u0_BIT, first: u0_MID, pulse, run: u0_rx.fall until u0_receiver.done }
+shifter u0_receiver { frame: [0, data(8, lsb_first), even, 1], start: u0_rx.fall, shift: u0_rx_bit.tick, sample: u0_rx at u0_rx_bit.tick }
+export stream u0_recv: u0_receiver -> host
+const u1_BIT = 37 cycles
+const u1_MID = 18 cycles
+pin u1_tx: out = u1_sender.out
+timer u1_tx_bit { every: u1_BIT, first: u1_BIT, pulse, run: u1_sender.busy until u1_sender.done }
+shifter u1_sender { frame: [0, data(8, lsb_first), even, 1], idle: 1, shift: u1_tx_bit.tick }
+export stream u1_send: host -> u1_sender
+
+test "u0_ both ways" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    u0_send.write([0xB2, 0x6D])
+    expect u0_dev.read(2) == [0xB2, 0x6D]
+    u0_dev.write([0x6D, 0xB2])
+    expect u0_recv.read(2) == [0x6D, 0xB2]
+}
+
+test "u1_ sends" {
+    attach serial_device(from_chip: u1_tx, to_chip: u1_tx, bit: u1_BIT, bits: 8, parity: "even") as u1_dev
+    u1_send.write([0xAA, 0xD3])
+    expect u1_dev.read(2) == [0xAA, 0xD3]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    attach serial_device(from_chip: u1_tx, to_chip: u1_tx, bit: u1_BIT, bits: 8, parity: "even") as u1_dev
+    u0_send.write([0x07, 0xDF, 0x6F, 0x69])
+    u0_dev.write([0x69, 0x6F, 0xDF, 0x07])
+    u1_send.write([0xD4, 0xA0, 0x7F, 0x69])
+    expect u0_dev.read(4) == [0x07, 0xDF, 0x6F, 0x69]
+    expect u0_recv.read(4) == [0x69, 0x6F, 0xDF, 0x07]
+    expect u1_dev.read(4) == [0xD4, 0xA0, 0x7F, 0x69]
+}

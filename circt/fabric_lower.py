@@ -189,6 +189,7 @@ class Lowering:
         self.ir, self.name, self.pads = ir, name, dict(pads)
         self.items = inline_helpers(ir['items'])
         self.held_status = False     # the contract's host can read holding-register occupancy
+        self.streams2 = False        # the contract has a second stream reader and writer (mesh.v STREAMS2)
         self.inputs = ir['connections']['inputs']
         self.env, self.lists = {}, {}
         for i in self.items:
@@ -2347,6 +2348,19 @@ class Lowering:
         # per host write (mesh.v register 7), the host refilling it when
         # its occupancy shows it empty (mesh_host's held status). A `via`
         # argument stays on the reader.
+        # STREAMS2: the second transmit stream and the second receive stream
+        # (not function arguments or results: those stay on the first pair)
+        # go through the second reader and writer, straight to and from
+        # their shifters (no word processing).
+        pair2 = {}
+        if self.streams2:
+            tx_sh, rx_sh = list(dict.fromkeys(tx_sh)), list(dict.fromkeys(rx_sh))
+            if len(tx_sh) > 1 and tx_sh[1] not in self.tx_via:
+                pair2['tx'] = tx_sh.pop(1)
+            if len(rx_sh) > 1 and rx_sh[1] not in self.rx_via:
+                if gate and gate[0]['from'].get('name') == rx_sh[1]:
+                    raise LowerError('hardware', f'stream {gate[0]["name"]}: a gate only on the stream into the writer')
+                pair2['rx'] = rx_sh.pop(1)
         self.held_streams = {}
         if len(tx_sh) > 1:
             extra = [s for s in tx if s['to']['name'] in tx_sh[1:]]
@@ -2385,6 +2399,15 @@ class Lowering:
             tiles[sh]['io']['auto_pull'] = True
             tiles[sh]['tx_port'] = True
             words['tx'] = 'reader'
+        if 'tx' in pair2:
+            sh = pair2['tx']
+            if sh in self.loaded:
+                raise LowerError('hardware', f'{sh}: loaded by calls and fed by a stream')
+            tiles[sh].setdefault('io', {})['auto_pull'] = True
+            tiles[sh]['tx2_port'] = True
+        if 'rx' in pair2:
+            tiles[pair2['rx']].setdefault('io', {})['auto_push'] = True
+            tiles[pair2['rx']]['rx2_port'] = True
         for name, c in self.compares.items():
             if not rx_sh or c['shifter'] != rx_sh[0]:
                 raise LowerError('hardware', f'compare {name}: the fabric compares words on the receive channel '
@@ -2509,6 +2532,7 @@ def lower(ir, name, pads, contract, prefer_lut=False, static_control=False):
     lw.actor = contract['layout'].get('actor')
     lw.latency = contract['latency']
     lw.held_status = bool(contract.get('host', {}).get('held_status'))
+    lw.streams2 = bool(contract.get('host', {}).get('streams2'))
     lw.kinds = contract['kinds']
     lw.registers = contract['registers']
     lw.limits = {'states': contract['layout']['contexts'], 'transitions': contract['layout']['transition_rows']}

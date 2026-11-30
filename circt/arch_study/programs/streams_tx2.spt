@@ -1,0 +1,39 @@
+// Two transmit streams and a receive stream at once, all at 3.125 Mbaud:
+// a device that sends on two links while it receives on a third. On A3H the
+// second transmit stream goes through its shifter's one-byte holding
+// register, refilled by the host per byte; with a second stream reader
+// (mesh.v STREAMS2) both transmit streams come from SRAM at line rate
+// (arch_study/README.md section 3).
+
+clock 50 MHz
+const FAST = 16 cycles
+
+pin rx: in
+pin tx0: out = sender0.out
+pin tx1: out = sender1.out
+
+timer bitr { every: FAST, first: FAST / 2, pulse, run: rx.fall until receiver.done }
+shifter receiver { frame: [0, data(8), 1], start: rx.fall, shift: bitr.tick, sample: rx at bitr.tick }
+
+timer bit0 { every: FAST, first: FAST, pulse, run: sender0.busy until sender0.done }
+shifter sender0 { frame: [0, data(8), 1], idle: 1, shift: bit0.tick }
+
+timer bit1 { every: FAST, first: FAST, pulse, run: sender1.busy until sender1.done }
+shifter sender1 { frame: [0, data(8), 1], idle: 1, shift: bit1.tick }
+
+export stream recv: receiver -> host
+export stream send0: host -> sender0
+export stream send1: host -> sender1
+
+// ─── tests ───────────────────────────────────────────────
+
+test "send on two links while receiving on a third" {
+    attach serial_device(from_chip: tx0, to_chip: rx, bit: FAST, bits: 8, parity: "none") as a
+    attach serial_device(from_chip: tx1, to_chip: tx1, bit: FAST, bits: 8, parity: "none") as b
+    a.write([0x10, 0x32, 0x54, 0x76, 0x98, 0xBA, 0xDC, 0xFE])
+    send0.write([0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF])
+    send1.write([0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10])
+    expect recv.read(8) == [0x10, 0x32, 0x54, 0x76, 0x98, 0xBA, 0xDC, 0xFE]
+    expect a.read(8) == [0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF]
+    expect b.read(8) == [0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10]
+}

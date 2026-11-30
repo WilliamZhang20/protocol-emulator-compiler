@@ -1,0 +1,36 @@
+// Held-out: combo_stx23_srx16 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 23 cycles
+const u0_MID = 11 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), even, 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+const u1_BIT = 16 cycles
+const u1_MID = 8 cycles
+pin u1_rx: in
+timer u1_rx_bit { every: u1_BIT, first: u1_MID, pulse, run: u1_rx.fall until u1_receiver.done }
+shifter u1_receiver { frame: [0, data(8, lsb_first), 1], start: u1_rx.fall, shift: u1_rx_bit.tick, sample: u1_rx at u1_rx_bit.tick }
+export stream u1_recv: u1_receiver -> host
+
+test "u0_ sends" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_tx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    u0_send.write([0x23, 0x02])
+    expect u0_dev.read(2) == [0x23, 0x02]
+}
+
+test "u1_ receives" {
+    attach serial_device(from_chip: u1_rx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u1_dev.write([0xF3, 0x5A])
+    expect u1_recv.read(2) == [0xF3, 0x5A]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_tx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    attach serial_device(from_chip: u1_rx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u0_send.write([0x08, 0x5F, 0x93, 0xA5])
+    u1_dev.write([0xC8, 0x5C, 0x6C, 0x78])
+    expect u0_dev.read(4) == [0x08, 0x5F, 0x93, 0xA5]
+    expect u1_recv.read(4) == [0xC8, 0x5C, 0x6C, 0x78]
+}

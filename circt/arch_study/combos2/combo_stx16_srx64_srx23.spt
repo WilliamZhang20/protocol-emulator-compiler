@@ -1,0 +1,51 @@
+// Held-out: combo_stx16_srx64_srx23 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 16 cycles
+const u0_MID = 8 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+const u1_BIT = 64 cycles
+const u1_MID = 32 cycles
+pin u1_rx: in
+timer u1_rx_bit { every: u1_BIT, first: u1_MID, pulse, run: u1_rx.fall until u1_receiver.done }
+shifter u1_receiver { frame: [0, data(8, lsb_first), even, 1], start: u1_rx.fall, shift: u1_rx_bit.tick, sample: u1_rx at u1_rx_bit.tick }
+export stream u1_recv: u1_receiver -> host
+const u2_BIT = 23 cycles
+const u2_MID = 11 cycles
+pin u2_rx: in
+timer u2_rx_bit { every: u2_BIT, first: u2_MID, pulse, run: u2_rx.fall until u2_receiver.done }
+shifter u2_receiver { frame: [0, data(8, lsb_first), even, 1], start: u2_rx.fall, shift: u2_rx_bit.tick, sample: u2_rx at u2_rx_bit.tick }
+export stream u2_recv: u2_receiver -> host
+
+test "u0_ sends" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_tx, bit: u0_BIT, bits: 8, parity: "none") as u0_dev
+    u0_send.write([0xE1, 0x46])
+    expect u0_dev.read(2) == [0xE1, 0x46]
+}
+
+test "u1_ receives" {
+    attach serial_device(from_chip: u1_rx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "even") as u1_dev
+    u1_dev.write([0xBE, 0xE2])
+    expect u1_recv.read(2) == [0xBE, 0xE2]
+}
+
+test "u2_ receives" {
+    attach serial_device(from_chip: u2_rx, to_chip: u2_rx, bit: u2_BIT, bits: 8, parity: "even") as u2_dev
+    u2_dev.write([0x06, 0xB3])
+    expect u2_recv.read(2) == [0x06, 0xB3]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_tx, bit: u0_BIT, bits: 8, parity: "none") as u0_dev
+    attach serial_device(from_chip: u1_rx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "even") as u1_dev
+    attach serial_device(from_chip: u2_rx, to_chip: u2_rx, bit: u2_BIT, bits: 8, parity: "even") as u2_dev
+    u0_send.write([0x1C, 0xAF, 0xB0, 0xB5])
+    u1_dev.write([0xDE, 0x3A, 0x71, 0xCA])
+    u2_dev.write([0xF2, 0x5F, 0xB6, 0x47])
+    expect u0_dev.read(4) == [0x1C, 0xAF, 0xB0, 0xB5]
+    expect u1_recv.read(4) == [0xDE, 0x3A, 0x71, 0xCA]
+    expect u2_recv.read(4) == [0xF2, 0x5F, 0xB6, 0x47]
+}
