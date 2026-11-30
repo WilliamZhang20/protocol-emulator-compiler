@@ -72,7 +72,7 @@ def main():
             assert image.read_bytes() == args.fixture.read_bytes()
         candidate = HERE / 'candidates/memory-spi-graph.mlir'
         uart_front = d / 'uart.mlir'
-        uart_source = HERE.parent / 'examples/uart.spt'
+        uart_source = HERE.parent.parent / 'examples/uart.spt'
         uart_front.write_text(run(args.frontend, 'frontend-mlir', uart_source).stdout)
         uart_work = d / 'uart-work.mlir'
         uart_work.write_text(run(args.mapper, '--uart-graph', uart_front).stdout)

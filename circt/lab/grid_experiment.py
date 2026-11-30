@@ -37,7 +37,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='grid-corpus-') as tmp:
         temp = Path(tmp)
         for name in ('spi', 'uart'):
-            source = HERE / 'examples/memory_spi.spt' if name == 'spi' else HERE.parent / 'examples/uart.spt'
+            source = HERE / 'examples/memory_spi.spt' if name == 'spi' else HERE.parent.parent / 'examples/uart.spt'
             front = temp / (name + '.mlir'); front.write_text(run(args.frontend, 'frontend-mlir', source))
             report = json.loads(run(args.mapper, '--compile-grid-' + name, front, temp / (name + '.mem')))
             workloads[name] = from_report(contract, report)
