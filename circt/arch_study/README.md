@@ -377,13 +377,27 @@ Each prototype is an RTL branch from A3H (blank-fill 3bfb547, GDS run
 Physical comparison against A3H (GDS run 46420406322, final/metrics.json);
 prototype columns are filled when their reruns finish:
 
-| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows (gds 46542967265, failed) | col4 |
+| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows (gds 46542967265, failed) | col4 (gds 46544962472, passed) |
 |---|---|---|---|---|
-| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | 520,339 (+3.9%) | |
-| utilization | 49.6% | 51.7% | 51.2% | |
-| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | +0.150 | |
-| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | **-0.162** fast corner (13 paths, same bank row2_col2 pin flops) | |
-| DRT first-pass violations | 22,072 | 23,071 (final 0) | 25,759 (final 0) | |
-| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | 2,077,064 (+9.1%) | |
-| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | 0 / 0 / 0 (Magic: 44) | |
-| antenna violating nets | 1 | 1 | 0 | |
+| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | 520,339 (+3.9%) |  498,173 (-0.5%) |
+| utilization | 49.6% | 51.7% | 51.2% |  49.4% |
+| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | +0.150 |  -0.755 slow (signoff warning; every col4 program >= +2.47 in per-program STA) |
+| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | **-0.162** fast corner (13 paths, same bank row2_col2 pin flops) |  +0.234 |
+| DRT first-pass violations | 22,072 | 23,071 (final 0) | 25,759 (final 0) |  21,808 (final 0) |
+| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | 2,077,064 (+9.1%) |  1,960,297 (+3.0%) |
+| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | 0 / 0 / 0 (Magic: 44) |  0 / 0 / 0 (Magic: 44) |
+| antenna violating nets | 1 | 1 | 0 |  1 |
+
+Signoff fails on setup only at the typical corner (slow-corner setup is a
+warning) and on hold at every corner.
+
+Later runs (2026-12-01): SRAMs at the core edges with a kept A_CLK buffer
+on window switches (4e98590, gds 46565805887) routed worse: 159 routing
+DRC, 58 KLayout DRC, 13 LVS (shorts around both macros), setup -1.255; the
+edge placement is not used further. The window switches at A3H's placement
+failed only SRAM-input hold (worst -0.162 ns: the macro's 0.594 ns library
+hold + 0.25 ns uncertainty + 0.161 ns clock skew, against the resizer's
+three delay gates). experiment/windows-hold (e0d92d7) puts eight kept delay
+gates on every SRAM input; on 46542967265's routed design with the
+resizer's 146 cells replaced by the chain, local STA gives SRAM-input hold
++0.781 fast / +2.658 slow, setup >= 13.8 ns. GDS running.
