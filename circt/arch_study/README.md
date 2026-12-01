@@ -377,24 +377,24 @@ Each prototype is an RTL branch from A3H (blank-fill 3bfb547, GDS run
 Physical comparison against A3H (GDS run 46420406322, final/metrics.json);
 prototype columns are filled when their reruns finish:
 
-| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows (gds 46542967265, failed) | col4 (gds 46544962472, passed) | windows-hold 84eab6e (gds 46616551682, passed) |
-|---|---|---|---|---|---|
-| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | 520,339 (+3.9%) |  498,173 (-0.5%) | 523,082 (+4.5%) |
-| utilization | 49.6% | 51.7% | 51.2% |  49.4% | 51.5% |
-| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | +0.150 |  -0.755 slow (signoff warning; every col4 program >= +2.47 in per-program STA) | +0.244 slow (typ +6.29; 0 violations at every corner) |
-| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | **-0.162** fast corner (13 paths, same bank row2_col2 pin flops) |  +0.234 | **+0.208** fast corner (0 violations at every corner); SRAM inputs +1.330 fast / +3.367 slow |
-| DRT first-pass violations | 22,072 | 23,071 (final 0) | 25,759 (final 0) |  21,808 (final 0) | 26,490 (final 0; the local replay's trajectory exactly) |
-| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | 2,077,064 (+9.1%) |  1,960,297 (+3.0%) | 2,117,079 (+11.2%) |
-| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | 0 / 0 / 0 (Magic: 44) |  0 / 0 / 0 (Magic: 44) | 0 / 0 / 0 (Magic: 44) |
-| antenna violating nets | 1 | 1 | 0 |  1 | 1 |
+| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows (gds 46542967265, failed) | col4 (gds 46544962472, passed) | windows-hold 84eab6e (gds 46616551682, passed) | windows-edge 4e46b44 (gds 46652730724, passed) |
+|---|---|---|---|---|---|---|
+| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | 520,339 (+3.9%) |  498,173 (-0.5%) | 523,082 (+4.5%) | 523,184 (+4.5%) |
+| utilization | 49.6% | 51.7% | 51.2% |  49.4% | 51.5% | 51.5% |
+| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | +0.150 |  -0.755 slow (signoff warning; every col4 program >= +2.47 in per-program STA) | +0.244 slow (typ +6.29; 0 violations at every corner) | -0.821 slow (signoff warning: 15 paths from one cl[12] logic-table config flop; typ +6.86; every program >= +1.40 in per-program STA) |
+| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | **-0.162** fast corner (13 paths, same bank row2_col2 pin flops) |  +0.234 | **+0.208** fast corner (0 violations at every corner); SRAM inputs +1.330 fast / +3.367 slow | +0.256 fast (0 violations at every corner); SRAM inputs +1.272 fast / +3.311 slow |
+| DRT first-pass violations | 22,072 | 23,071 (final 0) | 25,759 (final 0) |  21,808 (final 0) | 26,490 (final 0; the local replay's trajectory exactly) | 24,440 (final 0; the local full flow's trajectory exactly) |
+| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | 2,077,064 (+9.1%) |  1,960,297 (+3.0%) | 2,117,079 (+11.2%) | 2,051,197 (+7.8%) |
+| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | 0 / 0 / 0 (Magic: 44) |  0 / 0 / 0 (Magic: 44) | 0 / 0 / 0 (Magic: 44) | 0 / 0 / 0 (Magic: 48) |
+| antenna violating nets | 1 | 1 | 0 |  1 | 1 | 1 |
 
 Signoff fails on setup only at the typical corner (slow-corner setup is a
 warning) and on hold at every corner.
 
 Later runs (2026-12-01): SRAMs at the core edges with a kept A_CLK buffer
 on window switches (4e98590, gds 46565805887) routed worse: 159 routing
-DRC, 58 KLayout DRC, 13 LVS (shorts around both macros), setup -1.255; the
-edge placement is not used further. The window switches at A3H's placement
+DRC, 58 KLayout DRC, 13 LVS (shorts around both macros), setup -1.255; that
+layout predated the pin columns (windows-edge below). The window switches at A3H's placement
 failed only SRAM-input hold (worst -0.162 ns: the macro's 0.594 ns library
 hold + 0.25 ns uncertainty + 0.161 ns clock skew, against the resizer's
 three delay gates). experiment/windows-hold (e0d92d7) puts eight kept delay
@@ -414,3 +414,19 @@ STA (tools/sta/sweep.sh mesh_3x5_A3H_win, 31 programs): every program
 setup >= +3.19 slow (usb_device), hold >= +0.208 fast, actor outputs >=
 +4.56 (usb_device_in). Window switches
 cost +4.5% stdcell area and +11.2% wirelength over A3H.
+
+experiment/windows-edge (4e46b44) puts the windows-hold design's SRAMs at
+the core edges again (x = 2.88 and 1574.4, A_CLK through a kept buffer),
+now with the signal-order FIRM pin columns. A full local LibreLane flow
+(Slurm, 20 min) routed it with 0 violations before the push; CI (gds
+46652730724) repeated the local DRT trajectory exactly (24440 14050 12825
+459 7 0 | 1025 140 88 0) and passed: hold +0.256 fast (SRAM inputs
++1.272), DRC/KLayout/LVS 0, antenna 1. Same stdcell area and utilization
+as windows-hold; wirelength 3.1% lower (+7.8% over A3H). Slow-corner setup
+is -0.821 (warning; typ +6.86): every violator starts at one logic-table
+configuration flop of cl[12], which configuration-aware STA treats as
+static. Per-program STA (31 programs): setup >= +1.40 slow (usb_device,
+usb_device_in), hold >= +0.256 fast, actor outputs >= +3.34
+(usb_device_in). The gds job took 2h55, every step about 25% slower than
+windows-hold's (detailed routing 1h56 vs 1h35 with fewer violations), a
+slower runner.
