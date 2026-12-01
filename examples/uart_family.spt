@@ -1,0 +1,34 @@
+// A UART family: full duplex, one start bit (0), BITS data bits LSB first,
+// one stop bit (1), at any of four bit times. `spatial family` compiles
+// every member and runs its tests; `--set BIT=32cycles --set BITS=7` picks one.
+
+clock 50 MHz
+param BIT = 64 cycles in [16 cycles, 32 cycles, 64 cycles, 128 cycles]
+param BITS = 8 in 7..=8
+
+pin tx: out = sender.out
+pin rx: in
+
+timer tx_bit { every: BIT, first: BIT, pulse, run: sender.busy until sender.done }
+shifter sender {
+    frame: [0, data(BITS), 1],
+    idle: 1,
+    shift: tx_bit.tick,
+}
+
+timer rx_bit { every: BIT, first: BIT / 2, pulse, run: rx.fall until receiver.done }
+shifter receiver {
+    frame: [0, data(BITS), 1],
+    start: rx.fall,
+    shift: rx_bit.tick,
+    sample: rx at rx_bit.tick,
+}
+
+export stream send: host -> sender
+export stream recv: receiver -> host
+
+test "loopback" {
+    wire tx -> rx
+    send.write([0x55, 0x23, 0x00])
+    expect recv.read(3) == [0x55, 0x23, 0x00]
+}

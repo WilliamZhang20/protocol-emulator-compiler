@@ -235,7 +235,11 @@ pub(crate) fn run(
         fs::write(&plan_path, serde_json::to_vec_pretty(&plan)?)?;
     }
     let sim = simulator_name();
+    // Absolute: the simulation runs make in the RTL checkout, where a
+    // relative results path does not exist (cocotb then fails to write it).
     let target = project.target();
+    fs::create_dir_all(&target)?;
+    let target = target.canonicalize()?;
     let log_path = target.join("simulation.log");
     let build = simulator::cache()?.join(format!("fabric-build-{}-{sim}", &RTL_REVISION[..12]));
     status("running at the chip's pins");

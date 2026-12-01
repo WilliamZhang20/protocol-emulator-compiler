@@ -15,8 +15,16 @@ pub(crate) enum Item {
     Context { index: Expr, body: Vec<Item> },
     /// `clock 50 MHz`
     Clock(Expr),
-    /// `const BIT = 64 cycles`
-    Const { name: Name, value: Expr },
+    /// `const BIT = 64 cycles`, or a family parameter `param BITS = 8 in
+    /// 5..=8` / `param BIT = 64 cycles in [32 cycles, 64 cycles]`: a constant
+    /// whose value is its default unless a member is chosen (`--set`,
+    /// `spatial family`). `span` covers the whole declaration.
+    Const {
+        name: Name,
+        value: Expr,
+        domain: Option<Domain>,
+        span: Span,
+    },
     /// `pin tx @ [1, 2]: out = sender.out`, or `pin dp: out = d_plus while
     /// sending`: driven only while the fabric level after `while` is high
     /// (the mesh's pad enable), and read as an input otherwise.
@@ -184,6 +192,14 @@ pub(crate) enum StmtKind {
         value: Expr,
     },
     Expr(Expr),
+}
+
+/// A family parameter's values: `lo..=hi` (whole numbers or durations) or
+/// an explicit list.
+#[derive(Clone, Debug)]
+pub(crate) enum Domain {
+    Range(Expr, Expr),
+    Set(Vec<Expr>),
 }
 
 #[derive(Clone, Debug)]

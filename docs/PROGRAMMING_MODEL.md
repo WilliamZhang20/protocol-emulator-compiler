@@ -250,3 +250,20 @@ latency.
 
 These stay protocol-specific. The matrix tests them with peer options
 (drift, stretch, host delay) rather than language features.
+
+## 5. Roadmap (2026-11-30)
+
+Section 3's items, in order. Each step lands with tests and a working
+example before the next starts.
+
+| step | plan item | what | status |
+|---|---|---|---|
+| F1 | 2. families | `param NAME = default in lo..=hi` or `in [a, b, ...]`; `--set NAME=value` on check/build/run; `spatial family` compiles (and with `--test` runs) every member and classifies each failure | done: `src/family.rs`, `tests/family.rs`, `examples/uart_family.spt` (8 of 8 members pass their tests on A3H) |
+| F2 | 3. schedules | every refusal states what the compiler tried (placements, lowerings, LUT/actor and timer/counter choices) and which choice would change it | |
+| F3 | 2. parts | a library of composable protocol parts (`frame`, `line_code`, `crc`, `handshake`, `turnaround`) | |
+| F4 | 4. glue IR | steer/merge/gate operators, fused into the consumer's enable where possible; causality check | |
+| F5 | 1. contracts as types | `event @ timeline` and `stream<T>`; per-path timeline proofs (started separately: `circt/fabric_timing.py`, not yet committed) | |
+| F6 | host functions | compound host functions: inline helpers, split only at quiescent points | |
+
+Then the protocol-space optimisation: the family enumeration (F1) and parts
+(F3) generate the space; the gap classes and the exact checker bound it.

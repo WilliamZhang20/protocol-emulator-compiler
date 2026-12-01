@@ -486,7 +486,7 @@ fn elaborate_inner<'a>(
             Item::Protocol { name, .. } => {
                 declare(name, Some(Kind::Protocol), &mut chip)?;
             }
-            Item::Const { name, value } => {
+            Item::Const { name, value, .. } => {
                 declare(name, None, &mut chip)?;
                 chip.env.defs.insert(name.text.clone(), value.span);
                 let value = chip.env.eval(value)?;

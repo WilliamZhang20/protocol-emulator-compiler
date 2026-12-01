@@ -6,6 +6,7 @@ mod simulator;
 
 use clap::{Parser, Subcommand};
 use project::Project;
+use std::collections::BTreeMap;
 use std::{
     fs,
     io::{self, IsTerminal},
@@ -103,15 +104,45 @@ enum Command {
     /// Create a new project directory with a starter `main.spt`.
     New { name: PathBuf },
     /// Check that the program fits the chip, without writing anything.
-    Check { file: Option<PathBuf> },
+    Check {
+        file: Option<PathBuf>,
+        /// Choose a family member: `--set BITS=7` (repeatable; see `param`).
+        #[arg(long = "set", value_name = "NAME=VALUE")]
+        set: Vec<String>,
+    },
     /// Compile into `target/image.bin`.
-    Build { file: Option<PathBuf> },
+    Build {
+        file: Option<PathBuf>,
+        /// Choose a family member: `--set BITS=7` (repeatable).
+        #[arg(long = "set", value_name = "NAME=VALUE")]
+        set: Vec<String>,
+    },
     /// Build, then talk to the program on a simulated chip; `--test` runs its tests instead.
     Run {
         /// Run the tests; `--test=NAME` runs only that one.
         #[arg(long, num_args = 0..=1, require_equals = true, default_missing_value = "")]
         test: Option<String>,
         file: Option<PathBuf>,
+        /// Choose a family member: `--set BITS=7` (repeatable).
+        #[arg(long = "set", value_name = "NAME=VALUE")]
+        set: Vec<String>,
+    },
+    /// Compile every member of the program's family (its `param` values) and
+    /// classify each failure; `--test` also runs each member's tests.
+    Family {
+        file: Option<PathBuf>,
+        /// Also run every member's tests at the chip's pins (one at a time).
+        #[arg(long)]
+        test: bool,
+        /// Refuse families with more members than this.
+        #[arg(long, default_value_t = 256)]
+        max: usize,
+        /// Members compiled at once.
+        #[arg(long, default_value_t = 8)]
+        jobs: usize,
+        /// Write the results as JSON here.
+        #[arg(long)]
+        json: Option<PathBuf>,
     },
     /// Show the Klein bottle animation.
     Preview {
@@ -162,13 +193,240 @@ fn shell_quote(text: &str) -> String {
 /// The default backend: check the source with the frontend (rendered
 /// errors), then compile it with the CIRCT fabric flow into `out`.
 fn fabric_build(project: &Project, out: &Path) -> AppResult<fabric::Compiled> {
-    spatial::test_plan(&project.text).map_err(|e| {
+    let render = |e: spatial::Error| {
         let on = color(io::stderr().is_terminal());
         Reported(e.render(&project.display_path(), &project.text, on))
-    })?;
+    };
+    spatial::family(&project.text).map_err(render)?;
+    spatial::test_plan(&project.text).map_err(render)?;
     let compiled = fabric::compile(project, out)?;
     print!("{}", compiled.report);
     Ok(compiled)
+}
+
+/// The family member `--set` chooses, written beside the project's outputs
+/// (`target/members/<stem>.<NAME=VALUE,...>/<stem>.spt`): every later stage
+/// reads an ordinary program. No `--set`: the project itself.
+fn member(project: Project, set: &[String]) -> AppResult<Project> {
+    if set.is_empty() {
+        return Ok(project);
+    }
+    let text = spatial::family_member(&project.text, set)?;
+    member_at(&project, &set.join(","), text)
+}
+
+fn member_at(project: &Project, tag: &str, text: String) -> AppResult<Project> {
+    let stem = project
+        .source
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "main".into());
+    // Only characters safe in a make target and a shell word: the
+    // simulation passes this path to make, which reads an argument holding
+    // `=` as a variable assignment (and recursed forever on one).
+    // `BIT=16 cycles,BITS=7` -> `BIT-16cycles_BITS-7`.
+    let safe: String = tag
+        .chars()
+        .filter(|c| *c != ' ')
+        .map(|c| match c {
+            '=' => '-',
+            c if c.is_ascii_alphanumeric() || c == '.' || c == '-' => c,
+            _ => '_',
+        })
+        .collect();
+    let dir = project
+        .target()
+        .join("members")
+        .join(format!("{stem}.{safe}"));
+    fs::create_dir_all(&dir)?;
+    let source = dir.join(format!("{stem}.spt"));
+    fs::write(&source, &text)?;
+    Ok(Project { source, text })
+}
+
+/// How a member ended: `pass`, or the class of its first failure (the fabric
+/// flow's own classes: hardware/resources = proven by counting, routing =
+/// heuristic search, compiler/rules = not lowered or refused; `language` =
+/// the frontend rejected it; `tests` = compiled, tests failed).
+#[derive(serde::Serialize)]
+struct MemberResult {
+    member: Vec<String>,
+    class: String,
+    detail: String,
+}
+
+fn classify(error: &str) -> (String, String) {
+    // fabric::compile: "<contract>: <class>: <message>"
+    let rest = error.split_once(": ").map(|(_, r)| r).unwrap_or(error);
+    match rest.split_once(": ") {
+        Some((class, msg)) if !class.contains(' ') => (class.to_owned(), msg.to_owned()),
+        _ => ("compiler".to_owned(), rest.to_owned()),
+    }
+}
+
+fn family(
+    project: &Project,
+    test: bool,
+    max: usize,
+    jobs: usize,
+    json: Option<&Path>,
+) -> AppResult<bool> {
+    let render = |e: spatial::Error| {
+        let on = color(io::stderr().is_terminal());
+        Reported(e.render(&project.display_path(), &project.text, on))
+    };
+    let params = spatial::family(&project.text).map_err(render)?;
+    if params.is_empty() {
+        return Err("this program declares no `param`; a family needs at least one (`param BITS = 8 in 5..=8`)".into());
+    }
+    let Some(members) = spatial::family_members(&project.text, max).map_err(render)? else {
+        let total: usize = params.iter().map(|p| p.values.len()).product();
+        return Err(format!("the family has {total} members, more than --max {max}").into());
+    };
+    let described: Vec<String> = params
+        .iter()
+        .map(|p| format!("{} {}", p.name, p.domain))
+        .collect();
+    println!(
+        "  family {}: {} members on {} ({})",
+        project.display_path(),
+        members.len(),
+        fabric::CONTRACT,
+        described.join(", ")
+    );
+    // Compile every member, `jobs` at a time.
+    let projects: Vec<Result<Project, String>> = members
+        .iter()
+        .map(|m| {
+            let text = spatial::family_member(&project.text, m)?;
+            member_at(project, &m.join(","), text).map_err(|e| e.to_string())
+        })
+        .collect();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let compiled: Vec<std::sync::Mutex<Option<Result<fabric::Compiled, String>>>> = (0..members
+        .len())
+        .map(|_| std::sync::Mutex::new(None))
+        .collect();
+    std::thread::scope(|scope| {
+        for _ in 0..jobs.max(1) {
+            scope.spawn(|| {
+                loop {
+                    let i = next.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                    if i >= members.len() {
+                        break;
+                    }
+                    let result = match &projects[i] {
+                        Err(e) => Err(e.clone()),
+                        Ok(p) => match spatial::test_plan(&p.text) {
+                            Err(e) => Err(format!("{}: language: {}", fabric::CONTRACT, e.message)),
+                            Ok(_) => fabric::compile(p, &p.target()).map_err(|e| e.to_string()),
+                        },
+                    };
+                    *compiled[i].lock().unwrap() = Some(result);
+                }
+            });
+        }
+    });
+    let width = members
+        .iter()
+        .map(|m| m.join(" ").chars().count())
+        .max()
+        .unwrap_or(0);
+    let on = color(io::stdout().is_terminal());
+    let mut results = Vec::new();
+    for (i, m) in members.iter().enumerate() {
+        let outcome = compiled[i]
+            .lock()
+            .unwrap()
+            .take()
+            .expect("every member ran");
+        let (class, detail) = match outcome {
+            Err(e) => classify(&e),
+            Ok(c) if test && !c.tests.is_empty() => {
+                let p = projects[i].as_ref().expect("compiled");
+                match fabric::run(p, &c, None, &|_| {}) {
+                    Err(e) => ("tests".to_owned(), e.to_string()),
+                    Ok(outcomes) => {
+                        let failed: Vec<&str> = outcomes
+                            .iter()
+                            .filter(|o| o.failure.is_some())
+                            .map(|o| o.name.as_str())
+                            .collect();
+                        if failed.is_empty() {
+                            (
+                                "pass".to_owned(),
+                                format!(
+                                    "{} test{}",
+                                    outcomes.len(),
+                                    if outcomes.len() == 1 { "" } else { "s" }
+                                ),
+                            )
+                        } else {
+                            ("tests".to_owned(), format!("failed: {}", failed.join(", ")))
+                        }
+                    }
+                }
+            }
+            Ok(_) => (
+                "pass".to_owned(),
+                if test {
+                    "no tests".into()
+                } else {
+                    "compiles".into()
+                },
+            ),
+        };
+        let name = m.join(" ");
+        let dots = ".".repeat(width - name.chars().count() + 2);
+        let tag = if class == "pass" {
+            paint(on, "32", "pass")
+        } else {
+            paint(on, "1;31", &class)
+        };
+        println!("  {name} {dots} {tag}  {detail}");
+        results.push(MemberResult {
+            member: m.clone(),
+            class,
+            detail,
+        });
+    }
+    let mut tally: BTreeMap<&str, usize> = BTreeMap::new();
+    for r in &results {
+        *tally.entry(r.class.as_str()).or_default() += 1;
+    }
+    let passed = tally.get("pass").copied().unwrap_or(0);
+    let others: Vec<String> = tally
+        .iter()
+        .filter(|(c, _)| **c != "pass")
+        .map(|(c, n)| format!("{n} {c}"))
+        .collect();
+    println!();
+    println!(
+        "  {passed} of {} members {}{}",
+        results.len(),
+        if test { "pass their tests" } else { "compile" },
+        if others.is_empty() {
+            String::new()
+        } else {
+            format!("; {}", others.join(", "))
+        }
+    );
+    if let Some(path) = json {
+        fs::write(
+            path,
+            serde_json::to_vec_pretty(&serde_json::json!({
+                "source": project.display_path(),
+                "contract": fabric::CONTRACT,
+                "tested": test,
+                "params": params.iter().map(|p| serde_json::json!({
+                    "name": p.name, "domain": p.domain, "values": p.values, "default": p.values[p.default],
+                })).collect::<Vec<_>>(),
+                "members": results,
+            }))?,
+        )?;
+        println!("  wrote  {}", path.display());
+    }
+    Ok(passed == results.len())
 }
 
 /// One line per test, then a tally. Why a test failed is printed when only
@@ -538,16 +796,18 @@ fn run() -> AppResult<bool> {
                 shell_quote(&name.display().to_string())
             );
         }
-        Command::Check { file } => {
-            let project = Project::find(file.as_deref())?;
+        Command::Check { file, set } => {
+            let project = member(Project::find(file.as_deref())?, &set)?;
             let scratch = project.target().join("check");
             let compiled = fabric_build(&project, &scratch);
             let _ = fs::remove_dir_all(&scratch);
             compiled?;
         }
-        Command::Build { file } => {
-            let project = Project::find(file.as_deref())?;
-            let compiled = fabric_build(&project, &project.target())?;
+        Command::Build { file, set } => {
+            let base = Project::find(file.as_deref())?;
+            let out = base.target();
+            let project = member(base, &set)?;
+            let compiled = fabric_build(&project, &out)?;
             for ext in ["hex", "plan.json", "mesh.json"] {
                 println!(
                     "  wrote  {}",
@@ -555,11 +815,21 @@ fn run() -> AppResult<bool> {
                 );
             }
         }
-        Command::Run { test, file } => {
+        Command::Family {
+            file,
+            test,
+            max,
+            jobs,
+            json,
+        } => {
+            let project = Project::find(file.as_deref())?;
+            return family(&project, test, max, jobs, json.as_deref());
+        }
+        Command::Run { test, file, set } => {
             let Some(test) = test else {
                 return Err("`spatial run` needs --test (the interactive console belonged to the removed legacy backend)".into());
             };
-            let project = Project::find(file.as_deref())?;
+            let project = member(Project::find(file.as_deref())?, &set)?;
             let compiled = fabric_build(&project, &project.target())?;
             println!();
             let only = Some(test.as_str()).filter(|name| !name.is_empty());

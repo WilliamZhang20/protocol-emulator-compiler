@@ -1,8 +1,8 @@
 //! Recursive-descent parser. Newlines are insignificant; every construct is
 //! self-delimiting, and commas between fields and statements are optional.
 use super::ast::{
-    Arg, ByteStage, Expr, ExprKind, Field, Item, MachineState, Name, Param, ProtocolTransition,
-    Stmt, StmtKind, Type,
+    Arg, ByteStage, Domain, Expr, ExprKind, Field, Item, MachineState, Name, Param,
+    ProtocolTransition, Stmt, StmtKind, Type,
 };
 use super::lexer::{Kind, Token};
 use crate::diagnostic::{Error, Result, Span};
@@ -204,12 +204,34 @@ impl Parser {
                 Item::Context { index, body }
             }
             "clock" => Item::Clock(self.expr()?),
-            "const" => {
+            "const" | "param" => {
                 let name = self.name()?;
                 self.expect("=")?;
+                let value = self.expr()?;
+                let domain = if keyword.text == "param" {
+                    self.expect("in")?;
+                    Some(if self.eat("[") {
+                        let values = self.list("]", Self::expr)?;
+                        if values.is_empty() {
+                            return Err(Error::new(
+                                self.previous(),
+                                "a parameter needs at least one value",
+                            ));
+                        }
+                        Domain::Set(values)
+                    } else {
+                        let low = self.binary(LEVELS.len() - 2)?;
+                        self.expect("..=")?;
+                        Domain::Range(low, self.binary(LEVELS.len() - 2)?)
+                    })
+                } else {
+                    None
+                };
                 Item::Const {
+                    span: Span::new(keyword.span.start, self.previous().end),
                     name,
-                    value: self.expr()?,
+                    value,
+                    domain,
                 }
             }
             "pin" => {

@@ -17,6 +17,7 @@ spatial run --test
 | `spatial check` | Check the program fits the chip |
 | `spatial build` | Write the configuration vector, tests and interface to `target/` |
 | `spatial run --test` | Build, then run every `test` in RTL simulation (`--test=NAME` for one) |
+| `spatial family` | Compile every member of a protocol family (its `param` values) and classify each failure; `--test` also runs each member's tests |
 
 Commands find the nearest `main.spt`, or take a file: `spatial run --test examples/spi.spt`.
 
@@ -64,6 +65,32 @@ removed on 2026-11-30; it is in the history (e.g. commit 793db53). The
 frontend still elaborates against that chip's resource model when it checks
 a program (`src/elaborate.rs`, `hardware.rs`, `control.rs`, `px8.rs`); making
 that check hardware-independent is the next step.
+
+## Protocol families
+
+A `param` is a constant with a domain: the program stands for one protocol
+per choice of values (docs/PROGRAMMING_MODEL.md, section 3, item 2).
+
+```
+param BIT = 64 cycles in [16 cycles, 32 cycles, 64 cycles, 128 cycles]
+param BITS = 8 in 7..=8
+shifter sender { frame: [0, data(BITS), 1], ... }
+```
+
+- A plain `check`/`build`/`run` uses every default.
+- `--set NAME=VALUE` (repeatable) picks one member: `spatial run --test
+  --set BIT=32cycles --set BITS=7 examples/uart_family.spt`. A value outside
+  the domain is refused, and so is a default outside it.
+- `spatial family [FILE] [--test] [--json OUT]` compiles every member
+  (`--jobs` at a time; tests run one member at a time) and prints one line
+  per member: `pass`, or the class of its failure: `language` (the frontend
+  refused it), `hardware`/`resources` (proven by counting), `routing`
+  (heuristic search), `compiler`/`rules` (not lowered or refused), `tests`
+  (compiled, a test failed). `--max` (default 256) bounds the family.
+
+A member is the program with each `param` rewritten to `const`
+(`target/members/<stem>.<choice>/`), so every later stage sees an ordinary
+program. Ranges take whole numbers or whole cycles; list other values.
 
 ## Repository layout
 

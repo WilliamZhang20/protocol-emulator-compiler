@@ -755,7 +755,7 @@ fn state_width(fields: &[Field], env: &Env) -> Option<LogicalWidth> {
 fn item(source: &Item, env: &Env, is_context_override: bool) -> LogicalItem {
     match source {
         Item::Clock(value) => LogicalItem::Clock { value: expr(value) },
-        Item::Const { name, value } => LogicalItem::Constant {
+        Item::Const { name, value, .. } => LogicalItem::Constant {
             name: name.text.clone(),
             value: expr(value),
         },

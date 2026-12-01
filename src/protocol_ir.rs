@@ -38,7 +38,7 @@ pub(crate) fn environment(items: &[Item]) -> Result<Env> {
         ..Env::default()
     };
     for item in items {
-        if let Item::Const { name, value } = item {
+        if let Item::Const { name, value, .. } = item {
             let evaluated = env.eval(value)?;
             env.defs.insert(name.text.clone(), value.span);
             env.consts.insert(name.text.clone(), evaluated);
