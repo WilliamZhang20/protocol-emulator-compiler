@@ -409,5 +409,8 @@ before detailed placement (Project.FirmManualPlacements). A local replay of
 the CI flow (steps 35-49, same container) routed it with 0 violations
 before the push; CI (gds 46616551682) then repeated the local DRT
 trajectory exactly and passed every check: hold +0.208 fast (SRAM inputs
-+1.330), setup +0.244 slow, 0 violations at every corner. Window switches
++1.330), setup +0.244 slow, 0 violations at every corner. Per-program
+STA (tools/sta/sweep.sh mesh_3x5_A3H_win, 31 programs): every program
+setup >= +3.19 slow (usb_device), hold >= +0.208 fast, actor outputs >=
++4.56 (usb_device_in). Window switches
 cost +4.5% stdcell area and +11.2% wirelength over A3H.
