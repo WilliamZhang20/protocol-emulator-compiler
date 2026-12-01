@@ -377,13 +377,13 @@ Each prototype is an RTL branch from A3H (blank-fill 3bfb547, GDS run
 Physical comparison against A3H (GDS run 46420406322, final/metrics.json);
 prototype columns are filled when their reruns finish:
 
-| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows | col4 |
+| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows (gds 46542967265, failed) | col4 |
 |---|---|---|---|---|
-| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | | |
-| utilization | 49.6% | 51.7% | | |
-| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | | |
-| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | | |
-| DRT first-pass violations | 22,072 | 23,071 (final 0) | | |
-| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | | |
-| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | | |
-| antenna violating nets | 1 | 1 | | |
+| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | 520,339 (+3.9%) | |
+| utilization | 49.6% | 51.7% | 51.2% | |
+| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | +0.150 | |
+| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | **-0.162** fast corner (13 paths, same bank row2_col2 pin flops) | |
+| DRT first-pass violations | 22,072 | 23,071 (final 0) | 25,759 (final 0) | |
+| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | 2,077,064 (+9.1%) | |
+| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | 0 / 0 / 0 (Magic: 44) | |
+| antenna violating nets | 1 | 1 | 0 | |
