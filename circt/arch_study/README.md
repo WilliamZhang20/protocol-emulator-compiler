@@ -363,9 +363,27 @@ compile on both contracts:
 
 Both programs pass at the mesh's pins on s2.
 
-## 4. Status
+## 4. Status (physical)
 
-- Switch candidates: the combos2 and single sweeps for every variant are
-  running.
-- Then: an RTL prototype of the strongest switch candidate and of the
-  per-bank streams, each on its own branch from A3H, with pin tests and GDS.
+Each prototype is an RTL branch from A3H (blank-fill 3bfb547, GDS run
+46420406322 is the baseline), with its chip pin tests:
+
+| branch | contract | pin tests | CI test | GDS |
+|---|---|---|---|---|
+| experiment/bank-streams 7953728 | mesh_3x5_A3H_s2 | streams_rx2, streams_tx2 pass; A3H overruns streams_rx2 | pass | 7953728 failed at 7 min (memory inside the STREAMS2 generate: no macro found); 7a20eff routed clean (DRT 0, KLayout DRC 0, LVS 0) but failed timing: hold -0.136 ns at bank row2_col2's SRAM pin flops, setup -0.725 ns CRC 6 -> shifter 7 |
+| experiment/switch-windows 143742a | mesh_3x5_A3H_win | 31 programs incl. combo_srx23_srx64_srx37 | pass | stuck: yosys interpreted the GROUP=2 constant functions for hours (tile experiment too). Fixed in e5595a7 (tables built once: elaboration 3m00 vs A3H 2m32); tile experiment passes, gds running |
+| experiment/switch-col4 d1007ee | mesh_3x5_A3H_col4 | 31 programs incl. two three-receiver combos | running | running |
+
+Physical comparison against A3H (GDS run 46420406322, final/metrics.json);
+prototype columns are filled when their reruns finish:
+
+| metric | A3H 46420406322 | s2 (gds 46527758518, failed) | windows | col4 |
+|---|---|---|---|---|
+| stdcell area (µm²) | 500,609 | 525,878 (+5.0%) | | |
+| utilization | 49.6% | 51.7% | | |
+| setup WS (ns) | +1.006 | **-0.725** (5 paths: CRC cell 6 `additive` -> shifter cell 7 `skip_left`/`crc_bit`; one o21ai_1 at 2.1 ns slew, a repair miss) | | |
+| hold WS (ns) | +0.263 | **-0.136** fast corner (11 paths: bank row2_col2 pin flops -> SRAM A_REN/A_MEN/A_WEN/A_ADDR) | | |
+| DRT first-pass violations | 22,072 | 23,071 (final 0) | | |
+| routed wirelength (µm) | 1,903,206 | 2,010,244 (+5.6%) | | |
+| route DRC / KLayout DRC / LVS | 0 / 0 / 0 | 0 / 0 / 0 (Magic: 46 illegal overlaps) | | |
+| antenna violating nets | 1 | 1 | | |
