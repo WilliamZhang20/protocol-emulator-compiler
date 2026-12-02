@@ -1,0 +1,18 @@
+// BLE LE 1M advertising preamble + access-address DIGITAL bit stream only.
+// A radio/PHY is required. PDU, CRC24 and whitening are not yet implemented.
+clock 50 MHz
+flag no_end = 0
+pin data: out = bits.out
+timer bit { every: 50 cycles, pulse, run: 1 }
+shifter bits {
+    frame: [data(8)], idle: 1,
+    start: bit.tick, shift: bit.tick,
+    burst, end: no_end, end_on_packet,
+}
+export packets stream: host -> bits
+
+test "BLE 1M advertising synchronization prefix" {
+    attach ble_sync_probe(line: data, bit: 50) as receiver
+    stream.write_packet([0xAA, 0xD6, 0xBE, 0x89, 0x8E])
+    expect receiver.read(1) == [1]
+}

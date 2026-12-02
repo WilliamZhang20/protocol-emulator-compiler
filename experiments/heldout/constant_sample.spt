@@ -1,0 +1,7 @@
+// Constants are valid shifter inputs on the window fabric; their old
+// lane-architecture selector encoding must not reject this source.
+clock 50 MHz
+timer bit { every: 40 cycles, pulse, run: 1 }
+shifter rx { frame: [data(8)], start: bit.tick, shift: bit.tick, sample: 0 at bit.tick }
+export stream out: rx -> host
+test "constant-zero receive" { expect out.read(2) == [0, 0] }

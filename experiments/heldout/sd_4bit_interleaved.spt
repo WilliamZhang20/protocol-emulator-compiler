@@ -1,0 +1,44 @@
+// Experiment: two internal samples per SD data clock time-share lane2.
+// The paired stream alternates DAT2, DAT3 bits and is host-deinterleaved.
+// CRC16 and block framing are not part of this probe.
+clock 50 MHz
+pin sd_clk: in
+pin dat0: in
+pin dat1: in
+pin dat2: in
+pin dat3: in
+flag no_end = 0
+shifter lane0 { frame: [data(8, msb_first)], start: sd_clk.rise, shift: sd_clk.rise, sample: dat0 at sd_clk.rise }
+shifter lane1 { frame: [data(8, msb_first)], start: sd_clk.rise, shift: sd_clk.rise, sample: dat1 at sd_clk.rise }
+timer twice { every: 8 cycles, pulse, run: sd_clk.rise until samples.reached }
+counter samples { count: twice.tick, limit: 2, clear: sd_clk.rise }
+reg select on twice.tick = !select
+reg muxed = if select { dat3 } else { dat2 }
+shifter paired { frame: [data(8, msb_first)], start: sd_clk.rise, shift: twice.tick, sample: muxed at twice.tick, burst, end: no_end }
+export stream d0: lane0 -> host
+export stream d1: lane1 -> host
+export stream paired_data: paired -> host
+test "time-shared four-bit input reaches host streams" {
+    attach sd_interleaved_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3) as card
+    card.write([0xA5, 0x5A, 0xC3, 0x96])
+    expect card.read(1) == [1]
+    expect d0.read(1) == [0xA5]
+    expect d1.read(1) == [0x5A]
+    expect paired_data.read(3) == [0x38, 0x47, 0x80]
+}
+test "time-shared input preserves boundary bits" {
+    attach sd_interleaved_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3) as card
+    card.write([0x00, 0xFF, 0x80, 0x01])
+    expect card.read(1) == [1]
+    expect d0.read(1) == [0x00]
+    expect d1.read(1) == [0xFF]
+    expect paired_data.read(3) == [0x20, 0x00, 0x40]
+}
+test "time-shared input preserves alternating bits" {
+    attach sd_interleaved_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3) as card
+    card.write([0x3C, 0xC3, 0x55, 0xAA])
+    expect card.read(1) == [1]
+    expect d0.read(1) == [0x3C]
+    expect d1.read(1) == [0xC3]
+    expect paired_data.read(3) == [0x19, 0x99, 0x80]
+}

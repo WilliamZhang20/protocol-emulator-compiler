@@ -1,0 +1,7630 @@
+{
+ "sampled": 1000,
+ "fit": 210,
+ "short_by_kind": {
+  "resources:": 197
+ },
+ "other": {
+  "MapError: rules: combo_spi# unknown signal open": 270,
+  "MapError: rules: combo_srx# unknown signal open": 108,
+  "MapError: rules: combo_stx# unknown signal open": 108,
+  "MapError: rules: combo_sfull# unknown signal open": 107
+ },
+ "rows": [
+  {
+   "name": "combo_sfull37_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx64_stx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_stx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx37_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull64_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull64_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx16_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx16_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx16_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_spi0h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_srx64_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx64_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_sfull16_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_sfull64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull23_stx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_stx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi0h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull23_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi0h8_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h8_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx23_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx23_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx37_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx37_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_spi1h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_srx37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_srx37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi0h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_stx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_srx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_srx23",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi1h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi1h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx16_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi0h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_srx16",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_stx37_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_sfull16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi1h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx64_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx64_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx37_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_stx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx37_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi1h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull16_stx37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx64_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx64_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull37_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx16",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx23_stx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx16_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx16_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_sfull64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull37_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull37_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi1h8_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi1h8_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx37_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx64",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx64_srx16_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx37_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx16_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx16_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_stx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_stx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull16_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull16_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull37_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx37_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx64_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_sfull64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull64_spi0h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_srx64_srx37",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull64_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull64_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi0h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull23_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull23_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull16_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx37_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi0h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx23_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx23_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_srx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_spi0h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_sfull64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_stx23_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx16_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx16_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_srx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_srx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull16_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_srx16_sfull37_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_srx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_srx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_sfull23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx23_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx37_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx37",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx37_spi1h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi1h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull37_stx16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx37_spi1h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_srx64_srx23",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull64_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx23_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi0h8_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h8_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi0h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_stx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_stx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi1h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx64_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull23_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull23_stx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_stx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_sfull37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx64_srx37_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi0h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi0h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37_srx23",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_srx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_srx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi0h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi0h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_sfull37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx16_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull64_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull64_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi1h8_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h8_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx37_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_srx37_srx37",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx23_stx37_srx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx37_srx37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx16_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull37_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_sfull16_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull64_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx23_sfull64_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_srx23_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx64_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull23_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull23_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx37_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull23_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull23_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull16_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi0h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi0h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx37_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_stx16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_sfull16_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx37_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx37_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx37_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_stx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_sfull64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx37_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_srx23_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx23_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx23_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx23_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx37_srx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_srx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_sfull23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_sfull23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_stx64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx23",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx64_srx16",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx64_srx37_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx23_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h8_srx37_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx16",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx37_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull16_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx64_sfull23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_sfull16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull64_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull64_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_sfull16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx37_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull16_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_srx16_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_sfull64_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_spi0h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx16_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx16_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull64_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx64_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx64_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx23_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx23_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_stx16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull23_srx37_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx16_spi1h8_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h8_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull37_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx37_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx37_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx23_srx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx37_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx16_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_spi1h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx64_spi1h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull64_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_stx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx23_spi0h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull16_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull64_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull23_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull16_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull16_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx23_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_srx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull16_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull16_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_srx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx37_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx64_sfull37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull64_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_srx16_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_srx64",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx23_sfull64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi1h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx37_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull37_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull64_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_sfull23_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull16_srx23_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull64_sfull64_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx64_stx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_stx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_srx64",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull64_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx16_srx37",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx23_spi1h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx23_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx23_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull64_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull64_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx64_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_sfull23_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx16_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_sfull23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull16_stx16_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull23_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull23_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx37_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi0h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi0h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx23_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx23_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_srx37",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull23_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx64_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_stx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx37_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx64_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx64_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx64_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx16_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx23_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_sfull37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_spi1h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi1h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx16_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx23_srx37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx16_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx64_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx64_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull64_spi1h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_sfull64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull16_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull16_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_sfull37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_sfull64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_stx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx64_srx16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_stx23_stx64_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull23_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull23_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull64_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx64_sfull16_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_stx16_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx16_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx16_stx23",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull23_spi0h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx37_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull64_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx23_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx23_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_stx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_srx16_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull64_sfull37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_sfull37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_sfull23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx64_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_sfull16_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx23_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx23_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_srx64_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_stx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_sfull64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx23_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull23_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull23_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_srx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_srx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx37_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx23_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_sfull16_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_srx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_srx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_stx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi1h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull23_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull23_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull64_spi0h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_srx16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_stx64_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_spi1h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx16_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi1h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi1h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi1h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_stx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_stx16_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_sfull23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx37_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_srx16_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx64_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx64_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_srx37_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx64_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx64_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull37_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_spi0h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull37_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx23_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx16_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx23",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_stx23_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_stx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_stx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull37_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx16_srx64",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_stx16_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull23_stx64_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_spi0h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx64_srx37",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_srx23_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx23_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi1h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull16_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_srx16_stx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx64_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_stx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull16_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull16_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx37_srx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_spi0h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull64_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull16_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_sfull64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_sfull64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_sfull64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx37_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx64_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx37_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull23_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull23_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull64_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi0h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_sfull23_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_stx37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_stx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_stx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_sfull16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx37_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx37_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx64_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx64_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_srx64_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull16_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull16_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx16_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull23_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull64_stx23_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx37_sfull64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_srx37_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx16_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_sfull37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_sfull37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx16_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx16_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_srx37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx64_srx23",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx64_stx16_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull37_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_srx37_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx64_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_sfull23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_sfull23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx16_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_sfull37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_sfull37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_stx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx64_spi0h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx37_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx37_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_stx23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_stx23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_srx23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull23_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull23_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_stx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx23_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx23_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx64_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx64_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_srx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_stx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx23_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_spi1h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi1h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_sfull64_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx23_stx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_stx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx64_srx16",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_stx16_srx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_srx64_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull37_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx64_srx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_srx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx23_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx23_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi1h8_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi1h8_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull16_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull16_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_stx64",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull64_stx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_stx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx16_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx16_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx16_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull64_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx37_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx16_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx16_spi0h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_sfull23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx37_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx37_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_sfull37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_sfull23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_stx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_stx64_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_stx64_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_srx23_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx37_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_spi1h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi0h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx64_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull64_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx23_stx23_srx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_stx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_stx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi0h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi0h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx64_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_spi1h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi1h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_stx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx37_stx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_stx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull37_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull37_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_srx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_srx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx16_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx16_sfull23_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull64_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull64_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi1h8_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull64_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx23_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_srx16_spi1h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull16_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull16_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull23_sfull64_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_srx64_stx37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_stx37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx16_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx64_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx64_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx64_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx64_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_stx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx23_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx23_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_stx23_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull16_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_stx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_stx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_stx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_stx64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull37_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_stx23_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_spi1h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi1h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull64_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull64_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_srx23_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37_srx64",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_stx37_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx37_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull37_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull37_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx64_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_stx64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx23_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx23_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx64_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h8_srx37_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull23_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_sfull23_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx37_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx64_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx64_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx37_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_sfull37_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_stx23_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx37_spi0h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx64_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx23_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx37_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx64_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_srx16_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx16_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx37_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx37_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx64_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx64_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_sfull23_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull23_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull23_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull16_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull16_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_spi1h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull16_spi0h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx64_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_spi0h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_sfull64_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_srx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_srx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_sfull64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_sfull64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_srx37_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_spi0h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_sfull37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_sfull37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_spi1h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx64_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx37_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx37_stx64",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx16_spi1h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull37_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull16_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_stx37_spi0h5_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h5_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx16_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx16_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx37_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_sfull37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_sfull37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx64_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx64_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx37_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx64_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx64_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_stx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx23_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx23_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_sfull64_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx23_spi0h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi1h8_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi1h8_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull37_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull37_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx23_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx23_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull37_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull37_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_stx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_stx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_stx64_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull64_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull64_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_stx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_srx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_srx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx23_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx16_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull37_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull16_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_stx64_srx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull64_stx16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull64_srx23_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_srx23_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull64_spi1h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx16_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx16_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi0h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx16_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx16_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_stx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull64_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull23_srx23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_srx23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_sfull16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_sfull64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx23_stx16",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_stx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_stx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx23_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx23_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_stx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx16_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_stx16_stx23",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx23_spi1h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_sfull16_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_stx37_srx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx37_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_stx64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx23_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx23_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi1h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi1h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx64_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx64_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h8_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h8_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx64_srx37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_srx37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull64_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx23_srx64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_srx64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx23_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_srx16_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_srx16_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_sfull37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_srx16_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_srx16_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx23_stx23",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull16_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi0h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi0h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx37_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi1h5_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx23_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_spi0h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37",
+   "ok": true,
+   "need": {
+    "io": 4,
+    "tc": 2,
+    "sh": 2
+   }
+  },
+  {
+   "name": "combo_sfull37_srx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_srx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx37_stx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_sfull64_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx16_sfull16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx37_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx16_srx16",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull37_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull37_stx23_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx23_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx23_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_sfull37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_sfull37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull37_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull37_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi1h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h5_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h5_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull37_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_srx37_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx64_srx16_srx23",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx37_srx23_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_sfull64_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull64_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_sfull23_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_srx64_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_srx64_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi0h8_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h8_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx64_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx23_stx37",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_srx64_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx64_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_stx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_srx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_srx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_spi1h8_sfull23_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull23_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx64_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi0h5_srx37_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx23_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx23_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_srx37_stx16",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_spi0h5_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h5_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_srx37_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_srx64_srx16_stx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_sfull64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_sfull64_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_spi1h8_stx37_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx37_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_srx37_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_srx37_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull23_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx64_stx16_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx23_srx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_sfull16_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull16_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_stx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_stx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx16_stx37",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull23_spi0h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_spi1h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi1h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi1h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi1h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi0h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi0h5_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi0h5_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_srx64_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx23_stx16_srx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h5_sfull16_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull16_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx37_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx37_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_srx16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull37_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull37_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx64_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx16_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx23_spi1h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_srx23_srx64",
+   "ok": true,
+   "need": {
+    "io": 6,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_spi1h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_spi1h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull23_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull23_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx16_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi1h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx23_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_sfull23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_stx23_srx37_srx37",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_sfull37_spi0h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi0h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_sfull64_stx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_srx23_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_sfull64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_stx23_srx64_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_stx64_stx64_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 5,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx16_srx16_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi1h5_stx16_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx16_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_srx64_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_srx64_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_stx37_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi1h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx37_spi0h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi0h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_srx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx16_sfull16_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_sfull23_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_sfull23_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_stx64_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_stx64_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi0h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx16_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_spi1h5_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx23_spi1h5_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_stx64_srx16",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx37_srx64_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_spi0h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi0h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_srx37_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_srx37_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_sfull64_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull64_spi0h5_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi0h5_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull23_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull23_spi0h5_srx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull23_spi0h5_srx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_spi1h8_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h8_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_stx16_srx64",
+   "ok": true,
+   "need": {
+    "io": 1,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx16_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx16_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_stx23_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx16_spi1h5_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi1h5_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_spi1h5_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_spi1h5_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi0h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi0h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_srx37_sfull23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_srx37_sfull23: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_srx16_sfull37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_sfull37_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_sfull37_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_srx23_spi0h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx23_spi0h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_srx37_stx23",
+   "ok": true,
+   "need": {
+    "io": 2,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_spi0h8_stx37_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_stx37_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx23_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx23_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_stx64_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_stx64_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx16_spi0h8_srx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx16_spi0h8_srx37: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_srx37_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_srx37_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_stx16_sfull64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_stx16_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_sfull16_srx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull23_stx64_srx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_sfull37_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_sfull37_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_spi1h5_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_spi1h5_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_stx23_sfull37_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull16_srx16_spi1h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx16_spi1h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h5_sfull23_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h5_sfull23_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_sfull37_sfull64_sfull23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 6 > 3",
+   "need": {
+    "io": 9,
+    "tc": 6,
+    "sh": 6
+   }
+  },
+  {
+   "name": "combo_stx64_sfull16_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_sfull16_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull23_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx64_stx23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_stx23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull16_stx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull16_stx23: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_spi1h8_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx37_spi1h8_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_spi1h8_sfull23_stx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi1h8_sfull23_stx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_sfull64_stx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 7,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_sfull37_spi1h5_sfull64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi1h5_sfull64: unknown signal open"
+  },
+  {
+   "name": "combo_srx64_sfull64_stx16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_sfull16_srx37",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 5 > 3",
+   "need": {
+    "io": 8,
+    "tc": 5,
+    "sh": 5
+   }
+  },
+  {
+   "name": "combo_spi0h5_stx16_sfull16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_sfull16: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_stx23_stx64",
+   "ok": true,
+   "need": {
+    "io": 3,
+    "tc": 3,
+    "sh": 3
+   }
+  },
+  {
+   "name": "combo_srx23_srx23_sfull16",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 7,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_sfull37_spi0h8_srx23",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull37_spi0h8_srx23: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h8_sfull64_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h8_sfull64_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_stx64_spi0h8_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx64_spi0h8_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull64_sfull23_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull64_sfull23_spi0h8: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_stx16_stx37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_stx16_stx37: unknown signal open"
+  },
+  {
+   "name": "combo_srx16_spi0h8_stx64",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx16_spi0h8_stx64: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_srx37_spi1h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_srx37_spi1h8: unknown signal open"
+  },
+  {
+   "name": "combo_srx37_sfull64_stx64",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_stx37_spi1h8_srx16",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_stx37_spi1h8_srx16: unknown signal open"
+  },
+  {
+   "name": "combo_sfull16_stx64_spi0h5",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_sfull16_stx64_spi0h5: unknown signal open"
+  },
+  {
+   "name": "combo_spi0h5_sfull64_sfull37",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_spi0h5_sfull64_sfull37: unknown signal open"
+  },
+  {
+   "name": "combo_sfull23_stx16_srx23",
+   "ok": false,
+   "cls": "resources",
+   "why": "resources: not enough shifter 4 > 3",
+   "need": {
+    "io": 6,
+    "tc": 4,
+    "sh": 4
+   }
+  },
+  {
+   "name": "combo_srx64_sfull64_spi0h8",
+   "ok": false,
+   "cls": "lower",
+   "why": "MapError: rules: combo_srx64_sfull64_spi0h8: unknown signal open"
+  }
+ ]
+}

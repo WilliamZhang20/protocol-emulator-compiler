@@ -1,0 +1,19 @@
+// Qi receiver-to-transmitter digital modulation envelope, fixed packet.
+// Host supplies the already encoded half-bit levels; this does not yet map
+// Qi's encoder, load-modulation analog front end, or packet controller.
+clock 1 MHz
+flag no_end = 0
+pin envelope: out = bits.out
+timer half { every: 250 cycles, pulse, run: 1 }
+shifter bits {
+    frame: [data(8, msb_first)], idle: 1,
+    start: half.tick, shift: half.tick,
+    burst, end: no_end, end_on_packet,
+}
+export packets waveform: host -> bits
+
+test "Qi differential biphase packet envelope" {
+    attach qi_envelope_probe(line: envelope, half: 250) as receiver
+    waveform.write_packet([0x55, 0x55, 0x54, 0xB3, 0x33, 0x2D, 0x32, 0xB3, 0x4C, 0xCA, 0xCA])
+    expect receiver.read(3) == [0x01, 0x31, 0x30]
+}

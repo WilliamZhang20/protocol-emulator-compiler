@@ -75,7 +75,7 @@ Control flow becomes dataflow operators (steer, carry, invariant, merge,
 order), and RipTide runs those **in the NoC routers**, not in PEs, so PEs
 do arithmetic only. The NoC is statically routed, and firing is elastic.
 
-**What it shows us, measured** (`circt/heldout/lut_census.py`, 26
+**What it shows us, measured** (`experiments/heldout/lut_census.py`, 26
 programs on A3G):
 
 | LUT function | count |
@@ -87,7 +87,7 @@ programs on A3G):
 | other 3- and 4-input functions | 23 |
 | (cells in control-actor mode, not LUTs) | 10 |
 
-(Recounted 2026-11-30 with `circt/heldout/lut_census.py`; the 1-input row
+(Recounted 2026-11-30 with `experiments/heldout/lut_census.py`; the 1-input row
 read 8 before, which did not add up. LUT total 6 + 17 + 4 + 23 = 50.)
 
 So RipTide's premise holds here: half the LUT work is glue. But:
@@ -236,7 +236,7 @@ latency.
      `tools/sta/sweep.sh` times each program's configured circuit on the
      real GDS (2026-11-29, A3H: the programs that chain two control
      actors miss 20 ns by up to 12.5 ns, worst case over actor states).
-   - `circt/heldout/run.py` implements this classification.
+   - `experiments/heldout/run.py` implements this classification.
 6. **Spec-driven reference peers.** Each family's peer is written from the
    family's spec (`test/peers/serial.py`), not from the program, so the
    matrix referees the chip with something the compiler never saw.
@@ -258,11 +258,11 @@ example before the next starts.
 
 | step | plan item | what | status |
 |---|---|---|---|
-| F1 | 2. families | `param NAME = default in lo..=hi` or `in [a, b, ...]`; `--set NAME=value` on check/build/run; `spatial family` compiles (and with `--test` runs) every member and classifies each failure | done: `src/family.rs`, `tests/family.rs`, `examples/uart_family.spt` (8 of 8 members pass their tests on A3H) |
+| F1 | 2. families | `param NAME = default in lo..=hi` or `in [a, b, ...]`; `--set NAME=value` on check/build/run; `spatial family` compiles (and with `--test` runs) every member and classifies each failure | done: `src/frontend/family.rs`, `tests/family.rs`, `examples/uart_family.spt` (8 of 8 members pass their tests on A3H) |
 | F2 | 3. schedules | every refusal states what the compiler tried (placements, lowerings, LUT/actor and timer/counter choices) and which choice would change it | |
 | F3 | 2. parts | a library of composable protocol parts (`frame`, `line_code`, `crc`, `handshake`, `turnaround`) | |
 | F4 | 4. glue IR | steer/merge/gate operators, fused into the consumer's enable where possible; causality check | |
-| F5 | 1. contracts as types | `event @ timeline` and `stream<T>`; per-path timeline proofs (started separately: `circt/fabric_timing.py`, not yet committed) | |
+| F5 | 1. contracts as types | `event @ timeline` and `stream<T>`; per-path timeline proofs (started separately: `experiments/timing/fabric_timing.py`, not yet committed) | |
 | F6 | host functions | compound host functions: inline helpers, split only at quiescent points | |
 
 Then the protocol-space optimisation: the family enumeration (F1) and parts

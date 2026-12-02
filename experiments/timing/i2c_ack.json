@@ -1,0 +1,10 @@
+{
+  "design": "i2c_target",
+  "input_pad": 0,
+  "edge": "fall",
+  "machine": "ack",
+  "from_state": "WAIT",
+  "to_state": "DRIVE",
+  "output_pad": 1,
+  "deadline_clocks": 6
+}

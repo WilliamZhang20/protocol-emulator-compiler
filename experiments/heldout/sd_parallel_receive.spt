@@ -1,0 +1,30 @@
+// Target-independent four-input capture specification. The 60-cycle minimum
+// bounds the incoming edge period; this prototype captures one framed byte
+// per lane with one arming and three drain edges, zero padding, and at least
+// 30 chip clocks of input setup and hold (see its interface metadata).
+clock 50 MHz
+pin sd_clk: in
+pin dat0: in
+pin dat1: in
+pin dat2: in
+pin dat3: in
+parallel_receive capture { clock: sd_clk.rise, data: [dat0, dat1, dat2, dat3], min_period: 60 cycles, setup: 30 cycles, hold: 30 cycles, arm_edges: 1, symbols: 8, drain_edges: 3, padding: 0 }
+
+test "parallel receive mixed data" {
+    attach sd_interleaved_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3) as card
+    card.write([0xA5, 0x5A, 0xC3, 0x96])
+    expect card.read(1) == [1]
+    expect capture.read(4) == [0xA5, 0x5A, 0xC3, 0x96]
+}
+test "parallel receive boundary bits" {
+    attach sd_interleaved_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3) as card
+    card.write([0x00, 0xFF, 0x80, 0x01])
+    expect card.read(1) == [1]
+    expect capture.read(4) == [0x00, 0xFF, 0x80, 0x01]
+}
+test "parallel receive alternating bits" {
+    attach sd_interleaved_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3) as card
+    card.write([0x3C, 0xC3, 0x55, 0xAA])
+    expect card.read(1) == [1]
+    expect capture.read(4) == [0x3C, 0xC3, 0x55, 0xAA]
+}

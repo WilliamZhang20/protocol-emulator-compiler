@@ -1,0 +1,50 @@
+// SD four-line capture experiment: three shifters plus a clock-enabled
+// eight-register chain for DAT3, observed through a diagnostic pin.
+// Not a complete SD receiver: DAT3 is not yet delivered to SRAM and no
+// CRC16 checks or SD data-block framing are implemented.
+clock 50 MHz
+pin sd_clk: in
+pin dat0: in
+pin dat1: in
+pin dat2: in
+pin dat3: in
+shifter lane0 { frame: [data(8, msb_first)], start: sd_clk.rise, shift: sd_clk.rise, sample: dat0 at sd_clk.rise }
+shifter lane1 { frame: [data(8, msb_first)], start: sd_clk.rise, shift: sd_clk.rise, sample: dat1 at sd_clk.rise }
+shifter lane2 { frame: [data(8, msb_first)], start: sd_clk.rise, shift: sd_clk.rise, sample: dat2 at sd_clk.rise }
+reg q0 on sd_clk.rise = dat3
+reg q1 on sd_clk.rise = q0
+reg q2 on sd_clk.rise = q1
+reg q3 on sd_clk.rise = q2
+reg q4 on sd_clk.rise = q3
+reg q5 on sd_clk.rise = q4
+reg q6 on sd_clk.rise = q5
+reg q7 on sd_clk.rise = q6
+pin probe: out = q7
+export stream d0: lane0 -> host
+export stream d1: lane1 -> host
+export stream d2: lane2 -> host
+
+test "four simultaneous inputs with one logic shift chain" {
+    attach sd_four_lane_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3, observed: probe) as card
+    card.write([0xA5, 0x5A, 0xC3, 0x96])
+    expect card.read(1) == [0x96]
+    expect d0.read(1) == [0xA5]
+    expect d1.read(1) == [0x5A]
+    expect d2.read(1) == [0xC3]
+}
+test "four lines capture zeroes and ones" {
+    attach sd_four_lane_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3, observed: probe) as card
+    card.write([0x00, 0xFF, 0x80, 0x01])
+    expect card.read(1) == [0x01]
+    expect d0.read(1) == [0x00]
+    expect d1.read(1) == [0xFF]
+    expect d2.read(1) == [0x80]
+}
+test "four lines capture alternating data" {
+    attach sd_four_lane_probe(clock: sd_clk, d0: dat0, d1: dat1, d2: dat2, d3: dat3, observed: probe) as card
+    card.write([0x3C, 0xC3, 0x55, 0xAA])
+    expect card.read(1) == [0xAA]
+    expect d0.read(1) == [0x3C]
+    expect d1.read(1) == [0xC3]
+    expect d2.read(1) == [0x55]
+}

@@ -1,8 +1,14 @@
 //! The `spatial` command: create, check, build and test programs.
-mod fabric;
+#[path = "cli/preview.rs"]
 mod preview;
+#[path = "cli/project.rs"]
 mod project;
+#[path = "cli/simulator.rs"]
 mod simulator;
+#[path = "backend/window.rs"]
+mod window;
+#[path = "hardware/window_geometry.rs"]
+mod window_geometry;
 
 use clap::{Parser, Subcommand};
 use project::Project;
@@ -27,30 +33,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Export the existing Rust frontend's unallocated program to registered MLIR operations.
-    FrontendMlir { file: PathBuf },
-    /// Extract logical program IR without allocating target resources.
-    ModelIr { file: PathBuf },
-    /// Assess logical state machines against a hypothetical control tile.
-    ModelProtocol {
-        /// Spatial source program.
+    /// Emit registered MLIR source operations from a Spatial program.
+    FrontendMlir {
         file: PathBuf,
-        /// Maximum minimized state count per tile.
+        /// Request helper expansion when CIRCT consumes the frontend IR.
         #[arg(long)]
-        max_states: usize,
-        /// Maximum one-bit inputs per tile.
-        #[arg(long)]
-        max_inputs: usize,
-        /// Maximum one-based action identifier per tile.
-        #[arg(long)]
-        max_action: usize,
-        /// Hypothetical input-sample-to-action latency in cycles.
-        #[arg(long)]
-        response_cycles: Option<u64>,
-        /// Maximum permitted input-sample-to-action latency in cycles.
-        #[arg(long)]
-        response_deadline: Option<u64>,
+        inline_helpers: bool,
     },
+    /// Describe overlapping-switch geometry from a JSON hardware contract.
+    ModelOverlap { file: PathBuf },
     /// Compare abstract memory organizations using an explicit request graph.
     ModelMemory {
         /// JSON file describing candidate banks and causal memory requests.
@@ -192,14 +183,14 @@ fn shell_quote(text: &str) -> String {
 
 /// The default backend: check the source with the frontend (rendered
 /// errors), then compile it with the CIRCT fabric flow into `out`.
-fn fabric_build(project: &Project, out: &Path) -> AppResult<fabric::Compiled> {
+fn fabric_build(project: &Project, out: &Path) -> AppResult<window::Compiled> {
     let render = |e: spatial::Error| {
         let on = color(io::stderr().is_terminal());
         Reported(e.render(&project.display_path(), &project.text, on))
     };
     spatial::family(&project.text).map_err(render)?;
     spatial::test_plan(&project.text).map_err(render)?;
-    let compiled = fabric::compile(project, out)?;
+    let compiled = window::compile(project, out)?;
     print!("{}", compiled.report);
     Ok(compiled)
 }
@@ -246,7 +237,7 @@ fn member_at(project: &Project, tag: &str, text: String) -> AppResult<Project> {
 
 /// How a member ended: `pass`, or the class of its first failure (the fabric
 /// flow's own classes: hardware/resources = proven by counting, routing =
-/// heuristic search, compiler/rules = not lowered or refused; `language` =
+/// heuristic search, backend/rules = not lowered or refused; `language` =
 /// the frontend rejected it; `tests` = compiled, tests failed).
 #[derive(serde::Serialize)]
 struct MemberResult {
@@ -256,7 +247,7 @@ struct MemberResult {
 }
 
 fn classify(error: &str) -> (String, String) {
-    // fabric::compile: "<contract>: <class>: <message>"
+    // window::compile: "<contract>: <class>: <message>"
     let rest = error.split_once(": ").map(|(_, r)| r).unwrap_or(error);
     match rest.split_once(": ") {
         Some((class, msg)) if !class.contains(' ') => (class.to_owned(), msg.to_owned()),
@@ -291,7 +282,7 @@ fn family(
         "  family {}: {} members on {} ({})",
         project.display_path(),
         members.len(),
-        fabric::CONTRACT,
+        window::CONTRACT,
         described.join(", ")
     );
     // Compile every member, `jobs` at a time.
@@ -303,7 +294,7 @@ fn family(
         })
         .collect();
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let compiled: Vec<std::sync::Mutex<Option<Result<fabric::Compiled, String>>>> = (0..members
+    let compiled: Vec<std::sync::Mutex<Option<Result<window::Compiled, String>>>> = (0..members
         .len())
         .map(|_| std::sync::Mutex::new(None))
         .collect();
@@ -318,8 +309,8 @@ fn family(
                     let result = match &projects[i] {
                         Err(e) => Err(e.clone()),
                         Ok(p) => match spatial::test_plan(&p.text) {
-                            Err(e) => Err(format!("{}: language: {}", fabric::CONTRACT, e.message)),
-                            Ok(_) => fabric::compile(p, &p.target()).map_err(|e| e.to_string()),
+                            Err(e) => Err(format!("{}: language: {}", window::CONTRACT, e.message)),
+                            Ok(_) => window::compile(p, &p.target()).map_err(|e| e.to_string()),
                         },
                     };
                     *compiled[i].lock().unwrap() = Some(result);
@@ -344,7 +335,7 @@ fn family(
             Err(e) => classify(&e),
             Ok(c) if test && !c.tests.is_empty() => {
                 let p = projects[i].as_ref().expect("compiled");
-                match fabric::run(p, &c, None, &|_| {}) {
+                match window::run(p, &c, None, &|_| {}) {
                     Err(e) => ("tests".to_owned(), e.to_string()),
                     Ok(outcomes) => {
                         let failed: Vec<&str> = outcomes
@@ -416,7 +407,7 @@ fn family(
             path,
             serde_json::to_vec_pretty(&serde_json::json!({
                 "source": project.display_path(),
-                "contract": fabric::CONTRACT,
+                "contract": window::CONTRACT,
                 "tested": test,
                 "params": params.iter().map(|p| serde_json::json!({
                     "name": p.name, "domain": p.domain, "values": p.values, "default": p.values[p.default],
@@ -445,17 +436,17 @@ fn family(
 ///     spatial run --test="talks to a terminal" examples/uart.spt
 /// ```
 /// Print the default backend's test outcomes; true if every test passed.
-fn fabric_report(outcomes: &[fabric::Outcome], total: usize) -> bool {
+fn fabric_report(outcomes: &[window::Outcome], total: usize) -> bool {
     let on = color(io::stdout().is_terminal());
     let tests = |n: usize| if n == 1 { "test" } else { "tests" };
     if outcomes.len() < total {
-        println!("  running 1 of {total} tests on {}", fabric::CONTRACT);
+        println!("  running 1 of {total} tests on {}", window::CONTRACT);
     } else {
         println!(
             "  running {} {} on {}",
             outcomes.len(),
             tests(outcomes.len()),
-            fabric::CONTRACT
+            window::CONTRACT
         );
     }
     let width = outcomes
@@ -506,104 +497,20 @@ fn mlir_string(value: &str) -> String {
     out
 }
 
-fn frontend_mlir(program: &spatial::LogicalProgram, source_name: &str) -> AppResult<String> {
-    let protocols = serde_json::to_string(&program.protocols)?;
-    let limitations = serde_json::to_string(&program.limitations)?;
+fn frontend_mlir(source: &str, source_name: &str, inline_helpers: bool) -> AppResult<String> {
     let mut out = String::from("module {\n  \"spatial.frontend_program\"() ({\n");
-    for item in &program.items {
-        let value = serde_json::to_value(item)?;
-        let kind = value["kind"]
-            .as_str()
-            .ok_or_else(|| io::Error::other("frontend item lacks a kind"))?;
-        out.push_str(&format!(
-            "    \"spatial.frontend_item\"() {{kind = {}, item_json = {}}} : () -> ()\n",
-            mlir_string(kind),
-            mlir_string(&serde_json::to_string(&value)?)
-        ));
-    }
-    for protocol in &program.protocols {
-        let inputs: Vec<String> = protocol
-            .inputs
-            .iter()
-            .map(|input| match input {
-                spatial::LogicalSignal::Constant { value } => {
-                    mlir_string(if *value { "constant:1" } else { "constant:0" })
-                }
-                spatial::LogicalSignal::Resource { name, output } => {
-                    let suffix = output
-                        .as_ref()
-                        .map_or(String::new(), |out| format!(".{out}"));
-                    mlir_string(&format!("resource:{name}{suffix}"))
-                }
-            })
-            .collect();
-        let rows: Vec<String> = protocol
-            .transitions
-            .iter()
-            .map(|row| {
-                let mask = row
-                    .inputs
-                    .iter()
-                    .enumerate()
-                    .fold(0usize, |acc, (i, bit)| acc | (usize::from(*bit) << i));
-                format!(
-                    "{{from = {} : i64, input_mask = {} : i64, to = {} : i64, action = {} : i64}}",
-                    row.from,
-                    mask,
-                    row.to,
-                    row.action.unwrap_or(0)
-                )
-            })
-            .collect();
-        out.push_str(&format!(
-            "    \"spatial.protocol\"() {{name = {}, states = {} : i64, initial_state = {} : i64, inputs = [{}], rows = [{}], protocol_json = {}}} : () -> ()\n",
-            mlir_string(&protocol.name),
-            protocol.states,
-            protocol.initial_state,
-            inputs.join(", "),
-            rows.join(", "),
-            mlir_string(&serde_json::to_string(protocol)?)
-        ));
-    }
-    let graph = serde_json::to_value(program.connection_graph())?;
-    let inputs = graph["inputs"]
-        .as_array()
-        .ok_or_else(|| io::Error::other("frontend connection graph lacks inputs"))?;
-    for input in inputs {
-        let consumer = input["consumer"]
-            .as_str()
-            .ok_or_else(|| io::Error::other("frontend input lacks a consumer"))?;
-        let port = input["port"]
-            .as_str()
-            .ok_or_else(|| io::Error::other("frontend input lacks a port"))?;
-        out.push_str(&format!(
-            "    \"spatial.frontend_input\"() {{consumer = {}, port = {}, input_json = {}}} : () -> ()\n",
-            mlir_string(consumer),
-            mlir_string(port),
-            mlir_string(&serde_json::to_string(input)?)
-        ));
-    }
-    let streams = graph["streams"]
-        .as_array()
-        .ok_or_else(|| io::Error::other("frontend connection graph lacks streams"))?;
-    for stream in streams {
-        let name = stream["name"]
-            .as_str()
-            .ok_or_else(|| io::Error::other("frontend stream lacks a name"))?;
-        out.push_str(&format!(
-            "    \"spatial.frontend_stream\"() {{name = {}, stream_json = {}}} : () -> ()\n",
-            mlir_string(name),
-            mlir_string(&serde_json::to_string(stream)?)
-        ));
-    }
+    let clock_hz = spatial::visit_frontend_items(source, |item| {
+        out.push_str(&item);
+    })
+    .map_err(|error| Reported(error.render(source_name, source, false)))?;
+    let limitations = r#"["Names and types are not fully resolved.", "Expressions and operations are not cycle-accurate execution models.", "No resource allocation, memory topology, routing or physical feasibility is implied."]"#;
     out.push_str(&format!(
-        "  }}) {{source = {}, schema = {}, clock_hz = {}, protocols_json = {}, limitations_json = {}, connection_limitations_json = {}}} : () -> ()\n}}\n",
+        "  }}) {{source = {}, schema = {}, clock_hz = {}, limitations = {}, inline_helpers = {}}} : () -> ()\n}}\n",
         mlir_string(source_name),
-        mlir_string(program.schema),
-        mlir_string(&program.clock_hz),
-        mlir_string(&protocols),
-        mlir_string(&limitations),
-        mlir_string(&serde_json::to_string(&graph["limitations"])?),
+        mlir_string("spatial.logical-program-ir.v1"),
+        mlir_string(&clock_hz),
+        limitations,
+        inline_helpers,
     ));
     Ok(out)
 }
@@ -611,12 +518,20 @@ fn frontend_mlir(program: &spatial::LogicalProgram, source_name: &str) -> AppRes
 fn run() -> AppResult<bool> {
     let cli = Cli::parse();
     match cli.command {
-        Command::FrontendMlir { file } => {
+        Command::ModelOverlap { file } => {
+            let contract: serde_json::Value = serde_json::from_str(&fs::read_to_string(file)?)?;
+            let geometry = window_geometry::overlap(&contract)?;
+            println!("{}", serde_json::to_string_pretty(&geometry)?);
+        }
+        Command::FrontendMlir {
+            file,
+            inline_helpers,
+        } => {
             let source = fs::read_to_string(&file)?;
-            let program = spatial::extract_logical_program(&source).map_err(|error| {
-                Reported(error.render(&file.display().to_string(), &source, false))
-            })?;
-            print!("{}", frontend_mlir(&program, &file.to_string_lossy())?);
+            print!(
+                "{}",
+                frontend_mlir(&source, &file.to_string_lossy(), inline_helpers)?
+            );
         }
         Command::TestPlan { file } => {
             let source = fs::read_to_string(&file)?;
@@ -630,71 +545,6 @@ fn run() -> AppResult<bool> {
             println!(
                 "{}",
                 serde_json::to_string_pretty(&serde_json::Value::Object(plan))?
-            );
-        }
-        Command::ModelIr { file } => {
-            let source = fs::read_to_string(&file)?;
-            let program = spatial::extract_logical_program(&source).map_err(|error| {
-                Reported(error.render(&file.display().to_string(), &source, false))
-            })?;
-            let mut document = serde_json::to_value(&program)?;
-            document["requirements"] = serde_json::to_value(program.requirements())?;
-            document["connections"] = serde_json::to_value(program.connection_graph())?;
-            // Each protocol's Mealy machine with its reachability and state
-            // classes, for backends that lower protocols themselves.
-            let protocols = spatial::extract_logical_protocols(&source).map_err(|error| {
-                Reported(error.render(&file.display().to_string(), &source, false))
-            })?;
-            document["protocols"] = protocols
-                .iter()
-                .map(|protocol| {
-                    let mut value = serde_json::to_value(protocol)?;
-                    value["analysis"] =
-                        serde_json::to_value(protocol.analyze().map_err(io::Error::other)?)?;
-                    Ok::<_, io::Error>(value)
-                })
-                .collect::<Result<Vec<_>, _>>()?
-                .into();
-            println!("{}", serde_json::to_string_pretty(&document)?);
-        }
-        Command::ModelProtocol {
-            file,
-            max_states,
-            max_inputs,
-            max_action,
-            response_cycles,
-            response_deadline,
-        } => {
-            let source = fs::read_to_string(&file)?;
-            let protocols = spatial::extract_logical_protocols(&source).map_err(|error| {
-                Reported(error.render(&file.display().to_string(), &source, false))
-            })?;
-            let candidate = spatial::ProtocolCandidate {
-                max_states,
-                max_inputs,
-                max_action,
-                response_cycles,
-                response_deadline_cycles: response_deadline,
-            };
-            let results: Vec<_> = protocols
-                .iter()
-                .map(|protocol| {
-                    let assessment = protocol.assess(&candidate).map_err(io::Error::other)?;
-                    Ok::<_, io::Error>(
-                        serde_json::json!({"protocol": protocol.name, "assessment": assessment}),
-                    )
-                })
-                .collect::<Result<_, _>>()?;
-            println!(
-                "{}",
-                serde_json::to_string_pretty(&serde_json::json!({
-                    "schema": "spatial.protocol-candidate-assessment.v1",
-                    "candidate": {"max_states": max_states, "max_inputs": max_inputs,
-                        "max_action": max_action, "response_cycles": response_cycles,
-                        "response_deadline_cycles": response_deadline},
-                    "limitations": "Per-machine capacity and optional response latency only; no signal validation, placement, routing, interaction, throughput, or RTL equivalence proof.",
-                    "results": results,
-                }))?
             );
         }
         Command::ModelMemory { file } => {
@@ -811,7 +661,7 @@ fn run() -> AppResult<bool> {
             for ext in ["hex", "plan.json", "mesh.json"] {
                 println!(
                     "  wrote  {}",
-                    fabric::suffixed(&compiled.stem, ext).display()
+                    window::suffixed(&compiled.stem, ext).display()
                 );
             }
         }
@@ -844,7 +694,7 @@ fn run() -> AppResult<bool> {
                 return Err("this program has no tests; add `test \"name\" { ... }`".into());
             }
             let animation = preview::Animation::start("spatial run --test", "running on the RTL");
-            let outcomes = fabric::run(&project, &compiled, only, &|s| animation.status(s));
+            let outcomes = window::run(&project, &compiled, only, &|s| animation.status(s));
             drop(animation);
             return Ok(fabric_report(&outcomes?, compiled.tests.len()));
         }

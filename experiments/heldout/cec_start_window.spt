@@ -1,0 +1,21 @@
+// HDMI-CEC start-bit low pulse component only; no byte, ACK, or arbitration.
+// 10 MHz makes the nominal 3.7 ms low interval fit one 16-bit timer.
+clock 10 MHz
+pin cec: open_drain = if phase.LOW { 0 } else { 1 }
+event go
+
+timer low { every: 37000 cycles, pulse, run: go until low.tick }
+machine phase {
+    state IDLE { on go -> LOW }
+    state LOW { on low.tick -> IDLE }
+}
+export fn send_start() {
+    fire go
+    wait low.tick
+}
+
+test "CEC start low pulse" {
+    attach cec_start_probe(line: cec) as peer
+    send_start()
+    expect peer.read(1) == [1]
+}

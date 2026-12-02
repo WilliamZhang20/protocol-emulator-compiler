@@ -1,0 +1,18 @@
+// CEC directed single-header poll waveform. The host supplies pre-encoded
+// 300 us levels. ACK is released; arbitration/ACK response is not mapped.
+clock 1 MHz
+flag no_end = 0
+pin cec: open_drain = bits.out
+timer slot { every: 300 cycles, pulse, run: 1 }
+shifter bits {
+    frame: [data(8, msb_first)], idle: 1,
+    start: slot.tick, shift: slot.tick,
+    burst, end: no_end, end_on_packet,
+}
+export packets waveform: host -> bits
+
+test "CEC directed poll header with released ACK" {
+    attach cec_header_probe(line: cec, slot: 300) as receiver
+    waveform.write_packet([0x80, 0x07, 0x07, 0x07, 0x07, 0x3F, 0x07, 0x07, 0x07, 0x07, 0x3F, 0x3F])
+    expect receiver.read(2) == [0x10, 1]
+}

@@ -15,8 +15,8 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - run: RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
-  # The default backend: the CIRCT fabric flow (circt/) on the actor chip at
-  # the RTL revision src/fabric.rs pins (one source of truth).
+  # The default backend: the Python fabric flow (backend/) on the actor chip at
+  # the RTL revision src/backend/window.rs pins (one source of truth).
   default-backend:
     runs-on: ubuntu-24.04
     steps:
@@ -27,27 +27,47 @@ jobs:
         with:
           version: '2026-10-26'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install and build CIRCT frontend
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-4
+          curl -fsSL https://github.com/llvm/circt/releases/download/firtool-1.164.0/circt-full-shared-linux-x64.tar.gz -o /tmp/circt.tar.gz
+          echo '8bc16060f8a2d6af249b37b3f68705a4acc5a448f5776a28b6d97f13577e074e  /tmp/circt.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/circt
+          tar -xzf /tmp/circt.tar.gz -C /tmp/circt
+          CIRCT_PREFIX=/tmp/circt/firtool-1.164.0 OUT=/tmp/spatial-ir-tool backend/circt/build.sh
+          echo 'LD_LIBRARY_PATH=/tmp/circt/firtool-1.164.0/lib' >> "$GITHUB_ENV"
+          echo 'SPATIAL_CIRCT_LIB=/tmp/libspatial_frontend.so' >> "$GITHUB_ENV"
       - name: Fetch the default chip's RTL
         run: |
-          rev=$(grep -oP 'RTL_REVISION: &str = "\K[0-9a-f]{40}' src/fabric.rs)
+          rev=$(grep -oP 'RTL_REVISION: &str = "\K[0-9a-f]{40}' src/backend/window.rs)
           git init -q chip-rtl
           git -C chip-rtl fetch -q --depth=1 https://github.com/WilliamZhang20/protocol-emulator.git "$rev"
           git -C chip-rtl checkout -q --detach FETCH_HEAD
       - name: The compiler covers every program on every contract
-        env:
-          RTL_ROOT: ${{ github.workspace }}/chip-rtl
         run: |
           cargo build --locked
-          python3 circt/test_fabric_lower.py
+          python3 backend/test_overlap_rust.py
+          python3 backend/test_actor_alias.py
+          python3 backend/test_parallel_receive.py
+          python3 backend/test_circt_required.py
+          python3 experiments/switch_study/test_exact_status.py
+          python3 backend/test_fabric_map.py
+          python3 backend/test_fabric_lower.py
       - name: Programs pass at the chip's pins
         env:
           SPATIAL_RTL_DIR: ${{ github.workspace }}/chip-rtl
           SPATIAL_SIM: icarus
         run: |
           for p in examples/loopback.spt examples/uart.spt examples/spi.spt examples/i2c_target_rw.spt \
-                   examples/usb_device_rx.spt examples/ps2_host.spt examples/swd.spt; do
+                   examples/usb_device_rx.spt examples/ps2_host.spt examples/swd.spt \
+                   experiments/heldout/constant_sample.spt; do
             target/debug/spatial run --test "$p"
           done
+      - name: CAN and SD command components at window-fabric pins
+        env:
+          RTL_ROOT: ${{ github.workspace }}/chip-rtl
+        run: experiments/heldout/test_window_protocol_components.sh
       - name: Simulation logs
         if: failure()
         run: tail -n 80 examples/target/simulation.log || true
@@ -57,15 +77,11 @@ jobs:
         run: |
           cargo install --locked --path . --root /tmp/spatial
           cd /tmp && /tmp/spatial/bin/spatial new hello && cd hello && /tmp/spatial/bin/spatial run --test
-  circt-fabric:
+  circt-frontend:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - uses: YosysHQ/setup-oss-cad-suite@v4
-        with:
-          version: '2026-10-26'
-          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install CIRCT runtime and verified release
         run: |
           sudo apt-get update
@@ -75,29 +91,13 @@ jobs:
           mkdir -p /tmp/circt
           tar -xzf /tmp/circt.tar.gz -C /tmp/circt
           echo 'LD_LIBRARY_PATH=/tmp/circt/firtool-1.164.0/lib' >> "$GITHUB_ENV"
-      - name: Checkout matching experimental RTL
-        uses: actions/checkout@v4
-        with:
-          repository: WilliamZhang20/protocol-emulator
-          ref: b699bd517452a1cd475a584bbb42b88aa73277a4
-          path: fabric-rtl
-      - name: Build frontend, dialect and RTL tests
+      - name: Build and check normalized frontend IR through CIRCT
         run: |
           cargo build --locked --bin spatial
-          CIRCT_PREFIX=/tmp/circt/firtool-1.164.0 OUT=/tmp/spatial-circt-map circt/lab/build.sh
-          make -C fabric-rtl tile-fabric-v2-experiment grid-fabric-experiment ROUTING_YOSYS=yosys
-      - name: Check source images against same-fabric RTL
-        env:
-          CIRCT_MAP: /tmp/spatial-circt-map
-          CIRCT_OPT: /tmp/circt/firtool-1.164.0/bin/circt-opt
-          SPATIAL_DIALECT: /tmp/libSpatialDialect.so
-          RTL_ROOT: ${{ github.workspace }}/fabric-rtl
-          V2_UNIFIED_IMAGE_TB: ${{ github.workspace }}/fabric-rtl/build/verilator/fabric_v2_unified/Vunified_tb
-          V2_UNIFIED_SPI_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/v2-unified-spi.mem
-          V2_UNIFIED_UART_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/v2-unified-uart.mem
-          GRID_IMAGE_TB: ${{ github.workspace }}/fabric-rtl/build/verilator/grid_stream_fabric/Vgrid_stream_fabric_tb
-          GRID_SPI_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-spi.mem
-          GRID_UART_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-uart.mem
-          GRID_CRC_PROFILE_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-crc-profiles.json
-          GRID_JTAG_FIXTURE: ${{ github.workspace }}/fabric-rtl/test/data/grid-jtag.mem
-        run: circt/lab/test.sh
+          CIRCT_PREFIX=/tmp/circt/firtool-1.164.0 OUT=/tmp/spatial-ir-tool backend/circt/build.sh
+          CIRCT_MAP=/tmp/spatial-ir-tool SPATIAL_CIRCT_LIB=/tmp/libspatial_frontend.so python3 backend/test_circt_frontend.py
+          CIRCT_MAP=/tmp/spatial-ir-tool SPATIAL_CIRCT_LIB=/tmp/libspatial_frontend.so python3 backend/test_circt_corpus.py
+          CIRCT_MAP=/tmp/spatial-ir-tool python3 backend/test_window_ir.py
+          SPATIAL_CIRCT_LIB=/tmp/libspatial_frontend.so python3 backend/test_parallel_receive.py
+          SPATIAL_CIRCT_LIB=/tmp/libspatial_frontend.so python3 backend/test_circt_protocol_analysis.py
+          PYTHONHASHSEED=0 SPATIAL_CIRCT_LIB=/tmp/libspatial_frontend.so python3 backend/test_window_corpus.py
