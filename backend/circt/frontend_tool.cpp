@@ -20,6 +20,7 @@ int main(int argc, char **argv) {
   if (!module || mlir::failed(mlir::verify(*module))) return 1;
   if (module->getBody()->getOperations().size() != 1) return 1;
   auto &root = module->getBody()->front();
+  if (root.getName().getStringRef() == "spatial.window_topology") return 0;
   if (root.getName().getStringRef() != "spatial.frontend_program") return 1;
   spatial::HelperExpansion expansion(&context);
   if (!expansion.run(&root)) { llvm::errs() << expansion.message() << "\n"; return 1; }
