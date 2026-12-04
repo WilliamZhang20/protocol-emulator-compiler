@@ -2030,6 +2030,8 @@ class Lowering:
         elif self.static_control:
             self.machines_to_luts(connect)
         self.resolve_luts(tiles, connect, self.logic)
+        if 'words.capture' in connect:
+            words['capture_signal'] = connect.pop('words.capture')
         for e in self.declared:
             if e not in self.host_events and e not in self.fired_in_fabric:
                 raise LowerError('compiler', f'event {e} is never fired')
@@ -2379,12 +2381,26 @@ class Lowering:
             if len(self.compares) > 1:
                 raise LowerError('hardware', f'{len(self.compares)} compares; the word network has one')
             f = {x['name']: x['value'] for x in c['fields']}
-            if set(f) - {'value', 'mask'} or 'value' not in f:
-                raise LowerError('compiler', f'compare {name}: fields are value and mask')
+            if set(f) - {'value', 'mask', 'dynamic', 'capture', 'capture_match'} or 'value' not in f:
+                raise LowerError('compiler', f'compare {name}: fields are value, mask, optional dynamic, capture and capture_match')
             value, mask = _int(f['value'], self.env), _int(f['mask'], self.env) if 'mask' in f else 0xFF
             if not (0 <= value < 256 and 0 <= mask < 256):
                 raise LowerError('hardware', f'compare {name}: value and mask are bytes')
-            words.update(tap='rx', cmp_value=value, cmp_mask=mask)
+            dynamic = bool(_int(f['dynamic'], self.env)) if 'dynamic' in f else False
+            if dynamic and 'capture' not in f:
+                raise LowerError('compiler', f'compare {name}: dynamic compare needs a generic capture signal')
+            capture_match = bool(_int(f['capture_match'], self.env)) if 'capture_match' in f else False
+            if capture_match and not dynamic:
+                raise LowerError('compiler', f'compare {name}: capture_match requires dynamic capture')
+            if capture_match and 'capture' not in f:
+                raise LowerError('compiler', f'compare {name}: capture_match needs a generic capture signal')
+            if 'capture' in f:
+                event = self.expr_signal(f['capture'], f'compare {name} capture')
+                if event is None or (isinstance(event, dict) and 'fsm' not in event):
+                    raise LowerError('hardware', f'compare {name}: capture must be one directly placeable fabric output')
+                self.connect['words.capture'] = event
+            words.update(tap='rx', cmp_value=value, cmp_mask=mask, cmp_dynamic=dynamic,
+                         cmp_capture_match=capture_match)
         return words or None
 
     def pin_reference(self, tiles, connect):

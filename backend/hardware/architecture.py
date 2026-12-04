@@ -160,7 +160,7 @@ TIMING = {'clock_ps': 20000, 'hop_ps_synth': 137, 'max_route_hops': 12}
 
 LAYOUT = {'cell_bits': 512, 'track_lsb': 0, 'sink_lsb': 192, 'sink_slots': 6, 'trans_lsb': 312,
           'tile_lsb': 368, 'tile_bits': 144, 'wnet_bits': 128, 'contexts': 4, 'tracks': 4,
-          'transition_rows': 2}
+          'cmp_capture_match_bit': 125, 'transition_rows': 2}
 
 # Static/dynamic split (FABRIC_REORG.md O3, single-protocol study): with
 # `dyn_slots` D > 0 a contexted cell stores each selector once (context 0's

@@ -121,6 +121,8 @@ class Netlist:
             tx2 = [q(n) for n, t in d['tiles'].items() if t.get('tx2_port')]
             self.words = dict(d['words'], design=dn, rx_shifter=rx[0] if rx else None, tx_shifter=tx[0] if tx else None,
                               rx2_shifter=rx2[0] if rx2 else None, tx2_shifter=tx2[0] if tx2 else None)
+            if self.words.get('capture_signal'):
+                self.words['capture_signal'] = q(self.words['capture_signal'])
             for k, local in (('avail', 1), ('match', 2), ('mismatch', 3)):
                 self.signals['#' + k] = {'type': 'base', 'block': '#wp', 'local': local}
         self.signals['#0'] = {'type': 'const', 'value': 0}
@@ -136,6 +138,8 @@ class Netlist:
                 return n
             if r in ('words.match', 'words.mismatch', 'words.avail'):
                 return '#' + r.split('.')[1]
+            if r == 'words.capture':
+                return '#capture'
             if q(r) in self.signals or r in d.get('signals', {}):
                 return q(r)
             raise MapError('rules', f'{dn}: unknown signal {r}')
@@ -421,6 +425,11 @@ class Placement:
             if v['kind'] == 'fsm':
                 for _, sig, _ in v['on']:
                     read(sig, b)
+        if nl.words and nl.words.get('capture_signal'):
+            sig = nl.words['capture_signal']
+            if sig not in nl.signals or nl.signals[sig]['type'] != 'base' or nl.signals[sig]['local'] is None:
+                raise MapError('rules', 'compare capture must be a direct tile output')
+            links.append((nl.signals[sig]['block'], '#wp'))
         return links
 
     def cell(self, binding, b):
@@ -990,16 +999,35 @@ def tile_config(arch, nl, pl, binding):
     sink = {'writer': 0, 'tx': 1, 'escape': 2, 'compare': 3, 'gate': 4, 'split': 5, 'interleave.a': 6,
             'interleave.b': 7}
     if w:
+        if arch.c.get('host', {}).get('streams2') and w.get('capture_signal') and \
+                (w.get('rx2_shifter') or w.get('tx2_shifter')):
+            raise MapError('rules', 'compare capture shares the streams2 cell fields; this program also uses stream pair 2')
         sel = 0
         for k, s in w.items():
             if k in sink:
                 sel |= src[s] << (4 * sink[k])
+        layout = arch.c.get('layout', {})
+        capture_bits = int(layout.get('capture_source_bits', 6))
+        dynamic_bit = int(layout.get('cmp_dynamic_bit', 127))
+        capture_match_bit = int(layout.get('cmp_capture_match_bit', 125))
         wn = sel | (int(str(w.get('cmp_value', 0)), 0) << 72) | (int(str(w.get('cmp_mask', 0)), 0) << 88) | \
             (src.get(w.get('tap'), 0) << 105) | ((binding[w['rx_shifter']] if w['rx_shifter'] else 15) << 109) | \
-            ((binding[w['tx_shifter']] if w['tx_shifter'] else 15) << 113)
+            ((binding[w['tx_shifter']] if w['tx_shifter'] else 15) << 113) | \
+            (int(bool(w.get('cmp_dynamic'))) << dynamic_bit) | \
+            (int(bool(w.get('cmp_capture_match'))) << capture_match_bit)
+        cap = w.get('capture_signal')
+        if cap:
+            sig = nl.signals.get(cap)
+            if not sig or sig['type'] != 'base' or sig['local'] is None:
+                raise MapError('rules', 'compare capture must be a direct tile output')
+            cell = pl.cell(binding, sig['block'])
+            capture = cell * 4 + sig['local']
+            if capture >= (1 << capture_bits):
+                raise MapError('rules', f'compare capture source {cell}:{sig["local"]} does not fit {capture_bits} bits')
+            wn |= (capture << 117)
     else:
         wn = (15 << 109) | (15 << 113)
-    if arch.c.get('host', {}).get('streams2'):
+    if arch.c.get('host', {}).get('streams2') and not (w and w.get('capture_signal')):
         # mesh.v STREAMS2: the second receive and transmit cells (15 none).
         wn |= ((binding[w['rx2_shifter']] if w and w.get('rx2_shifter') else 15) << 117) | \
             ((binding[w['tx2_shifter']] if w and w.get('tx2_shifter') else 15) << 121)
