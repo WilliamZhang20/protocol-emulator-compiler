@@ -18,6 +18,7 @@ pin sda: open_drain = if ack.DRIVE { 0 } else { tx.out }
 // The address byte: 7-bit address, either direction.
 counter daa_ids { count: tx.done, limit: 8, clear: addressed.match }
 compare addressed on rx { value: 0xFC, mask: 0xFE, dynamic: 1, capture: daa_ids.at_least, capture_match: 1 }
+counter assigned { count: addressed.match, limit: 3 }
 
 // START is SDA falling while SCL is high, STOP is SDA rising while SCL is high.
 machine bus {
@@ -43,6 +44,7 @@ machine bus {
 reg rw on scl.rise = sda
 reg start_stop = (sda.fall && scl) || (sda.rise && scl)
 reg reading = (addressed.match && rw) || (reading && !start_stop)
+reg data_gate = !reading && assigned.at_least
 
 // Drive SDA low for the acknowledge bit: from the SCL fall after the byte to
 // the next SCL fall. A read acknowledges only its address (the controller
@@ -59,7 +61,7 @@ machine ack {
 // acknowledge bit ends. A START or STOP abandons a byte in progress (one
 // started by the last acknowledge), and the shifter is held idle while
 // reading.
-reg hold_rx = start_stop || reading
+reg hold_rx = start_stop
 shifter rx {
     frame: [data(8, msb_first)],
     // The word gate discards bytes outside SELECTED. Framing and turnaround
@@ -86,7 +88,7 @@ shifter tx {
 }
 
 // Bytes written while addressed reach the host; the host arms the bytes to read.
-export stream data: rx -> host { gate { open: bus.SELECTED } }
+export stream data: rx -> host { gate { open: if bus.SELECTED { data_gate } else { 0 } } }
 export stream reply: host -> tx
 
 // ─── tests ───────────────────────────────────────────────
