@@ -77,7 +77,16 @@ class OverlapGeometry(Grid):
             ins = []
             for i in self.of[c]:
                 ins += [e for e in self.locs[i] + [('wire',) + w for w in self.win[i]] if e not in ins]
-            self.slist[c] = ins + [('local', e, k) for e in self.edge for k in range(LOCALS)]
+            # Edge io units' events follow, each unit whole and only where it
+            # keeps the cell's selector width (RTL mesh.v sink_items): a
+            # 5-bit list stays within 30 entries, any list within the RTL's
+            # source width (layout edge 'entries').
+            cap = self.c['layout'].get('edge', {}).get('entries', 10 ** 6)
+            narrow = 2 + len(ins) <= 32
+            for e in self.edge:
+                if len(ins) + LOCALS <= (min(cap, 30) if narrow else cap):
+                    ins = ins + [('local', e, k) for k in range(LOCALS)]
+            self.slist[c] = ins
         for e in self.edge:
             self.slist[e] = [('local', c, k) for c in range(self.n) for k in range(LOCALS)]
         self.wlist = {}

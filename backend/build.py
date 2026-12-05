@@ -16,6 +16,7 @@ import subprocess
 from pathlib import Path
 
 from hardware.architecture import verilog_params
+from hardware.chip_pins import PinError, assign_pins, remap_plan
 from lowering.frontend import LowerError, lower, model_ir
 from lowering.parallel import expand, lower_test_plan
 from mapping.router import MapError, compile_designs, hexfile
@@ -67,8 +68,12 @@ def build(contract, source, frontend=FRONTEND):
     # A fabric without contexted switches (ACTOR_FABRIC.md): machines become
     # LUT state machines on static routes.
     static = all(c['contexts'] == 1 for c in contract['cells'])
+    chip = contract.get('pins')
+    narrow = False
     try:
         design = lower(ir, Path(source).stem, p['pins'], contract, static_control=static)
+        if chip:
+            narrow = assign_pins(design, p['pins'], chip)
         try:
             r = compile_designs(contract, [design])
         except MapError:
@@ -76,7 +81,11 @@ def build(contract, source, frontend=FRONTEND):
             if not any(c['kind'] == 'logic' for c in contract['cells']):
                 raise
             design = lower(ir, Path(source).stem, p['pins'], contract, prefer_lut=True, static_control=static)
+            if chip:
+                narrow = assign_pins(design, p['pins'], chip)
             r = compile_designs(contract, [design])
+    except PinError as error:
+        raise LowerError('hardware', str(error)) from error
     except (LowerError, MapError) as error:
         # A count may prove this generated schedule does not fit, but the
         # high-level operation has other possible implementations. Never
@@ -107,6 +116,11 @@ def build(contract, source, frontend=FRONTEND):
                 streams[i['name']] = {'port': 'host', 'cell': r['binding'][sh]}
     interface = {'contract': contract['name'], 'params': verilog_params(contract), 'streams': streams,
                  'clock_hz': p['clock_hz']}
+    if narrow:
+        # Split pads (hardware/chip_pins.py): the host runs the link in
+        # nibble mode, and the test plan's pins move with the assignment.
+        interface['narrow'] = True
+        p = remap_plan(p, design)
     if parallel_receivers:
         interface['parallel_receivers'] = parallel_receivers
     if design.get('functions'):

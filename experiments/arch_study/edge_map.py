@@ -13,11 +13,7 @@ program needs more chip pins than the contract bonds; resources: the
 netlist's demand exceeds the cells; routing: no placement routed), and
 the names of the programs each revision gains or loses.
 
-Chip pins (edge_targets.py): the lowered design's pins are assigned by
-direction. A pin both read and driven, or driven open drain, needs a
-bidirectional pad (0-3); an input-only pin takes a split pad's input side
-and a push-pull output-only pin its output side (pads 4.., the host
-link's nibble mode), overflowing to the bidirectional pads.
+Chip pins: hardware/chip_pins.py (as build.py assigns them).
 """
 import json
 import sys
@@ -34,6 +30,7 @@ from lowering.frontend import lower, LowerError                     # noqa: E402
 from mapping.router import MapError, compile_designs                 # noqa: E402
 from lowering.parallel import expand                                # noqa: E402
 from hardware.edge_targets import edge_contracts                    # noqa: E402
+from hardware.chip_pins import assign_pins, PinError                # noqa: E402
 
 EXAMPLES = HERE.parents[1] / 'examples'
 SINGLES = ['i2c_target', 'i2c_uart_tx', 'jtag', 'loopback', 'memory_bandwidth', 'memory_bandwidth_bit2',
@@ -51,31 +48,6 @@ def source(name):
     raise FileNotFoundError(name)
 
 
-class PinError(Exception):
-    cls = 'pins'
-
-
-def assign_pins(design, pins):
-    """Chip pads for the design's pins (see the module notes), or PinError."""
-    read = {e['pin'] for e in design.get('events', {}).values() if 'pin' in e}
-    read |= {e['when']['pin'] for e in design.get('events', {}).values() if e.get('when')}
-    drv = {v['pin']: bool(v.get('push_pull')) for v in design.get('drivers', {}).values()}
-    bidir = sorted(p for p in design['pins'] if (p in read and p in drv) or (p in drv and not drv[p]))
-    ins = sorted(p for p in design['pins'] if p in read and p not in drv)
-    outs = sorted(p for p in design['pins'] if p in drv and p not in read)
-    split = list(range(4, 4 + pins['split']))
-    pads = {p: split[i] for i, p in enumerate(ins[:len(split)])}
-    pads.update({p: split[i] for i, p in enumerate(outs[:len(split)])})
-    over = bidir + ins[len(split):] + outs[len(split):]
-    if len(over) > pins['bidir']:
-        raise PinError(f'pins: {len(over)} pins need the {pins["bidir"]} bidirectional pads '
-                       f'({len(bidir)} bidirectional, {len(ins)} in, {len(outs)} out, {len(split)} split pads)')
-    pads.update({p: i for i, p in enumerate(over)})
-    design['pins'] = pads
-    design['split_pads'] = split
-    return design
-
-
 def one(args):
     """build.py's compile path (expand, lower, compile, the LUT-lowering
     retry) with a bounded placement search: tries placements, no extra pools."""
@@ -87,12 +59,14 @@ def one(args):
         ir = model_ir(FRONTEND, src)
         ir, _ = expand(ir, FRONTEND)
         static = all(c['contexts'] == 1 for c in contract['cells'])
-        design = assign_pins(lower(ir, Path(src).stem, p['pins'], contract, static_control=static), contract['pins'])
+        design = lower(ir, Path(src).stem, p['pins'], contract, static_control=static)
+        assign_pins(design, p['pins'], contract['pins'])
         try:
             compile_designs(contract, [design], tries=tries, extra_tries=0)
         except MapError:
             design = lower(ir, Path(src).stem, p['pins'], contract, prefer_lut=True, static_control=static)
-            compile_designs(contract, [assign_pins(design, contract['pins'])], tries=tries, extra_tries=0)
+            assign_pins(design, p['pins'], contract['pins'])
+            compile_designs(contract, [design], tries=tries, extra_tries=0)
         return dict(ok=True, s=round(time.time() - t0, 1))
     except (LowerError, MapError, PinError) as e:
         return dict(ok=False, cls=getattr(e, 'cls', 'lower'), why=str(e)[:160], s=round(time.time() - t0, 1))

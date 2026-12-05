@@ -235,7 +235,7 @@ def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0
         if not group or not group.get('overlap'):
             raise ValueError('edge_io needs the overlapping window switches')
         cells += [{'kind': 'io', 'contexts': 1}] * edge_io
-        layout = dict(layout, edge={'units': edge_io, 'bits': 80, 'sink_lsb': 52, 'sink_bits': 6})
+        layout = dict(layout, edge={'units': edge_io, 'bits': 80, 'sink_lsb': 52, 'sink_bits': 6, 'entries': 60})
     return {'schema': 'reorg.mesh.v1', 'name': name or f'mesh_{rows}x{cols}', 'rows': rows, 'cols': cols,
             'cells': cells,
             'word_port': {'cell': word_port, 'locals': {'avail': 1, 'match': 2, 'mismatch': 3}, 'sinks': {'gate': 5}},

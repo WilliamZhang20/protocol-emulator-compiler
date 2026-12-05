@@ -6,7 +6,8 @@ Every contract states its chip pins: 'bidir' pads 0-3 (uio 0, 5, 6, 7)
 and 'split' pads 4 .. 4 + split - 1, each an input pin (ui[k]) and a
 separate push-pull output pin (uo[k]) sharing one pad number: the host
 link's nibble mode (R1) frees ui[7:4] and uo[7:4]. Revisions C and D add
-the four split pads and two more io units (8 pad drivers) to A and B.
+the four split pads and a third io unit to A and B (the study's ablation:
+3 units suffice; a fourth adds nothing).
 """
 from hardware.architecture import make_contract, PAD_TO_SAMPLE
 
@@ -48,13 +49,13 @@ def edge_io_b():
 
 
 def edge_io_c():
-    """Revision C: revision A with 12 chip pins (4 split pads) and 4 io units."""
-    return _contract([k if k != 'io' else 'none' for k in CANDIDATE4], 'mesh_3x5_edgeio_c', 4, split=4)
+    """Revision C: revision A with 12 chip pins (4 split pads) and 3 io units."""
+    return _contract([k if k != 'io' else 'none' for k in CANDIDATE4], 'mesh_3x5_edgeio_c', 3, split=4)
 
 
 def edge_io_d():
     """Revision D: revision C with timers in cells 8 and 11 (C + B's change)."""
-    return _contract([k if k != 'io' else 'timer' for k in CANDIDATE4], 'mesh_3x5_edgeio_d', 4, split=4)
+    return _contract([k if k != 'io' else 'timer' for k in CANDIDATE4], 'mesh_3x5_edgeio_d', 3, split=4)
 
 
 def edge_contracts():

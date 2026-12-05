@@ -54,7 +54,7 @@ fn mesh_parameter_flags(params: &serde_json::Value, sim: &str) -> AppResult<Stri
     Ok(result.join(" "))
 }
 
-const FILES: [(&str, &str); 13] = [
+const FILES: [(&str, &str); 15] = [
     ("build.py", include_str!("../../backend/build.py")),
     (
         "hardware/__init__.py",
@@ -75,6 +75,14 @@ const FILES: [(&str, &str); 13] = [
     (
         "hardware/overlap.py",
         include_str!("../../backend/hardware/overlap.py"),
+    ),
+    (
+        "hardware/edge_targets.py",
+        include_str!("../../backend/hardware/edge_targets.py"),
+    ),
+    (
+        "hardware/chip_pins.py",
+        include_str!("../../backend/hardware/chip_pins.py"),
     ),
     (
         "lowering/__init__.py",
