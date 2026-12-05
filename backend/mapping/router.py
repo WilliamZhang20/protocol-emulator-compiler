@@ -80,8 +80,9 @@ class Netlist:
         dn = d['name']
         q = lambda n: f'{dn}/{n}'
         pins = d.get('pins', {})
+        split = set(d.get('split_pads', ()))   # pads whose input and output are separate pins
         for name, pad in pins.items():
-            if pad in self.pins:
+            if pad in self.pins and not (self.pins[pad] == dn and pad in split):
                 raise MapError('rules', f'pad {pad} used by {self.pins[pad]} and {dn}')
             self.pins[pad] = dn
         for name, e in d.get('events', {}).items():
@@ -341,7 +342,7 @@ class Placement:
     def __init__(self, arch, nl):
         self.arch, self.nl = arch, nl
         a = arch
-        self.cells_of = {k: [c for c in range(a.n) if a.kind(c) == k]
+        self.cells_of = {k: [c for c in range(a.ncells) if a.kind(c) == k]
                          for k in ('io', 'timer', 'shifter', 'crc', 'counter', 'logic')}
         # ACTOR_FABRIC.md A3: the merged timer/counter PE; a counter takes a
         # timer cell (one tile per cell: the 'tile' group).
@@ -1021,6 +1022,8 @@ def tile_config(arch, nl, pl, binding):
             if not sig or sig['type'] != 'base' or sig['local'] is None:
                 raise MapError('rules', 'compare capture must be a direct tile output')
             cell = pl.cell(binding, sig['block'])
+            if cell >= arch.n:
+                raise MapError('hardware', 'compare capture of an edge io event: the capture select names grid cells')
             capture = cell * 4 + sig['local']
             if capture >= (1 << capture_bits):
                 raise MapError('rules', f'compare capture source {cell}:{sig["local"]} does not fit {capture_bits} bits')
@@ -1125,6 +1128,9 @@ def pack(arch, fields, tiles, wnet):
             bits |= (ea | (na << 5) | (eb << 7) | (nb << 12)) << (base + lay['trans_lsb'] + 14 * ctx)
     for cell, v in tiles.items():
         base = cell * lay['cell_bits']
+        if cell >= arch.n:
+            bits |= v << arch.edge_lsb(cell)      # an edge io unit: its io tile field
+            continue
         if arch.kind(cell) == 'logic':
             # the LUT field: the tile field, then context 1-3 tracks, then transitions
             off = 0
@@ -1176,7 +1182,7 @@ def check(contract, nl, prob, bits):
             want = expect(c['sig'], states)
             if got != want:
                 problems.append(f'{c["block"]}.{c["sink"]} in {states}: reads {got}, wants {want}')
-        for cell in range(sim.n):
+        for cell in range(sim.ncells):
             for k in range(sim.nsinks(cell)):
                 if ('ipin', cell, k) not in used and sim.sink(cell, k, ctx) != ('const', 0):
                     problems.append(f'unused sink {cell}.{k} in {states}: reads {sim.sink(cell, k, ctx)}')

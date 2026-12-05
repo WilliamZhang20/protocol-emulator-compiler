@@ -189,7 +189,7 @@ ACTOR = {'states': 4, 'rows': 2, 'inputs': 8, 'outputs': 4, 'row_lsb': 0, 'row_b
 
 
 def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0, ctx_tracks=0b1111, actor=False,
-                  merged_tc=False, group=None):
+                  merged_tc=False, group=None, edge_io=0):
     """kinds: list of kind names, row-major; contexts: list of 1 or 4;
     dyn_slots: 0 (every selector per context) or D dynamic slots per
     contexted cell (SLOT); actor: logic cells also offer the control-actor
@@ -197,7 +197,9 @@ def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0
     cell is the merged timer/counter PE (ACTOR_FABRIC.md A3: grid_timer
     mode bit 2), so timers and counters share one pool; group: one switch
     per block of cells instead of one per cell, {'w', 'h', 'T', 'split'}
-    (fabric_group.py; static switches only)."""
+    (fabric_group.py; static switches only); edge_io: that many io units at
+    the edge (RTL src/edge_io.v), cells rows*cols.. after the grid; the grid
+    then has no io cell (kind 'none' where one was)."""
     if len(kinds) != rows * cols or len(contexts) != rows * cols:
         raise ValueError('one kind and one context count per cell')
     if kinds[word_port] != 'crc':
@@ -226,8 +228,16 @@ def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0
         layout = dict(layout, actor=ACTOR)
         kinds_ = dict(KINDS, logic=dict(KINDS['logic'], sinks=[f's{k}' for k in range(ACTOR['inputs'])],
                                         lut_sinks=len(KINDS['logic']['sinks'])))
+    cells = [{'kind': k, 'contexts': c} for k, c in zip(kinds, contexts)]
+    if edge_io:
+        if 'io' in kinds:
+            raise ValueError('edge_io: the io units are at the edge; no io cell in the grid')
+        if not group or not group.get('overlap'):
+            raise ValueError('edge_io needs the overlapping window switches')
+        cells += [{'kind': 'io', 'contexts': 1}] * edge_io
+        layout = dict(layout, edge={'units': edge_io, 'bits': 80, 'sink_lsb': 52, 'sink_bits': 6})
     return {'schema': 'reorg.mesh.v1', 'name': name or f'mesh_{rows}x{cols}', 'rows': rows, 'cols': cols,
-            'cells': [{'kind': k, 'contexts': c} for k, c in zip(kinds, contexts)],
+            'cells': cells,
             'word_port': {'cell': word_port, 'locals': {'avail': 1, 'match': 2, 'mismatch': 3}, 'sinks': {'gate': 5}},
             'kinds': kinds_, 'encoding': ENCODING, 'layout': layout, 'registers': REGISTERS,
             'latency': LATENCY, 'timing': TIMING, 'pins': 8}
@@ -235,6 +245,7 @@ def make_contract(rows, cols, kinds, contexts, word_port, name=None, dyn_slots=0
 
 def verilog_params(contract):
     n = contract['rows'] * contract['cols']
+    contract = dict(contract, cells=contract['cells'][:n])     # the grid (edge io units are fixed RTL)
     code = lambda c: contract['kinds'][c['kind']]['code'] & 3 if c['kind'] not in ('counter', 'logic', 'none') else 1
     kinds = sum(code(c) << (2 * i) for i, c in enumerate(contract['cells']))
     ctx4 = sum((c['contexts'] == 4) << i for i, c in enumerate(contract['cells']))
@@ -291,6 +302,8 @@ def config_bits(contract):
     if lay.get('group', {}).get('overlap'):
         from hardware.overlap import OverlapGeometry   # the wire selectors, after the word network
         n += 5 * OverlapGeometry(contract).nwires
+    if lay.get('edge'):
+        n += lay['edge']['units'] * lay['edge']['bits']   # the edge io units, after the wires
     return n
 
 
@@ -299,6 +312,10 @@ class Grid:
         self.c = contract
         self.rows, self.cols = contract['rows'], contract['cols']
         self.n = self.rows * self.cols
+        # Edge io units (RTL src/edge_io.v): cells n .. ncells-1 of
+        # contract['cells'], outside the grid (layout['edge']).
+        self.ncells = len(contract['cells'])
+        self.edge = list(range(self.n, self.ncells))
         self.tracks = contract['layout']['tracks']
 
     def neighbour(self, cell, d):

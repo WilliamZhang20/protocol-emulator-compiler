@@ -126,7 +126,8 @@ def write(contract, source, stem, frontend=FRONTEND):
 def contract_named(name_or_path):
     """A contract by name (fabric_arch.logic_meshes()) or from a JSON file."""
     from hardware.architecture import logic_meshes
-    for c in logic_meshes():
+    from hardware.edge_targets import edge_contracts
+    for c in logic_meshes() + edge_contracts():
         if c['name'] == name_or_path:
             return c
     p = Path(name_or_path)

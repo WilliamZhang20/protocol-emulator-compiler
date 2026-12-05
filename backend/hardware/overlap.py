@@ -24,6 +24,12 @@ Encoding (the RTL implements the same text):
   for t < SPLIT, onto a horizontal one only for t >= SPLIT. A wire
   selector: 0 zero, 1 + n entry n of S. 5 bits each, wire w at vector bit
   N * cell_bits + wnet_bits + 5 w (after the word network).
+- Edge io units (layout['edge'], RTL src/edge_io.v): cells N + u, outside
+  every group. Every grid cell's list ends with their locals (unit order,
+  k = 0..3). A unit's list is every grid local (cell order, k): 6-bit
+  selectors. Unit u's field sits at edge_lsb + 80 u (edge_lsb: after the
+  wire selectors): its io tile field [0, 52), then its four sinks, 6 bits
+  each, from bit 52.
 """
 from hardware.architecture import Grid, DIRS
 
@@ -71,7 +77,9 @@ class OverlapGeometry(Grid):
             ins = []
             for i in self.of[c]:
                 ins += [e for e in self.locs[i] + [('wire',) + w for w in self.win[i]] if e not in ins]
-            self.slist[c] = ins
+            self.slist[c] = ins + [('local', e, k) for e in self.edge for k in range(LOCALS)]
+        for e in self.edge:
+            self.slist[e] = [('local', c, k) for c in range(self.n) for k in range(LOCALS)]
         self.wlist = {}
         for (i, j, t) in self.widx:
             dout = self.adj[(i, j)]
@@ -86,7 +94,19 @@ class OverlapGeometry(Grid):
         return (t < self.split) == (dout in ('north', 'south'))
 
     def sink_bits(self, c):
-        return 5 if 2 + len(self.slist[c]) <= 32 else 6
+        if c in self.edge:
+            return self.c['layout']['edge']['sink_bits']
+        return max(5, (1 + len(self.slist[c])).bit_length())   # 2 constants + the list
+
+    def edge_lsb(self, c):
+        lay = self.c['layout']
+        return self.wire_lsb(self.nwires) + lay['edge']['bits'] * (c - self.n)
+
+    def sink_lsb(self, c, k):
+        lay = self.c['layout']
+        if c in self.edge:
+            return self.edge_lsb(c) + lay['edge']['sink_lsb'] + self.sink_bits(c) * k
+        return c * lay['cell_bits'] + lay['sink_lsb'] + self.sink_bits(c) * k
 
     def wire_lsb(self, w):
         lay = self.c['layout']
@@ -114,7 +134,7 @@ class OverlapRRG(OverlapGeometry):
         def as_node(e):
             return ('opin', e[1], e[2]) if e[0] == 'local' else ('track',) + e[1:]
 
-        for c in range(self.n):
+        for c in range(self.ncells):
             for k in range(self.nlocals(c)):
                 node(('opin', c, k))
             for k in range(self.nsinks(c)):
@@ -123,7 +143,7 @@ class OverlapRRG(OverlapGeometry):
         for w in self.widx:
             node(('track',) + w)
         real = lambda e: e[0] == 'wire' or e[2] < self.nlocals(e[1])
-        for c in range(self.n):
+        for c in range(self.ncells):
             for n, e in enumerate(self.slist[c]):
                 if not real(e):
                     continue
@@ -147,6 +167,8 @@ class OverlapRRG(OverlapGeometry):
     def manhattan(self, a, b):
         if a is None or b is None:
             return 0
+        if a in self.edge or b in self.edge:
+            return 1                     # one selector, from or to any grid cell
         return min(self.cdist[i][j] for i in self.of[a] for j in self.of[b])
 
     def cell_of(self, node):
@@ -171,7 +193,7 @@ class OverlapRRG(OverlapGeometry):
         if what == 'track':
             return self.wire_lsb(self.widx[(owner, key[3], key[4])]), v
         if what == 'sink':
-            return owner * lay['cell_bits'] + lay['sink_lsb'] + self.sink_bits(owner) * key[3], v
+            return self.sink_lsb(owner, key[3]), v
         raise ValueError(key)
 
 
@@ -212,5 +234,5 @@ class OverlapSim(OverlapGeometry):
 
     def sink(self, cell, k, ctx=None):
         sb = self.sink_bits(cell)
-        v = self.field(cell * self.lay['cell_bits'] + self.lay['sink_lsb'] + sb * k, sb)
+        v = self.field(self.sink_lsb(cell, k), sb)
         return self.select(cell, v)
