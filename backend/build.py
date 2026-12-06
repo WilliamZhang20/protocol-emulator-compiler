@@ -68,7 +68,7 @@ def build(contract, source, frontend=FRONTEND):
     # A fabric without contexted switches (ACTOR_FABRIC.md): machines become
     # LUT state machines on static routes.
     static = all(c['contexts'] == 1 for c in contract['cells'])
-    chip = contract.get('pins')
+    chip = contract.get('chip_pins')
     narrow = False
     try:
         design = lower(ir, Path(source).stem, p['pins'], contract, static_control=static)

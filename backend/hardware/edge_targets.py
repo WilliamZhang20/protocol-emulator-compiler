@@ -2,7 +2,7 @@
 candidate 4 with its two io cells (8, 11) moved to two io units at the
 edge. Revision A leaves cells 8 and 11 empty; revision B puts timers there.
 
-Every contract states its chip pins: 'bidir' pads 0-3 (uio 0, 5, 6, 7)
+Every contract states its chip pins ('chip_pins'; 'pins' is the logical pin count): 'bidir' pads 0-3 (uio 0, 5, 6, 7)
 and 'split' pads 4 .. 4 + split - 1, each an input pin (ui[k]) and a
 separate push-pull output pin (uo[k]) sharing one pad number: the host
 link's nibble mode (R1) frees ui[7:4] and uo[7:4]. Revisions C and D add
@@ -29,7 +29,7 @@ def _contract(kinds, name, edge_io, split=0):
     c = _finish(make_contract(3, 5, kinds, [1] * 15, 6, name, actor=True, merged_tc=True,
                               group={'w': 2, 'h': 2, 'T': 2, 'split': 1, 'overlap': True, 'cells': WINDOWS},
                               edge_io=edge_io))
-    c['pins'] = {'bidir': 4, 'split': split}
+    c['chip_pins'] = {'bidir': 4, 'split': split}
     return c
 
 

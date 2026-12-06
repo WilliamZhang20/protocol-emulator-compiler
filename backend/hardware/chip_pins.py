@@ -1,6 +1,6 @@
 """Chip pins for a lowered design (edge contracts, edge_targets.py).
 
-A contract's 'pins' bonds 'bidir' bidirectional pads (0 ..) and 'split'
+A contract's 'chip_pins' bonds 'bidir' bidirectional pads (0 ..) and 'split'
 split pads (4 ..): each an input pin and a separate push-pull output pin
 sharing one pad number, available in the host link's nibble mode
 (RTL src/host_interface.v CTRL[3]).

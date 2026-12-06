@@ -60,12 +60,12 @@ def one(args):
         ir, _ = expand(ir, FRONTEND)
         static = all(c['contexts'] == 1 for c in contract['cells'])
         design = lower(ir, Path(src).stem, p['pins'], contract, static_control=static)
-        assign_pins(design, p['pins'], contract['pins'])
+        assign_pins(design, p['pins'], contract['chip_pins'])
         try:
             compile_designs(contract, [design], tries=tries, extra_tries=0)
         except MapError:
             design = lower(ir, Path(src).stem, p['pins'], contract, prefer_lut=True, static_control=static)
-            assign_pins(design, p['pins'], contract['pins'])
+            assign_pins(design, p['pins'], contract['chip_pins'])
             compile_designs(contract, [design], tries=tries, extra_tries=0)
         return dict(ok=True, s=round(time.time() - t0, 1))
     except (LowerError, MapError, PinError) as e:
