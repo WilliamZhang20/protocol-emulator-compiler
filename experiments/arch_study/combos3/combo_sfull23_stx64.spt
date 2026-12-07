@@ -1,0 +1,44 @@
+// Held-out: combo_sfull23_stx64 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 23 cycles
+const u0_MID = 11 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), even, 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+pin u0_rx: in
+timer u0_rx_bit { every: u0_BIT, first: u0_MID, pulse, run: u0_rx.fall until u0_receiver.done }
+shifter u0_receiver { frame: [0, data(8, lsb_first), even, 1], start: u0_rx.fall, shift: u0_rx_bit.tick, sample: u0_rx at u0_rx_bit.tick }
+export stream u0_recv: u0_receiver -> host
+const u1_BIT = 64 cycles
+const u1_MID = 32 cycles
+pin u1_tx: out = u1_sender.out
+timer u1_tx_bit { every: u1_BIT, first: u1_BIT, pulse, run: u1_sender.busy until u1_sender.done }
+shifter u1_sender { frame: [0, data(8, lsb_first), 1], idle: 1, shift: u1_tx_bit.tick }
+export stream u1_send: host -> u1_sender
+
+test "u0_ both ways" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    u0_send.write([0xE8, 0x3A])
+    expect u0_dev.read(2) == [0xE8, 0x3A]
+    u0_dev.write([0x3A, 0xE8])
+    expect u0_recv.read(2) == [0x3A, 0xE8]
+}
+
+test "u1_ sends" {
+    attach serial_device(from_chip: u1_tx, to_chip: u1_tx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u1_send.write([0x8B, 0x08])
+    expect u1_dev.read(2) == [0x8B, 0x08]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    attach serial_device(from_chip: u1_tx, to_chip: u1_tx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u0_send.write([0xB8, 0x1A, 0xEE, 0xF8])
+    u0_dev.write([0xF8, 0xEE, 0x1A, 0xB8])
+    u1_send.write([0x7D, 0x81, 0x1A, 0xF6])
+    expect u0_dev.read(4) == [0xB8, 0x1A, 0xEE, 0xF8]
+    expect u0_recv.read(4) == [0xF8, 0xEE, 0x1A, 0xB8]
+    expect u1_dev.read(4) == [0x7D, 0x81, 0x1A, 0xF6]
+}

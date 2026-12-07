@@ -1,0 +1,67 @@
+// Held-out: combo_sfull37_stx16_sfull23 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 37 cycles
+const u0_MID = 18 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+pin u0_rx: in
+timer u0_rx_bit { every: u0_BIT, first: u0_MID, pulse, run: u0_rx.fall until u0_receiver.done }
+shifter u0_receiver { frame: [0, data(8, lsb_first), 1], start: u0_rx.fall, shift: u0_rx_bit.tick, sample: u0_rx at u0_rx_bit.tick }
+export stream u0_recv: u0_receiver -> host
+const u1_BIT = 16 cycles
+const u1_MID = 8 cycles
+pin u1_tx: out = u1_sender.out
+timer u1_tx_bit { every: u1_BIT, first: u1_BIT, pulse, run: u1_sender.busy until u1_sender.done }
+shifter u1_sender { frame: [0, data(8, lsb_first), 1], idle: 1, shift: u1_tx_bit.tick }
+export stream u1_send: host -> u1_sender
+const u2_BIT = 23 cycles
+const u2_MID = 11 cycles
+pin u2_tx: out = u2_sender.out
+timer u2_tx_bit { every: u2_BIT, first: u2_BIT, pulse, run: u2_sender.busy until u2_sender.done }
+shifter u2_sender { frame: [0, data(8, lsb_first), 1], idle: 1, shift: u2_tx_bit.tick }
+export stream u2_send: host -> u2_sender
+pin u2_rx: in
+timer u2_rx_bit { every: u2_BIT, first: u2_MID, pulse, run: u2_rx.fall until u2_receiver.done }
+shifter u2_receiver { frame: [0, data(8, lsb_first), 1], start: u2_rx.fall, shift: u2_rx_bit.tick, sample: u2_rx at u2_rx_bit.tick }
+export stream u2_recv: u2_receiver -> host
+
+test "u0_ both ways" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "none") as u0_dev
+    u0_send.write([0xC5, 0x4D])
+    expect u0_dev.read(2) == [0xC5, 0x4D]
+    u0_dev.write([0x4D, 0xC5])
+    expect u0_recv.read(2) == [0x4D, 0xC5]
+}
+
+test "u1_ sends" {
+    attach serial_device(from_chip: u1_tx, to_chip: u1_tx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u1_send.write([0x48, 0x5E])
+    expect u1_dev.read(2) == [0x48, 0x5E]
+}
+
+test "u2_ both ways" {
+    attach serial_device(from_chip: u2_tx, to_chip: u2_rx, bit: u2_BIT, bits: 8, parity: "none") as u2_dev
+    u2_send.write([0xEC, 0x16])
+    expect u2_dev.read(2) == [0xEC, 0x16]
+    u2_dev.write([0x16, 0xEC])
+    expect u2_recv.read(2) == [0x16, 0xEC]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "none") as u0_dev
+    attach serial_device(from_chip: u1_tx, to_chip: u1_tx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    attach serial_device(from_chip: u2_tx, to_chip: u2_rx, bit: u2_BIT, bits: 8, parity: "none") as u2_dev
+    u0_send.write([0x3D, 0x24, 0x79, 0xD3])
+    u0_dev.write([0xD3, 0x79, 0x24, 0x3D])
+    u1_send.write([0xF1, 0x13, 0x48, 0x8C])
+    u2_send.write([0x39, 0xE5, 0xAA, 0xA0])
+    u2_dev.write([0xA0, 0xAA, 0xE5, 0x39])
+    expect u0_dev.read(4) == [0x3D, 0x24, 0x79, 0xD3]
+    expect u0_recv.read(4) == [0xD3, 0x79, 0x24, 0x3D]
+    expect u1_dev.read(4) == [0xF1, 0x13, 0x48, 0x8C]
+    expect u2_dev.read(4) == [0x39, 0xE5, 0xAA, 0xA0]
+    expect u2_recv.read(4) == [0xA0, 0xAA, 0xE5, 0x39]
+}
