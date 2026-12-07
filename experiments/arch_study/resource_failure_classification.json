@@ -1,0 +1,7720 @@
+{
+  "corpus": 1030,
+  "candidate4_failed_names": 651,
+  "matched_names": 651,
+  "resource_failure_subclasses": {
+    "resources": 651
+  },
+  "exact_shortage_frequency": {
+    "timer 6 > 5": 321,
+    " shifter 6 > 4": 11,
+    " timer + counter 6 > 5 (merged)": 11,
+    "io_drv 5 > 4": 216,
+    " timer 6 > 5": 216,
+    " shifter 5 > 4": 58,
+    " logic 4 > 3": 58,
+    " timer + counter 7 > 5 (merged)": 526,
+    "shifter 5 > 4": 50,
+    "timer + counter 6 > 5 (merged)": 64
+  },
+  "sum_of_per_program_block_demands_in_failed_designs": {
+    "io_out": 3558,
+    "io_drv": 2648,
+    "timer": 3792,
+    "shifter": 2362,
+    "counter": 590,
+    "logic": 1520
+  },
+  "details": [
+    {
+      "name": "combo_sfull16_sfull16_sfull16",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull16_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull16_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull16_stx37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull23_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull37_sfull23",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull37_sfull37",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull37_sfull64",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull37_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull37_stx23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull37_stx37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_sfull64_srx16",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h5_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h5_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h5_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull16_spi0h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h5_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h5_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h5_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h5_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h8_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull16_spi1h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_srx37_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_srx64_sfull16",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_srx64_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_stx37_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_stx37_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull16_stx64_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull16_stx64_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull16_sfull16",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull16_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull16_srx23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull16_srx37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull16_stx23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull16_stx37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull23_srx64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull37_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull64_sfull23",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull64_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull64_srx64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_sfull64_stx64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h5_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h8_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi0h8_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull23_spi1h5_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull23_spi1h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi1h8_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull23_spi1h8_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_srx23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_srx37_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_srx64_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_srx64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_srx64_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_stx16_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_stx23_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_stx37_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull23_stx37_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull23_stx64_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull16_sfull23",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull16_sfull64",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull16_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull16_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull16_stx16",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull16_stx23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull23_sfull16",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull23_sfull64",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull23_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull23_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull64_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_sfull64_srx23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h5_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h8_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h8_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi0h8_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h5_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h5_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h5_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h8_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_spi1h8_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_srx16_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_srx16_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_srx37_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_srx37_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_srx64_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_srx64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_stx16_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_stx16_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull37_stx16_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_stx23_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_stx23_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull37_stx64_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull23_sfull64",
+      "why": "not enough timer 6 > 5, shifter 6 > 4, timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 6
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull23_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull23_srx23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull37_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull37_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull37_srx37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull64_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_sfull64_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull64_spi0h5_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_spi0h5_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_spi0h5_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull64_spi1h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_sfull64_spi1h8_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 5,
+        "counter": 1,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_sfull64_spi1h8_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_spi1h8_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_srx16_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_srx23_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_srx23_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_srx37_sfull16",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_srx37_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_srx37_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_srx64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_stx16_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_stx23_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_stx23_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_sfull64_stx64_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_sfull64_stx64_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull16_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull16_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull16_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull23_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull37_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull37_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull37_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull37_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_sfull64_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx16_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx16_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx16_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx16_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx23_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx23_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx23_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx23_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx37_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_srx64_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx16_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx16_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx16_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx23_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx23_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx23_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx23_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx37_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h5_stx64_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull16_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull16_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull16_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull16_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull16_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull23_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull23_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull23_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull23_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull37_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull37_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull64_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull64_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull64_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_sfull64_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx16_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx16_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx16_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx16_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx23_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx37_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx37_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx37_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx37_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_srx64_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx16_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx23_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx37_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx37_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx37_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx64_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx64_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi0h8_stx64_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull16_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull16_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull16_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull23_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull23_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull23_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull23_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull23_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull37_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull64_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_sfull64_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx16_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx16_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx16_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx23_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx23_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx23_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx23_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx37_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx64_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx64_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx64_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx64_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_srx64_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx16_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx16_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx16_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx16_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx16_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx23_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx23_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx23_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx23_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx23_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx37_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h5_stx64_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull16_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull16_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull16_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull16_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull16_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull23_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull23_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull23_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull23_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull23_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull37_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull37_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull37_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull64_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull64_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull64_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull64_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, shifter 5 > 4, logic 4 > 3, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 5,
+        "logic": 4
+      }
+    },
+    {
+      "name": "combo_spi1h8_sfull64_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx16_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx16_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx16_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx16_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx23_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx23_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx23_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx23_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx37_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx64_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_srx64_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx16_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx23_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx37",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx37_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx37_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx37_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 5,
+        "shifter": 2,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 4,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_spi1h8_stx64_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "counter": 1,
+        "timer": 6,
+        "shifter": 3,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_sfull16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx16_sfull37_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx16_sfull37_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx16_sfull64_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h5_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h5_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h5_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h8_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h8_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h8_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi0h8_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h5_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h5_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h5_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h5_stx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h5_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_spi1h8_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx16_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx23_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx37_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx37_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_srx64_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_stx16_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_stx23_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_stx23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_stx23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx16_stx64_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_sfull37_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx23_sfull64_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_sfull64_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h5_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h5_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h5_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h5_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h8_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi0h8_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h5_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h8_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_spi1h8_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_srx16_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_srx16_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_srx23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_stx16_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_stx37_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_stx64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx23_stx64_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_sfull16_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx37_sfull23_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx37_sfull64_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx37_sfull64_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx37_sfull64_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx37_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_spi0h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h5_sfull16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h5_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h8_stx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_spi1h8_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_srx23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_srx64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_stx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_stx23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx37_stx23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_sfull16_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx64_sfull23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_sfull37_sfull16",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx64_sfull37_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx64_sfull37_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_sfull64_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 6,
+        "io_drv": 2,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_srx64_sfull64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h5_sfull64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h5_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h5_stx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h5_stx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi0h8_sfull23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi1h5_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_spi1h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_spi1h8_sfull37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_srx64_spi1h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_srx23_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 7,
+        "io_drv": 3,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_stx23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_srx64_stx64_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_sfull16_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx16_sfull23_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx16_sfull37_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h5_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h5_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h5_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h5_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi0h8_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h5_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h5_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h5_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h8_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_spi1h8_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_srx23_spi0h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_srx37_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_stx16_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_stx23_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx16_stx37_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_sfull16_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_sfull23_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx23_sfull23_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_sfull37_sfull64",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx23_sfull64_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h5_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h5_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h5_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h8_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h8_sfull64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h8_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi0h8_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h5_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h5_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h5_stx23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h8_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_spi1h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_srx16_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_srx16_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_srx16_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx23_stx64_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_sfull16_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_sfull23_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_sfull37_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx37_sfull37_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_sfull64_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_sfull64_spi1h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h5_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h5_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h8_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h8_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi0h8_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h5_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h5_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_spi1h8_stx16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_srx16_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_srx23_spi0h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_srx23_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_srx23_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_srx37_spi1h8",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_srx64_spi1h5",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx37_stx64_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_sfull16_sfull16",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx64_sfull23_spi0h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_sfull37_sfull23",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx64_sfull37_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_sfull37_spi1h5",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_sfull64_sfull37",
+      "why": "not enough shifter 5 > 4",
+      "block_counts": {
+        "io_out": 4,
+        "io_drv": 3,
+        "timer": 5,
+        "shifter": 5
+      }
+    },
+    {
+      "name": "combo_stx64_sfull64_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h5_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h5_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h8_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi0h8_stx37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h5",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h5_sfull37",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h5_srx16",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h5_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h5_srx37",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h5_stx64",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h8",
+      "why": "not enough timer + counter 6 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 4,
+        "timer": 5,
+        "shifter": 2,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h8_sfull16",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h8_sfull23",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 4,
+        "counter": 1,
+        "logic": 3
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h8_srx23",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_spi1h8_srx64",
+      "why": "not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 5,
+        "io_drv": 4,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    },
+    {
+      "name": "combo_stx64_stx23_spi0h8",
+      "why": "not enough io_drv 5 > 4, timer 6 > 5, timer + counter 7 > 5 (merged)",
+      "block_counts": {
+        "io_out": 3,
+        "io_drv": 5,
+        "timer": 6,
+        "shifter": 3,
+        "counter": 1,
+        "logic": 2
+      }
+    }
+  ]
+}

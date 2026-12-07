@@ -12,6 +12,7 @@ is judged by what the placer and router find on it. A failure here is
 heuristic: arch_study/exact_check.py decides placed problems exactly (SAT).
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -23,8 +24,10 @@ from mapping.router import Netlist, Placement, Problem, route, candidates, MapEr
 from variants import A3H, variants
 
 HERE = Path(__file__).resolve().parent
+STUDY_OUT = Path(os.environ.get('SPATIAL_STUDY_OUTPUT', HERE))
 EXAMPLES = HERE.parents[1] / 'examples'
 PROGRAMS = ['crc_link_trace', 'ethernet_rx', 'ethernet_tx_coded', 'i2c_target', 'i2c_target_rw', 'i2c_uart_tx',
+            'i3c_sdr_target',
             'jtag', 'loopback', 'memory_bandwidth', 'memory_bandwidth_bit2', 'memory_bandwidth_fast',
             'protocol_control', 'protocol_control_controller', 'protocol_control_extended_actor',
             'protocol_control_extended_actor_fast', 'ps2', 'ps2_host', 'spi', 'spi_target', 'stored_bytes', 'swd',
@@ -53,20 +56,24 @@ def designs():
     return out
 
 
-def combo_designs(n=300, seed=11, tag=''):
+def combo_designs(n=300, seed=11, tag='', fit_resources=True):
     """Held-out family 3 (heldout/combo_family.py) programs that fit A3H's
     PEs, written to arch_study/combos/ (reproducible: seed, count)."""
     import random
     sys.path.insert(0, str(HERE.parent / 'heldout'))
     import combo_family as cf
     from lowering.frontend import LowerError
-    out_dir = HERE / f'combos{tag}'
+    out_dir = Path(os.environ.get('SPATIAL_COMBO_DIR', STUDY_OUT / f'combos{tag}'))
+    cache = STUDY_OUT / f'combo_designs{tag}.json'
+    if cache.exists():
+        return json.loads(cache.read_text())
     rrg = variants()['A3H']
     if out_dir.exists():                   # generated once; every variant reads the same files
         out = {}
         for src in sorted(out_dir.glob('*.spt')):
             p = plan(FRONTEND, src); ir = model_ir(FRONTEND, src)
             out[src.stem] = lower(ir, src.stem, p['pins'], A3H, static_control=True)
+        cache.write_text(json.dumps(out, separators=(',', ':')) + '\n')
         return out
     out_dir.mkdir()
     rng = random.Random(seed); seen = set(); out = {}
@@ -79,10 +86,12 @@ def combo_designs(n=300, seed=11, tag=''):
         try:
             p = plan(FRONTEND, src); ir = model_ir(FRONTEND, src)
             d = lower(ir, src.stem, p['pins'], A3H, static_control=True)
-            Placement(rrg, Netlist([d]))
+            if fit_resources:
+                Placement(rrg, Netlist([d]))
         except (LowerError, MapError):
             src.unlink(); continue
         out[nm] = d
+    cache.write_text(json.dumps(out, separators=(',', ':')) + '\n')
     return out
 
 
@@ -123,6 +132,8 @@ if __name__ == '__main__':
         jobs = [(n,) for n in PROGRAMS]; tries = 400
     elif mode == 'combos':                 # the held-out family (combos/*.spt, combo_designs)
         ds = combo_designs(); jobs = [(n,) for n in sorted(ds)]; tries = 400
+    elif mode == 'combos3':                # redrawn sample, retaining resource-infeasible designs
+        ds = combo_designs(1000, 13, '3', fit_resources=False); jobs = [(n,) for n in sorted(ds)]; tries = 400
     else:                                  # combos2: a second, larger sample (seed 12)
         ds = combo_designs(1000, 12, '2'); jobs = [(n,) for n in sorted(ds)]; tries = 400
     for v in which:
@@ -131,6 +142,6 @@ if __name__ == '__main__':
             r = try_map(vs[v], [ds[n] for n in job], tries)
             res[v]['+'.join(job)] = r
             print(v, '+'.join(job), r, flush=True)
-    out = HERE / f'sweep_{mode}_{"_".join(which).replace("|", "_")}.json'
+    out = STUDY_OUT / f'sweep_{mode}_{"_".join(which).replace("|", "_")}.json'
     json.dump(res, open(out, 'w'), indent=1)
     print('wrote', out)

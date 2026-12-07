@@ -3,15 +3,194 @@
 #include "protocol_analysis.h"
 #include "source_graph.h"
 #include "helper_expansion.h"
+#include "mlir/IR/Builders.h"
 #include "mlir/IR/BuiltinOps.h"
 #include "mlir/IR/DialectRegistry.h"
 #include "mlir/IR/Verifier.h"
 #include "mlir/Parser/Parser.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/StringRef.h"
 #include <cstddef>
 #include <cstdint>
 #include <string>
 using namespace mlir;
+
+namespace {
+static DictionaryAttr object(MLIRContext *ctx, std::initializer_list<std::pair<StringRef, Attribute>> entries) {
+  NamedAttrList attrs;
+  for (auto entry : entries) attrs.set(entry.first, entry.second);
+  return DictionaryAttr::get(ctx, attrs);
+}
+static ArrayAttr array(MLIRContext *ctx, std::initializer_list<Attribute> values) {
+  return ArrayAttr::get(ctx, SmallVector<Attribute>(values));
+}
+static StringAttr str(MLIRContext *ctx, StringRef value) { return StringAttr::get(ctx, value); }
+static DictionaryAttr nameExpr(MLIRContext *ctx, StringRef name) {
+  return object(ctx, {{"kind", str(ctx, "name")}, {"name", str(ctx, name)}});
+}
+static DictionaryAttr fieldExpr(MLIRContext *ctx, StringRef name, StringRef field) {
+  return object(ctx, {{"kind", str(ctx, "field")}, {"object", nameExpr(ctx, name)}, {"field", str(ctx, field)}});
+}
+static DictionaryAttr intExpr(MLIRContext *ctx, int64_t value) {
+  return object(ctx, {{"kind", str(ctx, "integer")}, {"value", str(ctx, std::to_string(value))}});
+}
+static DictionaryAttr binaryExpr(MLIRContext *ctx, Attribute left, StringRef operation, Attribute right) {
+  return object(ctx, {{"kind", str(ctx, "binary")}, {"left", left},
+                      {"op", str(ctx, operation)}, {"right", right}});
+}
+static DictionaryAttr oneField(MLIRContext *ctx, StringRef name, Attribute value) {
+  return object(ctx, {{"name", str(ctx, name)}, {"value", value}});
+}
+static void materializeItem(Operation *root, Location loc, DictionaryAttr item) {
+  OperationState state(loc, "spatial.frontend_item");
+  state.addAttribute("kind", item.getAs<StringAttr>("kind"));
+  state.addAttribute("item", item);
+  state.addAttribute("fabric_generated", BoolAttr::get(root->getContext(), true));
+  OpBuilder builder(root->getContext());
+  builder.setInsertionPoint(&root->getRegion(0).front().back());
+  builder.create(state);
+}
+static DictionaryAttr captureResource(MLIRContext *ctx, StringRef name, StringRef kind,
+                                      ArrayAttr fields, bool shifter, bool timer) {
+  Attribute payload = shifter
+      ? static_cast<Attribute>(object(ctx, {{"bits", str(ctx, "8")}, {"status", str(ctx, "known")}}))
+      : UnitAttr::get(ctx);
+  SmallVector<Attribute> timings;
+  if (timer) {
+    auto value = object(ctx, {{"denominator", str(ctx, "1")}, {"numerator", str(ctx, "8")},
+                              {"status", str(ctx, "known")}});
+    timings.push_back(array(ctx, {str(ctx, "every"), value}));
+  }
+  return object(ctx, {{"kind", str(ctx, "resource")}, {"name", str(ctx, name)},
+                      {"resource_kind", str(ctx, kind)}, {"fields", fields},
+                      {"payload_width", payload}, {"state_width", UnitAttr::get(ctx)},
+                      {"timings", ArrayAttr::get(ctx, timings)}});
+}
+static DictionaryAttr shifterFrame(MLIRContext *ctx) {
+  auto call = object(ctx, {{"kind", str(ctx, "call")}, {"callee", nameExpr(ctx, "data")},
+                           {"args", array(ctx, {
+                             object(ctx, {{"name", UnitAttr::get(ctx)}, {"value", intExpr(ctx, 8)}}),
+                             object(ctx, {{"name", UnitAttr::get(ctx)}, {"value", nameExpr(ctx, "msb_first")}})})}});
+  return object(ctx, {{"kind", str(ctx, "list")}, {"values", array(ctx, {call})}});
+}
+static DictionaryAttr captureShifter(MLIRContext *ctx, StringRef name, StringRef dataPin,
+                                     StringRef clock, StringRef tick, StringRef idle, bool paired) {
+  SmallVector<Attribute> fields{
+    oneField(ctx, "frame", shifterFrame(ctx)),
+    oneField(ctx, "start", fieldExpr(ctx, clock, "rise")),
+    oneField(ctx, "shift", fieldExpr(ctx, paired ? tick : clock, paired ? "tick" : "rise")),
+    oneField(ctx, "sample", binaryExpr(ctx, nameExpr(ctx, dataPin), "at",
+                                        fieldExpr(ctx, paired ? tick : clock, paired ? "tick" : "rise")))
+  };
+  if (paired) {
+    fields.push_back(oneField(ctx, "burst", UnitAttr::get(ctx)));
+    fields.push_back(oneField(ctx, "end", nameExpr(ctx, idle)));
+  }
+  return captureResource(ctx, name, "shifter", ArrayAttr::get(ctx, fields), true, false);
+}
+static void materializeCaptureImplementation(Operation *root, Operation *source,
+                                             DictionaryAttr resources, ArrayAttr streams) {
+  auto *ctx = source->getContext();
+  auto name = source->getAttrOfType<StringAttr>("name").getValue();
+  auto clock = source->getAttrOfType<StringAttr>("clock").getValue();
+  auto inputs = source->getAttrOfType<ArrayAttr>("inputs");
+  auto get = [&](StringRef role) { return resources.getAs<StringAttr>(role).getValue(); };
+  std::string idle = "_parallel_" + name.str() + "_idle";
+  std::string select = "_parallel_" + name.str() + "_select";
+  std::string mux = "_parallel_" + name.str() + "_muxed";
+  auto lane0 = cast<StringAttr>(inputs[0]).getValue();
+  auto lane1 = cast<StringAttr>(inputs[1]).getValue();
+  auto lane2 = cast<StringAttr>(inputs[2]).getValue();
+  auto lane3 = cast<StringAttr>(inputs[3]).getValue();
+
+  auto flag = object(ctx, {{"kind", str(ctx, "flags")},
+      {"flags", array(ctx, {array(ctx, {str(ctx, idle), intExpr(ctx, 0)})})}});
+  materializeItem(root, source->getLoc(), flag);
+  materializeItem(root, source->getLoc(), captureShifter(ctx, get("lane0_shifter"), lane0, clock, {}, idle, false));
+  materializeItem(root, source->getLoc(), captureShifter(ctx, get("lane1_shifter"), lane1, clock, {}, idle, false));
+
+  auto run = binaryExpr(ctx, fieldExpr(ctx, clock, "rise"), "until",
+                        fieldExpr(ctx, get("counter"), "reached"));
+  auto timerFields = array(ctx, {oneField(ctx, "every", object(ctx, {{"kind", str(ctx, "quantity")},
+        {"unit", str(ctx, "cycles")}, {"value", str(ctx, "8")}})),
+        oneField(ctx, "pulse", UnitAttr::get(ctx)), oneField(ctx, "run", run)});
+  materializeItem(root, source->getLoc(), captureResource(ctx, get("timer"), "timer", timerFields, false, true));
+
+  auto counterFields = array(ctx, {oneField(ctx, "count", fieldExpr(ctx, get("timer"), "tick")),
+      oneField(ctx, "limit", intExpr(ctx, 2)), oneField(ctx, "clear", fieldExpr(ctx, clock, "rise"))});
+  materializeItem(root, source->getLoc(), captureResource(ctx, get("counter"), "counter", counterFields, false, false));
+
+  auto toggle = object(ctx, {{"kind", str(ctx, "unary")}, {"op", str(ctx, "!")}, {"value", nameExpr(ctx, select)}});
+  auto regSelect = object(ctx, {{"kind", str(ctx, "register")}, {"name", str(ctx, select)},
+      {"value", toggle}, {"initial", UnitAttr::get(ctx)},
+      {"clock_enable", fieldExpr(ctx, get("timer"), "tick")}});
+  materializeItem(root, source->getLoc(), regSelect);
+  auto muxValue = object(ctx, {{"kind", str(ctx, "if")}, {"condition", nameExpr(ctx, select)},
+      {"yes", nameExpr(ctx, lane3)}, {"no", nameExpr(ctx, lane2)}});
+  auto regMux = object(ctx, {{"kind", str(ctx, "register")}, {"name", str(ctx, mux)},
+      {"value", muxValue}, {"initial", UnitAttr::get(ctx)}, {"clock_enable", UnitAttr::get(ctx)}});
+  materializeItem(root, source->getLoc(), regMux);
+  materializeItem(root, source->getLoc(), captureShifter(ctx, get("paired_shifter"), mux, clock,
+                                                         get("timer"), idle, true));
+
+  StringRef streamRoles[] = {"lane0_shifter", "lane1_shifter", "paired_shifter"};
+  for (size_t i = 0; i < streams.size(); ++i) {
+    auto from = nameExpr(ctx, resources.getAs<StringAttr>(streamRoles[i]).getValue());
+    auto item = object(ctx, {{"kind", str(ctx, "stream")},
+        {"name", streams[i]}, {"from", from}, {"to", nameExpr(ctx, "host")},
+        {"element_width_bits", IntegerAttr::get(IntegerType::get(ctx, 64), 8)},
+        {"packets", BoolAttr::get(ctx, false)}, {"stages", array(ctx, {})}});
+    materializeItem(root, source->getLoc(), item);
+  }
+}
+
+// Materialize the first typed source-to-fabric operation for the bounded
+// parallel receive schedule. Unsupported cases stay in source IR so the
+// reference lowerer can issue its existing precise diagnostic.
+static void materializeWindowCaptures(Operation *root) {
+  auto &body = root->getRegion(0).front();
+  SmallVector<Operation *> captures;
+  for (Operation &op : body)
+    if (op.getName().getStringRef() == "spatial.parallel_receive") captures.push_back(&op);
+  for (Operation *source : captures) {
+    auto period = source->getAttrOfType<IntegerAttr>("min_period");
+    auto setup = source->getAttrOfType<IntegerAttr>("setup");
+    auto hold = source->getAttrOfType<IntegerAttr>("hold");
+    auto arm = source->getAttrOfType<IntegerAttr>("arm_edges");
+    auto symbols = source->getAttrOfType<IntegerAttr>("symbols");
+    auto drain = source->getAttrOfType<IntegerAttr>("drain_edges");
+    auto padding = source->getAttrOfType<IntegerAttr>("padding");
+    auto edge = source->getAttrOfType<StringAttr>("edge");
+    auto inputs = source->getAttrOfType<ArrayAttr>("inputs");
+    if (!period || !setup || !hold || !arm || !symbols || !drain || !padding || !edge || !inputs ||
+        edge.getValue() != "rise" || inputs.size() != 4 || period.getInt() < 60 || setup.getInt() < 30 ||
+        hold.getInt() < 30 || arm.getInt() != 1 || symbols.getInt() != 8 || drain.getInt() != 3 ||
+        padding.getInt() != 0) continue;
+
+    OperationState state(source->getLoc(), "spatial.window.capture");
+    for (StringRef key : {"name", "clock", "edge", "inputs", "min_period", "setup", "hold",
+                          "arm_edges", "symbols", "drain_edges", "padding"})
+      state.addAttribute(key, source->getAttr(key));
+    state.addAttribute("schedule", StringAttr::get(source->getContext(), "four_lane_probe_v1"));
+    const std::string prefix = "_parallel_" + source->getAttrOfType<StringAttr>("name").getValue().str() + "_";
+    SmallVector<Attribute> streams;
+    for (StringRef suffix : {"d0", "d1", "d23"})
+      streams.push_back(StringAttr::get(source->getContext(), prefix + suffix.str()));
+    state.addAttribute("streams", ArrayAttr::get(source->getContext(), streams));
+    NamedAttrList resources;
+    for (auto request : {std::pair<StringRef, StringRef>{"lane0_shifter", "lane0"},
+                         {"lane1_shifter", "lane1"}, {"paired_shifter", "paired"},
+                         {"timer", "twice"}, {"counter", "samples"}})
+      resources.set(request.first, StringAttr::get(source->getContext(), prefix + request.second.str()));
+    auto resourceMap = DictionaryAttr::get(source->getContext(), resources);
+    state.addAttribute("resources", resourceMap);
+    OpBuilder builder(source->getContext());
+    builder.setInsertionPoint(source);
+    builder.create(state);
+    materializeCaptureImplementation(root, source, resourceMap, ArrayAttr::get(source->getContext(), streams));
+  }
+}
+}
 
 namespace {
 enum Event { ObjectBegin = 1, ObjectEnd, ArrayBegin, ArrayEnd, Key, String, Integer, Boolean, Null };
@@ -77,6 +256,15 @@ struct Visitor {
     }
     for (const char *name : {"arm_edges", "symbols", "drain_edges", "padding"}) {
       key(name); attribute(op.getAttr(name));
+    }
+    send(ObjectEnd);
+  }
+  void windowCapture(Operation &op) {
+    send(ObjectBegin);
+    key("kind"); send(String, "window_capture");
+    for (StringRef field : {"name", "clock", "edge", "inputs", "min_period", "setup", "hold",
+                            "arm_edges", "symbols", "drain_edges", "padding", "schedule", "streams", "resources"}) {
+      key(field); attribute(op.getAttr(field));
     }
     send(ObjectEnd);
   }
@@ -273,12 +461,20 @@ struct Visitor {
     key("items"); send(ArrayBegin);
     for (Operation &child : body) {
       auto kind = child.getName().getStringRef();
-      if (kind == "spatial.frontend_item") attribute(child.getAttr("item"));
+      if (kind == "spatial.frontend_item" && !child.getAttrOfType<BoolAttr>("fabric_generated"))
+        attribute(child.getAttr("item"));
       else if (kind == "spatial.machine") machine(child);
       else if (kind == "spatial.parallel_receive") parallel(child);
     }
+    send(ArrayEnd); key("fabric_items"); send(ArrayBegin);
+    for (Operation &child : body)
+      if (child.getName().getStringRef() == "spatial.frontend_item" &&
+          child.getAttrOfType<BoolAttr>("fabric_generated")) attribute(child.getAttr("item"));
     send(ArrayEnd); key("protocols"); send(ArrayBegin);
     for (Operation &child : body) if (child.getName().getStringRef() == "spatial.protocol") protocol(child);
+    send(ArrayEnd); key("fabric_ops"); send(ArrayBegin);
+    for (Operation &child : body)
+      if (child.getName().getStringRef() == "spatial.window.capture") windowCapture(child);
     send(ArrayEnd); key("limitations"); attribute(root->getAttr("limitations"));
     key("connections"); send(ObjectBegin);
     key("inputs"); send(ArrayBegin);
@@ -320,6 +516,8 @@ extern "C" int spatial_visit_frontend(const char *data, size_t size, Callback ca
     callback(10, message.data(), message.size(), context);
     return 4;
   }
+  materializeWindowCaptures(&root);
+  if (failed(verify(*module))) return 2;
   Visitor visitor{callback, context};
   visitor.program(*module);
   return visitor.ok ? 0 : 3;

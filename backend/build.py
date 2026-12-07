@@ -12,6 +12,7 @@ Pads are the plan's logical pins, so the plan's peers and wires attach to
 the same numbers the configuration drives.
 """
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from lowering.parallel import expand, lower_test_plan
 from mapping.router import MapError, compile_designs, hexfile
 
 HERE = Path(__file__).resolve().parent
-FRONTEND = HERE.parent / 'target/debug/spatial'
+FRONTEND = Path(os.environ.get('SPATIAL_FRONTEND', HERE.parent / 'target/debug/spatial'))
 
 
 def plan(frontend, source):
@@ -58,11 +59,11 @@ def host_plans(contract, design, r):
     return out
 
 
-def build(contract, source, frontend=FRONTEND):
+def build(contract, source, frontend=FRONTEND, use_circt_fabric=True):
     """Returns (vector bits, plan, interface, compile result)."""
     p = plan(frontend, source)
     ir = model_ir(frontend, source)
-    ir, parallel_receivers = expand(ir, frontend)
+    ir, parallel_receivers = expand(ir, frontend, use_fabric=use_circt_fabric)
     p = lower_test_plan(p, parallel_receivers)
     # A fabric without contexted switches (ACTOR_FABRIC.md): machines become
     # LUT state machines on static routes.
@@ -126,14 +127,16 @@ def write(contract, source, stem, frontend=FRONTEND):
 def contract_named(name_or_path):
     """A contract by name (fabric_arch.logic_meshes()) or from a JSON file."""
     from hardware.architecture import logic_meshes
-    for c in logic_meshes():
+    from hardware.targets import candidate4_3x6_abi
+    contracts = logic_meshes() + [candidate4_3x6_abi()]
+    for c in contracts:
         if c['name'] == name_or_path:
             return c
     p = Path(name_or_path)
     if p.suffix == '.json' and p.is_file():
         return json.loads(p.read_text())
     raise SystemExit(f'error: no contract named {name_or_path}; known: '
-                     + ', '.join(c['name'] for c in logic_meshes()))
+                     + ', '.join(c['name'] for c in contracts))
 
 
 if __name__ == '__main__':

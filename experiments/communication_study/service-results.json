@@ -1,0 +1,4602 @@
+[
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      4,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      4,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "spi_full_duplex",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      2,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      83,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      2,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      83,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      83,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 264,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "usb_full_duplex_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      16,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      111,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      16,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      111,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      111,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      4,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      4,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 32,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 9,
+    "workload": "ethernet_tx_rx_stress",
+    "worst_phase": [
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      79,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      80
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      238,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      241,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 3,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 3,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 27,
+    "host_period": 400,
+    "missed": 48,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 32,
+        "max_bank_wait": 0,
+        "missed": 48,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 32
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      111,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      111,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 27,
+    "host_period": 400,
+    "missed": 48,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 32,
+        "max_bank_wait": 0,
+        "missed": 48,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 32
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      286,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 3,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 3,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_rx_one_tx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      79,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      79
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      238,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      240,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 3,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 3,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 27,
+    "host_period": 400,
+    "missed": 48,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 32,
+        "max_bank_wait": 0,
+        "missed": 48,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 32
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      111,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      16,
+      79
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 27,
+    "host_period": 400,
+    "missed": 48,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 32,
+        "max_bank_wait": 0,
+        "missed": 48,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 32
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      285,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 3,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 3,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 160,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "two_tx_one_rx",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 16,
+    "host_period": 80,
+    "missed": 31,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 65,
+        "max_bank_wait": 0,
+        "missed": 15,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 65
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 64,
+        "max_bank_wait": 0,
+        "missed": 16,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 64
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      64,
+      64
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      79
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      79
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 16,
+    "host_period": 80,
+    "missed": 31,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 65,
+        "max_bank_wait": 0,
+        "missed": 15,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 65
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 64,
+        "max_bank_wait": 0,
+        "missed": 16,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 64
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      64,
+      64
+    ]
+  },
+  {
+    "bank_denials": [
+      479,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 4,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 3,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 4,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 16,
+    "host_period": 400,
+    "missed": 133,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 14,
+        "max_bank_wait": 0,
+        "missed": 66,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 14
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 13,
+        "max_bank_wait": 0,
+        "missed": 67,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 13
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      64,
+      64
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      79
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      87,
+      79
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      81,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 16,
+    "host_period": 400,
+    "missed": 133,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "tx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 14,
+        "max_bank_wait": 0,
+        "missed": 66,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 14
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 13,
+        "max_bank_wait": 0,
+        "missed": 67,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 13
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      64,
+      64
+    ]
+  },
+  {
+    "bank_denials": [
+      491,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 4,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "tx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 3,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 1,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 4,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 128,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 16,
+    "workload": "two_full_duplex_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      0,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 0,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      3,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      0,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 0,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      3,
+      0
+    ],
+    "bytes_per_stream": 1,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 1,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 1,
+        "host_transfers": 1,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 1
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "sd_bounded_one_shot",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      0,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 0,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      82,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 80,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      0,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 27,
+    "host_period": 400,
+    "missed": 64,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 0,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 48,
+        "max_bank_wait": 0,
+        "missed": 32,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 48
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 48,
+        "max_bank_wait": 0,
+        "missed": 32,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 48
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      16,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_pairs_per_bank",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "bank_pinned",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      16,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 1,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "spread",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      1,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 27,
+    "host_period": 400,
+    "missed": 64,
+    "mode": "one_shared_pair",
+    "peak_bank_wait": 1,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 48,
+        "max_bank_wait": 0,
+        "missed": 32,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 48
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 48,
+        "max_bank_wait": 0,
+        "missed": 32,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 48
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "bank_denials": [
+      112,
+      0
+    ],
+    "bytes_per_stream": 80,
+    "failed_phases": 0,
+    "host_period": 400,
+    "missed": 0,
+    "mode": "two_shared_pairs",
+    "peak_bank_wait": 2,
+    "per_stream": [
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 1,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": 0,
+        "direction": "rx",
+        "endpoint": "memory",
+        "generated": 80,
+        "host_transfers": 0,
+        "max_bank_wait": 2,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      },
+      {
+        "bank": null,
+        "direction": "rx",
+        "endpoint": "host_register",
+        "generated": 80,
+        "host_transfers": 80,
+        "max_bank_wait": 0,
+        "missed": 0,
+        "outstanding": 0,
+        "period": 480,
+        "remaining_queued": 0,
+        "transferred": 80
+      }
+    ],
+    "placement": "same_bank",
+    "sampled_phases": 27,
+    "workload": "three_rx_sd_rate_continuous_hypothetical",
+    "worst_phase": [
+      0,
+      0,
+      1
+    ]
+  }
+]

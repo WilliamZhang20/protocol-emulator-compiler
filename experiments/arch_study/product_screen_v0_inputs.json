@@ -1,0 +1,14 @@
+{
+  "compiler_head": "33e9e96f884d6a5767dbd2976e9decdaeb5668f7",
+  "worktree_dirty": true,
+  "files": {
+    "backend/hardware/targets.py": "1ee1deb04b8b5e1511fd2015aa558b89df0ae4c003930f9ace26e729cbd1187f",
+    "backend/hardware/architecture.py": "e70ed8d699495f1c991671072b36db882abe9b2e1a0b0915c74ed449ab4be1b9",
+    "backend/mapping/router.py": "c7b1bec237ffd93918d0a42b50e326f0cf6e2806fe15a830eb213f95e37166c5",
+    "backend/lowering/frontend.py": "d888920bf7be2f33d0e495cdffd099540c35d3ee174f67755bb4b008c8f4df43",
+    "experiments/arch_study/sweep.py": "9b7d886717bc43d6c16cbd2319f0aad69f2fef22132dde378ee25186df460361",
+    "experiments/arch_study/groups_rrg.py": "883db9ce49224c07710671f61565472ad66c05327b9f85f55bb645554f3d8d3e",
+    "experiments/arch_study/product_screen_v0.py": "b537517640e082a4bdd4448867ba0d71770a7961e99560b280c4fc9167be1e5e",
+    "experiments/arch_study/combo_designs3.json": "c280764bc880729359c61f809366f68ae20198e01cea4cc976c7884f33a97009"
+  }
+}

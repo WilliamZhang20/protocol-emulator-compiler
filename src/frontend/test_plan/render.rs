@@ -211,6 +211,56 @@ impl Planner<'_, '_> {
         }
     }
 
+    /// ENTDAA is one controller-peer transaction, not a byte read followed by
+    /// a write: the target identity and assigned address share a bus session.
+    fn peer_entdaa(&self, expr: &Expr) -> Result<Option<Json>> {
+        let ExprKind::Call(callee, args) = &expr.kind else {
+            return Ok(None);
+        };
+        let ExprKind::Field(object, field) = &callee.kind else {
+            return Ok(None);
+        };
+        if field.text != "entdaa" {
+            return Ok(None);
+        }
+        let ExprKind::Name(target) = &object.kind else {
+            return Ok(None);
+        };
+        if !self.peers.contains_key(target) {
+            return Err(Error::new(object.span, format!("`{target}` is not an attached peer")));
+        }
+        if !args.is_empty() {
+            return Err(Error::new(expr.span, "`entdaa()` takes no arguments"));
+        }
+        Ok(Some(json!({ "op": "entdaa", "target": { "peer": target } })))
+    }
+
+    /// Target-initiated I3C requests are single bus-level actions from the
+    /// controller peer, like ENTDAA rather than byte-stream reads.
+    fn peer_i3c_request(&self, expr: &Expr) -> Result<Option<Json>> {
+        let ExprKind::Call(callee, args) = &expr.kind else {
+            return Ok(None);
+        };
+        let ExprKind::Field(object, field) = &callee.kind else {
+            return Ok(None);
+        };
+        let op = match field.text.as_str() {
+            "ibi" => "ibi",
+            "hotjoin" => "hotjoin",
+            _ => return Ok(None),
+        };
+        let ExprKind::Name(target) = &object.kind else {
+            return Ok(None);
+        };
+        if !self.peers.contains_key(target) {
+            return Err(Error::new(object.span, format!("`{target}` is not an attached peer")));
+        }
+        if !args.is_empty() {
+            return Err(Error::new(expr.span, format!("`{op}()` takes no arguments")));
+        }
+        Ok(Some(json!({ "op": op, "target": { "peer": target } })))
+    }
+
     fn packet_step(&self, expr: &Expr) -> Result<Option<Json>> {
         if let Some((target, args)) = self.endpoint(expr, "write_packet")? {
             let [arg] = args else {
@@ -388,7 +438,11 @@ impl Planner<'_, '_> {
                 return Ok(());
             }
             StmtKind::Expr(expr) => {
-                if let Some(step) = self.packet_step(expr)? {
+                if let Some(step) = self.peer_entdaa(expr)? {
+                    step
+                } else if let Some(step) = self.peer_i3c_request(expr)? {
+                    step
+                } else if let Some(step) = self.packet_step(expr)? {
                     step
                 } else if let Some((target, args)) = self.endpoint(expr, "write")? {
                     let [arg] = args else {
@@ -456,6 +510,18 @@ impl Planner<'_, '_> {
                     return Ok(());
                 }
                 let expected = self.bytes(expected)?;
+                if let Some(mut step) = self.peer_entdaa(actual)? {
+                    step["expect"] = json!(expected);
+                    step["line"] = json!(line);
+                    self.steps.push(step);
+                    return Ok(());
+                }
+                if let Some(mut step) = self.peer_i3c_request(actual)? {
+                    step["expect"] = json!(expected);
+                    step["line"] = json!(line);
+                    self.steps.push(step);
+                    return Ok(());
+                }
                 if let Some((target, args)) = self.endpoint(actual, "read")? {
                     let [count] = args else {
                         return Err(Error::new(

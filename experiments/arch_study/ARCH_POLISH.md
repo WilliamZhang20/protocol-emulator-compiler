@@ -135,6 +135,43 @@ The arrangements that lose programs lose the control-heavy ones (logic
 actors next to io, shifters and timers at once), which the proxy weighs
 lightly: keep the full mapper as the judge.
 
+### Corrected frontend and resource sweep (2026-12-02)
+
+The older 239-program table above is a historical same-resource study; it
+did not test the missing fourth shifter. After fixing `unknown signal open`,
+I redrew 1,000 lowerable held-out combinations (seed 13, without requiring
+them to fit A3H) and added the 29 single-program designs, including I3C.
+Demand weights in this corpus are sh-tc 11,462, io-sh 5,568 and io-tc 3,165.
+On the first 1,029-design corpus:
+
+| arrangement | mapped | failures |
+|---|---:|---|
+| A3H | 304 | 725 resource |
+| anneal0 | 304 | 725 resource |
+| **sh4tc5_anneal0** | **375** | 651 resource, 3 routing |
+| sh4tc5_anneal1 | 375 | 651 resource, 3 routing |
+
+The updated corpus has 1,030 designs (1,000 held-out plus 30 singles,
+including I3C). A3H and old anneal0 each map 305/1,030. Constraining the CRC
+to cell 6 found two four-shifter candidates that map all 30 singles and
+379/1,030 overall, with only 651 resource failures. The selected candidate
+has lower mean grid distance (1.261 vs 1.292) and window distance (0.013 vs
+0.014): `lg lg lg tc tc / tc crc sh io sh / sh io tc sh tc`. It places the
+linked shifter at cell 7. The CRC tile comments in `tile_crc.v` require a
+horizontal neighbor; `mesh.v` derives the actual east/west link from
+adjacency. This map is applied in RTL and the `mesh_3x5_sh4tc5_win` compiler
+target. All 32 images compile, and the main `chip_compiled_programs` pin
+regression passes. The separate I3C ENTDAA pin test still stops after five
+of its eight identity bytes; A3H's prior image has the same five-byte
+failure. The I3C source now gates generic capture with its address state,
+and the compiler resolves that FSM output as a directly placeable capture
+source. I3C transfer completion remains in protocol coverage. Results and
+candidates are saved in [arrange_map45_20261202.json](arrange_map45_20261202.json),
+[arrange_search_4sh5tc_crc6_20261202.json](arrange_search_4sh5tc_crc6_20261202.json),
+and [arrange_map45singles_crc6_20261202.json](arrange_map45singles_crc6_20261202.json).
+The mapping metric is not physical signoff; the selected arrangement still
+needs routed timing and DRC evaluation.
+
 On the die (`arrange.physical`: region centres between the SRAMs, chip pins
 all in the top-left strip x 30-191 µm, stream reader/writer bottom-left by
 bank 0), best orientation of each:

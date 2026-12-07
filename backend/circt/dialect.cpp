@@ -33,6 +33,7 @@ static bool nonnegativeI64(Operation *op, StringRef name) {
 #include "legacy_operations.h"
 #endif
 #include "source_operations.h"
+#include "fabric_operations.h"
 #include "window_operations.h"
 
 class SpatialDialect : public Dialect {
@@ -40,7 +41,8 @@ public:
   MLIR_DEFINE_EXPLICIT_INTERNAL_INLINE_TYPE_ID(SpatialDialect)
   explicit SpatialDialect(MLIRContext *ctx)
       : Dialect(getDialectNamespace(), ctx, TypeID::get<SpatialDialect>()) {
-    addOperations<ProtocolOp, MachineOp, FrontendProgramOp, FrontendItemOp, WindowTopologyOp, ParallelReceiveOp>();
+    addOperations<ProtocolOp, MachineOp, FrontendProgramOp, FrontendItemOp, WindowTopologyOp,
+                  ParallelReceiveOp, WindowCaptureOp>();
 #ifdef SPATIAL_ENABLE_LEGACY_OPS
     addOperations<FabricOp, SpiOp, ConfigWriteOp, PayloadOp, WorkloadGraphOp, GridRouteProblemOp, TargetGraphOp>();
 #endif

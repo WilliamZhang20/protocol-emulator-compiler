@@ -1,0 +1,480 @@
+{
+  "source": "resource_scenario_results.json",
+  "program_count": 1030,
+  "method": "independent per-program axis-capacity check; no placement/routing/ABI/functionality/PPA",
+  "fabric_constraint": "18 PE slots, one reserved for CRC, at most 17 generic resource slots",
+  "profiles": {
+    "candidate4_3x5": {
+      "generic_resource_slots": 14,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 15,
+      "fits_current_18_pe_fabric": true,
+      "mapped_capacity_upper_bound": 379,
+      "unmapped_capacity_count": 651,
+      "profile": {
+        "sh": 4,
+        "tc": 5,
+        "io": 2,
+        "logic": 3
+      }
+    },
+    "3x6_17_current": {
+      "generic_resource_slots": 16,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 17,
+      "fits_current_18_pe_fabric": true,
+      "mapped_capacity_upper_bound": 753,
+      "unmapped_capacity_count": 277,
+      "profile": {
+        "sh": 4,
+        "tc": 7,
+        "io": 2,
+        "logic": 3
+      }
+    },
+    "3x6_18_current": {
+      "generic_resource_slots": 17,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 18,
+      "fits_current_18_pe_fabric": true,
+      "mapped_capacity_upper_bound": 911,
+      "unmapped_capacity_count": 119,
+      "profile": {
+        "sh": 4,
+        "tc": 7,
+        "io": 3,
+        "logic": 3
+      }
+    },
+    "3x6_18_trade_logic_for_shifter": {
+      "generic_resource_slots": 17,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 18,
+      "fits_current_18_pe_fabric": true,
+      "mapped_capacity_upper_bound": 732,
+      "unmapped_capacity_count": 298,
+      "profile": {
+        "sh": 5,
+        "tc": 7,
+        "io": 3,
+        "logic": 2
+      }
+    },
+    "3x6_18_trade_io_for_shifter": {
+      "generic_resource_slots": 17,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 18,
+      "fits_current_18_pe_fabric": true,
+      "mapped_capacity_upper_bound": 803,
+      "unmapped_capacity_count": 227,
+      "profile": {
+        "sh": 5,
+        "tc": 7,
+        "io": 2,
+        "logic": 3
+      }
+    },
+    "3x6_18_trade_timer_for_shifter": {
+      "generic_resource_slots": 17,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 18,
+      "fits_current_18_pe_fabric": true,
+      "mapped_capacity_upper_bound": 493,
+      "unmapped_capacity_count": 537,
+      "profile": {
+        "sh": 5,
+        "tc": 6,
+        "io": 3,
+        "logic": 3
+      }
+    },
+    "hypothetical_3x6_plus_one_shifter_19PE": {
+      "generic_resource_slots": 18,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 19,
+      "fits_current_18_pe_fabric": false,
+      "mapped_capacity_upper_bound": 961,
+      "unmapped_capacity_count": 69,
+      "profile": {
+        "sh": 5,
+        "tc": 7,
+        "io": 3,
+        "logic": 3
+      }
+    },
+    "hypothetical_3x6_plus_two_generic_PEs_21PE": {
+      "generic_resource_slots": 20,
+      "crc_reserved_slots": 1,
+      "total_pe_slots": 21,
+      "fits_current_18_pe_fabric": false,
+      "mapped_capacity_upper_bound": 1030,
+      "unmapped_capacity_count": 0,
+      "profile": {
+        "sh": 6,
+        "tc": 7,
+        "io": 3,
+        "logic": 4
+      }
+    }
+  },
+  "candidate4_plus_one_resource_capacity_only": {
+    "sh": {
+      "profile": {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 3
+      },
+      "generic_resource_slots": 15,
+      "total_pe_slots": 16,
+      "mapped_capacity_upper_bound": 429
+    },
+    "tc": {
+      "profile": {
+        "sh": 4,
+        "tc": 6,
+        "io": 2,
+        "logic": 3
+      },
+      "generic_resource_slots": 15,
+      "total_pe_slots": 16,
+      "mapped_capacity_upper_bound": 443
+    },
+    "io": {
+      "profile": {
+        "sh": 4,
+        "tc": 5,
+        "io": 3,
+        "logic": 3
+      },
+      "generic_resource_slots": 15,
+      "total_pe_slots": 16,
+      "mapped_capacity_upper_bound": 379
+    },
+    "logic": {
+      "profile": {
+        "sh": 4,
+        "tc": 5,
+        "io": 2,
+        "logic": 4
+      },
+      "generic_resource_slots": 15,
+      "total_pe_slots": 16,
+      "mapped_capacity_upper_bound": 379
+    }
+  },
+  "candidate4_one_for_one_resource_swaps_capacity_only": {
+    "sh_to_tc": {
+      "profile": {
+        "sh": 3,
+        "tc": 6,
+        "io": 2,
+        "logic": 3
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 305
+    },
+    "sh_to_io": {
+      "profile": {
+        "sh": 3,
+        "tc": 5,
+        "io": 3,
+        "logic": 3
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 241
+    },
+    "sh_to_logic": {
+      "profile": {
+        "sh": 3,
+        "tc": 5,
+        "io": 2,
+        "logic": 4
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 241
+    },
+    "tc_to_sh": {
+      "profile": {
+        "sh": 5,
+        "tc": 4,
+        "io": 2,
+        "logic": 3
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 376
+    },
+    "tc_to_io": {
+      "profile": {
+        "sh": 4,
+        "tc": 4,
+        "io": 3,
+        "logic": 3
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 376
+    },
+    "tc_to_logic": {
+      "profile": {
+        "sh": 4,
+        "tc": 4,
+        "io": 2,
+        "logic": 4
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 376
+    },
+    "io_to_sh": {
+      "profile": {
+        "sh": 5,
+        "tc": 5,
+        "io": 1,
+        "logic": 3
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 286
+    },
+    "io_to_tc": {
+      "profile": {
+        "sh": 4,
+        "tc": 6,
+        "io": 1,
+        "logic": 3
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 286
+    },
+    "io_to_logic": {
+      "profile": {
+        "sh": 4,
+        "tc": 5,
+        "io": 1,
+        "logic": 4
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 286
+    },
+    "logic_to_sh": {
+      "profile": {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 2
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 424
+    },
+    "logic_to_tc": {
+      "profile": {
+        "sh": 4,
+        "tc": 6,
+        "io": 2,
+        "logic": 2
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 438
+    },
+    "logic_to_io": {
+      "profile": {
+        "sh": 4,
+        "tc": 5,
+        "io": 3,
+        "logic": 2
+      },
+      "generic_resource_slots": 14,
+      "total_pe_slots": 15,
+      "mapped_capacity_upper_bound": 374
+    }
+  },
+  "best_capacity_only_profile_by_generic_slot_budget": {
+    "0": {
+      "profile": {
+        "sh": 0,
+        "tc": 0,
+        "io": 0,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 0
+    },
+    "1": {
+      "profile": {
+        "sh": 0,
+        "tc": 1,
+        "io": 0,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 1
+    },
+    "2": {
+      "profile": {
+        "sh": 0,
+        "tc": 2,
+        "io": 0,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 2
+    },
+    "3": {
+      "profile": {
+        "sh": 1,
+        "tc": 1,
+        "io": 1,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 7
+    },
+    "4": {
+      "profile": {
+        "sh": 1,
+        "tc": 1,
+        "io": 1,
+        "logic": 1
+      },
+      "mapped_capacity_upper_bound": 8,
+      "tied_profiles": [
+        {
+          "sh": 1,
+          "tc": 2,
+          "io": 1,
+          "logic": 0
+        }
+      ]
+    },
+    "5": {
+      "profile": {
+        "sh": 2,
+        "tc": 2,
+        "io": 1,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 76
+    },
+    "6": {
+      "profile": {
+        "sh": 2,
+        "tc": 2,
+        "io": 1,
+        "logic": 1
+      },
+      "mapped_capacity_upper_bound": 78,
+      "tied_profiles": [
+        {
+          "sh": 2,
+          "tc": 3,
+          "io": 1,
+          "logic": 0
+        }
+      ]
+    },
+    "7": {
+      "profile": {
+        "sh": 3,
+        "tc": 3,
+        "io": 1,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 203
+    },
+    "8": {
+      "profile": {
+        "sh": 3,
+        "tc": 3,
+        "io": 2,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 227
+    },
+    "9": {
+      "profile": {
+        "sh": 4,
+        "tc": 4,
+        "io": 1,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 278
+    },
+    "10": {
+      "profile": {
+        "sh": 4,
+        "tc": 4,
+        "io": 2,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 365
+    },
+    "11": {
+      "profile": {
+        "sh": 4,
+        "tc": 4,
+        "io": 2,
+        "logic": 1
+      },
+      "mapped_capacity_upper_bound": 369
+    },
+    "12": {
+      "profile": {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 0
+      },
+      "mapped_capacity_upper_bound": 415
+    },
+    "13": {
+      "profile": {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 1
+      },
+      "mapped_capacity_upper_bound": 419
+    },
+    "14": {
+      "profile": {
+        "sh": 3,
+        "tc": 7,
+        "io": 2,
+        "logic": 2
+      },
+      "mapped_capacity_upper_bound": 495
+    },
+    "15": {
+      "profile": {
+        "sh": 4,
+        "tc": 7,
+        "io": 2,
+        "logic": 2
+      },
+      "mapped_capacity_upper_bound": 633
+    },
+    "16": {
+      "profile": {
+        "sh": 4,
+        "tc": 7,
+        "io": 2,
+        "logic": 3
+      },
+      "mapped_capacity_upper_bound": 753
+    },
+    "17": {
+      "profile": {
+        "sh": 4,
+        "tc": 7,
+        "io": 3,
+        "logic": 3
+      },
+      "mapped_capacity_upper_bound": 911
+    }
+  }
+}

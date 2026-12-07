@@ -1,0 +1,580 @@
+{
+  "polls": [
+    {
+      "delivered": 0,
+      "duration_cycles": 136,
+      "full": 0,
+      "overrun": 0,
+      "poll": 1,
+      "start_cycle": 885
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 148,
+      "full": 0,
+      "overrun": 0,
+      "poll": 2,
+      "start_cycle": 1021
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 160,
+      "full": 0,
+      "overrun": 0,
+      "poll": 3,
+      "start_cycle": 1169
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 160,
+      "full": 0,
+      "overrun": 0,
+      "poll": 4,
+      "start_cycle": 1329
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 160,
+      "full": 0,
+      "overrun": 0,
+      "poll": 5,
+      "start_cycle": 1489
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 136,
+      "full": 0,
+      "overrun": 0,
+      "poll": 1,
+      "start_cycle": 2676
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 94,
+      "full": 0,
+      "overrun": 0,
+      "poll": 2,
+      "start_cycle": 2812
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 3,
+      "start_cycle": 2906
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 4,
+      "start_cycle": 2965
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 5,
+      "start_cycle": 3024
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 6,
+      "start_cycle": 3083
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 7,
+      "start_cycle": 3142
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 8,
+      "start_cycle": 3201
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 9,
+      "start_cycle": 3260
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 10,
+      "start_cycle": 3319
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 11,
+      "start_cycle": 3378
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 12,
+      "start_cycle": 3437
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 86,
+      "full": 512,
+      "overrun": 0,
+      "poll": 13,
+      "start_cycle": 3496
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 14,
+      "start_cycle": 3582
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 15,
+      "start_cycle": 3641
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 16,
+      "start_cycle": 3700
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 17,
+      "start_cycle": 3759
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 18,
+      "start_cycle": 3818
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 19,
+      "start_cycle": 3877
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 20,
+      "start_cycle": 3936
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 21,
+      "start_cycle": 3995
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 22,
+      "start_cycle": 4054
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 136,
+      "full": 0,
+      "overrun": 0,
+      "poll": 1,
+      "start_cycle": 5073
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 94,
+      "full": 0,
+      "overrun": 0,
+      "poll": 2,
+      "start_cycle": 5209
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 3,
+      "start_cycle": 5303
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 4,
+      "start_cycle": 5362
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 5,
+      "start_cycle": 5421
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 6,
+      "start_cycle": 5480
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 7,
+      "start_cycle": 5539
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 8,
+      "start_cycle": 5598
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 86,
+      "full": 1024,
+      "overrun": 0,
+      "poll": 9,
+      "start_cycle": 5657
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 10,
+      "start_cycle": 5743
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 11,
+      "start_cycle": 5802
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 12,
+      "start_cycle": 5861
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 13,
+      "start_cycle": 5920
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 14,
+      "start_cycle": 5979
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 136,
+      "full": 0,
+      "overrun": 0,
+      "poll": 1,
+      "start_cycle": 6998
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 148,
+      "full": 0,
+      "overrun": 0,
+      "poll": 2,
+      "start_cycle": 7134
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 160,
+      "full": 0,
+      "overrun": 0,
+      "poll": 3,
+      "start_cycle": 7282
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 160,
+      "full": 0,
+      "overrun": 0,
+      "poll": 4,
+      "start_cycle": 7442
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 200,
+      "full": 1024,
+      "overrun": 0,
+      "poll": 5,
+      "start_cycle": 7602
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 200,
+      "full": 512,
+      "overrun": 0,
+      "poll": 6,
+      "start_cycle": 7802
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 200,
+      "full": 1024,
+      "overrun": 0,
+      "poll": 7,
+      "start_cycle": 8002
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 188,
+      "full": 0,
+      "overrun": 0,
+      "poll": 8,
+      "start_cycle": 8202
+    },
+    {
+      "delivered": 2,
+      "duration_cycles": 174,
+      "full": 1536,
+      "overrun": 0,
+      "poll": 9,
+      "start_cycle": 8390
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 10,
+      "start_cycle": 8564
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 11,
+      "start_cycle": 8623
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 12,
+      "start_cycle": 8682
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 13,
+      "start_cycle": 8741
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 86,
+      "full": 1024,
+      "overrun": 0,
+      "poll": 14,
+      "start_cycle": 8800
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 15,
+      "start_cycle": 8886
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 16,
+      "start_cycle": 8945
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 17,
+      "start_cycle": 9004
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 86,
+      "full": 512,
+      "overrun": 0,
+      "poll": 18,
+      "start_cycle": 9063
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 19,
+      "start_cycle": 9149
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 20,
+      "start_cycle": 9208
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 21,
+      "start_cycle": 9267
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 22,
+      "start_cycle": 9326
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 23,
+      "start_cycle": 9385
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 24,
+      "start_cycle": 9444
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 25,
+      "start_cycle": 9503
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 26,
+      "start_cycle": 9562
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 27,
+      "start_cycle": 9621
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 59,
+      "full": 0,
+      "overrun": 0,
+      "poll": 28,
+      "start_cycle": 9680
+    }
+  ],
+  "summary": {
+    "clock_hz": 50000000,
+    "duration_cycles": {
+      "max": 200,
+      "mean": 85.61,
+      "median": 59,
+      "min": 59,
+      "p90": 160
+    },
+    "interpretation": "Host loop time depends on link contention; this bounded finite traffic test is not a continuous-throughput guarantee and is not the earlier 2-RX+1-TX overrun case.",
+    "polls": 69,
+    "polls_by_delivered_bytes": {
+      "0": 61,
+      "1": 7,
+      "2": 1
+    },
+    "polls_over_160_cycles": 5,
+    "polls_with_overrun": 0,
+    "result": "chip_compiled_programs passed its finite compiled-program pin tests; the I3C test function was a filtered no-op for this CHIP_PROGRAM selection.",
+    "source": "combo_srx23_srx64_srx37.mesh_3x5_sh4tc5_win",
+    "test_command": "TRACE_HOST_SERVICE=1 CHIP_PROGRAM=combo_srx23_srx64_srx37 make sim SIM=verilator",
+    "trace_file": "rtl_host_trace.log",
+    "uart_3p125_mbaud_8n1_byte_period_cycles": 160
+  }
+}

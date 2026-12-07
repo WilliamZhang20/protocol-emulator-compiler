@@ -14,13 +14,58 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'experiments/heldout/sd_parallel_receive.spt'
 
 
+def without_spans(value):
+    if isinstance(value, dict):
+        return {key: without_spans(child) for key, child in value.items() if key != 'source_span'}
+    if isinstance(value, list):
+        return [without_spans(child) for child in value]
+    return value
+
+
 def main():
     target = contract_named('mesh_3x5_A3H_win')
     ir = model_ir(FRONTEND, SOURCE)
     op = next(x for x in ir['items'] if x['kind'] == 'parallel_receive')
     assert op['name'] == 'capture' and len(op['data']) == 4
+    typed = next(x for x in ir['fabric_ops'] if x['kind'] == 'window_capture')
+    assert typed['streams'] == ['_parallel_capture_d0', '_parallel_capture_d1', '_parallel_capture_d23']
+    assert typed['resources'] == {
+        'lane0_shifter': '_parallel_capture_lane0',
+        'lane1_shifter': '_parallel_capture_lane1',
+        'paired_shifter': '_parallel_capture_paired',
+        'timer': '_parallel_capture_twice',
+        'counter': '_parallel_capture_samples',
+    }
     assert not any(x['kind'] == 'resource' for x in ir['items'])
-    _, plan, interface, result = build(target, SOURCE)
+    assert sum(x['kind'] == 'resource' for x in ir['fabric_items']) == 5
+    assert sum(x['kind'] == 'register' for x in ir['fabric_items']) == 2
+    assert sum(x['kind'] == 'stream' and x['name'].startswith('_parallel_capture_')
+               for x in ir['fabric_items']) == 3
+    expanded, _ = expand(ir, FRONTEND)
+    reference, _ = expand(ir, FRONTEND, use_fabric=False)
+    generated = lambda design: [without_spans(x) for x in design['items']
+                                if x.get('name', '').startswith('_parallel_capture_') or x['kind'] == 'flags']
+    assert generated(expanded) == generated(reference)
+    generated_inputs = lambda design: sorted(
+        json.dumps(without_spans(x), sort_keys=True) for x in design['connections']['inputs']
+        if x.get('consumer', '').startswith('_parallel_capture_'))
+    assert generated_inputs(expanded) == generated_inputs(reference)
+    collision = copy.deepcopy(ir)
+    collision['items'].append({'kind': 'resource', 'name': typed['resources']['timer']})
+    try: expand(collision, FRONTEND)
+    except LowerError as error: assert 'collide' in str(error), str(error)
+    else: raise AssertionError('CIRCT expansion silently accepted a generated-name collision')
+    bits, plan, interface, result = build(target, SOURCE)
+    # CIRCT's typed window_capture lowering and the retained Python source
+    # reference must produce the same schedule and exact hardware image.
+    ref_bits, ref_plan, ref_interface, ref_result = build(target, SOURCE, use_circt_fabric=False)
+    assert bits == ref_bits
+    assert result['bits'] == ref_result['bits']
+    assert plan == ref_plan
+    assert interface == ref_interface
+    assert result['binding'] == ref_result['binding']
+    assert result['netlist'].blocks == ref_result['netlist'].blocks
+    assert result['netlist'].consumers == ref_result['netlist'].consumers
     assert len(plan['tests']) == 3 and len(interface['parallel_receivers']) == 1
     assert len(result['binding']) > 0
     assert decode_capture([0xA5], [0x5A], [0x38, 0x47, 0x80]) == bytes([0xA5, 0x5A, 0xC3, 0x96])

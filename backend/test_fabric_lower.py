@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'experiments/arch_s
 from target_catalog import logic_meshes, test_mesh
 from hardware.architecture import REGISTERS
 from build import FRONTEND, build, write
+from hardware.targets import logic_meshes as production_meshes
 from lowering.frontend import LowerError
 from mapping.router import MapError
 
@@ -159,6 +160,18 @@ def static_control(frontend):
     print('PASS static control (A1): LUT machines follow their machines; SWD one clock, I2C three')
 
 
+def generic_compare_capture(frontend):
+    """An FSM output can enable the generic word-tap compare capture."""
+    contract = next(c for c in production_meshes() if c['name'] == 'mesh_3x5_sh4tc5_win')
+    source = EXAMPLES / 'fabric' / 'i3c_sdr_target.spt'
+    _, _, _, result = build(contract, source, frontend)
+    nl = result['netlist']
+    sig = nl.signals[nl.words['capture_signal']]
+    assert sig['type'] == 'base' and sig['local'] is not None
+    assert nl.blocks[sig['block']]['kind'] == 'logic'
+    print('PASS generic compare capture from an actor output')
+
+
 def main():
     frontend = Path(os.environ.get('SPATIAL_FRONTEND', FRONTEND))
     rtl = os.environ.get('RTL_ROOT')
@@ -166,6 +179,7 @@ def main():
     if rtl:
         check_registers(rtl)
     static_control(frontend)
+    generic_compare_capture(frontend)
     for contract, must in [(test_mesh(), MUST_COMPILE)] + [(c, (MUST_COMPILE_LOGIC - HARDWARE_REFUSED.get(c['name'], set()))
                                                              | (MUST_COMPILE_HOST if c.get('host', {}).get('held_status')
                                                                 else set())

@@ -18,6 +18,7 @@ distance of every link, route hops, placement tries, cell use.
 """
 import itertools
 import json
+import os
 import random
 import sys
 from collections import Counter
@@ -29,8 +30,11 @@ from groups_rrg import GroupsRRG
 from variants import A3H, WINDOWS
 
 HERE = Path(__file__).resolve().parent
+STUDY_OUT = Path(os.environ.get('SPATIAL_STUDY_OUTPUT', HERE))
 R, C = 3, 5
 SHORT = {'sh': 'shifter', 'lg': 'logic', 'io': 'io', 'tc': 'timer', 'crc': 'crc'}
+BLOCK_KIND = {'io_out': 'io', 'io_drv': 'io', 'timer': 'tc', 'counter': 'tc', 'shifter': 'sh',
+              'crc': 'crc', 'logic': 'lg', 'fsm': 'ctl'}
 A3H_KINDS = ['sh', 'lg', 'io', 'lg', 'tc',
              'sh', 'crc', 'sh', 'tc', 'io',
              'tc', 'tc', 'lg', 'tc', 'tc']
@@ -53,6 +57,10 @@ def rc(c):
     return divmod(c, C)
 
 
+def kind(nl, block):
+    return 'mem' if block == '#wp' else BLOCK_KIND[nl.blocks[block]['kind']]
+
+
 def grid(a, b):
     (ra, ca), (rb, cb) = rc(a), rc(b)
     return abs(ra - rb) + abs(ca - cb)
@@ -64,37 +72,53 @@ def legal(k):
     return any(0 <= c + d < C and k[w + d] == 'sh' for d in (-1, 1))
 
 
-def proxy(k):
+def proxy(k, weights=None):
     """Grid steps a placer must cover for the census' frequent pairs, weighted
     by their link counts (census_all_windows_T2: sh-tc 1493, io-sh 919,
     io-tc 311): each shifter its own timer/counter (a matching), each
     shifter its nearest io, each io its nearest timer/counter."""
+    weights = weights or {'sh-tc': 1493, 'io-sh': 919, 'io-tc': 311}
     sh = [i for i, x in enumerate(k) if x == 'sh']
     tc = [i for i, x in enumerate(k) if x == 'tc']
     io = [i for i, x in enumerate(k) if x == 'io']
     match = min(sum(grid(s, t) for s, t in zip(sh, p)) for p in itertools.permutations(tc, len(sh)))
     sh_io = sum(min(grid(s, i) for i in io) for s in sh)
     io_tc = sum(min(grid(i, t) for t in tc) for i in io)
-    return 1493 * match / len(sh) + 919 * sh_io / len(sh) + 311 * io_tc / len(io)
+    return weights.get('sh-tc', 0) * match / len(sh) + \
+        weights.get('io-sh', 0) * sh_io / len(sh) + \
+        weights.get('io-tc', 0) * io_tc / len(io)
 
 
-def search(n=20000, seed=1, keep=6):
+def search(n=20000, seed=1, keep=6, base_kinds=None, weights=None, fixed_crc_cell=None):
     rng = random.Random(seed)
     best = {}
     for restart in range(8):
-        k = A3H_KINDS[:]
-        rng.shuffle(k)
-        while not legal(k):
+        k = list(base_kinds or A3H_KINDS)
+        if fixed_crc_cell is None:
             rng.shuffle(k)
-        cost = proxy(k); temp = 400.0
+            mutable = list(range(R * C))
+        else:
+            if k[fixed_crc_cell] != 'crc':
+                raise ValueError(f'fixed CRC cell {fixed_crc_cell} is not CRC')
+            mutable = [i for i in range(R * C) if i != fixed_crc_cell]
+            values = [k[i] for i in mutable]
+            rng.shuffle(values)
+            for i, v in zip(mutable, values):
+                k[i] = v
+        while not legal(k):
+            values = [k[i] for i in mutable]
+            rng.shuffle(values)
+            for i, v in zip(mutable, values):
+                k[i] = v
+        cost = proxy(k, weights); temp = 400.0
         for it in range(n):
-            a, b = rng.sample(range(R * C), 2)
+            a, b = rng.sample(mutable, 2)
             if k[a] == k[b]:
                 continue
             k[a], k[b] = k[b], k[a]
             if not legal(k):
                 k[a], k[b] = k[b], k[a]; continue
-            c2 = proxy(k)
+            c2 = proxy(k, weights)
             if c2 <= cost or rng.random() < pow(2.718, (cost - c2) / temp):
                 cost = c2
                 best.setdefault(tuple(k), cost)
@@ -138,7 +162,7 @@ def show(k):
     return '\n'.join('  ' + ' '.join(f'{x:>3s}' for x in k[r * C:(r + 1) * C]) for r in range(R))
 
 
-def evaluate(kinds, name, ds):
+def evaluate(kinds, name, ds, weights=None):
     from census import census_one
     rrg = rrg_of(kinds, name)
     res = {n: census_one(rrg, [d]) for n, d in sorted(ds.items())}
@@ -152,7 +176,7 @@ def evaluate(kinds, name, ds):
         for c, n in r['cells'].items():
             use[int(c)] += n
     fails = Counter(r['cls'] for r in res.values() if not r['ok'])
-    return dict(name=name, kinds=kinds, proxy=round(proxy(kinds)), programs=len(res), mapped=len(ok),
+    return dict(name=name, kinds=kinds, proxy=round(proxy(kinds, weights)), programs=len(res), mapped=len(ok),
                 failures=dict(fails), failed=[n for n, r in res.items() if not r['ok']],
                 mean_window=round(sum(r['dist'] for r in links) / len(links), 3),
                 mean_grid=round(sum(grid(*r['cells']) for r in links) / len(links), 3),
@@ -164,22 +188,131 @@ def evaluate(kinds, name, ds):
 def candidates():
     cs = {'A3H': A3H_KINDS}
     cs.update(HAND)
-    path = HERE / 'arrange_search.json'
+    path = STUDY_OUT / 'arrange_search.json'
+    if not path.exists():
+        path = HERE / 'arrange_search.json'
     if path.exists():
         for i, (k, cost) in enumerate(json.load(open(path))):
             cs[f'anneal{i}'] = k
+    path45 = STUDY_OUT / 'arrange_search_4sh5tc.json'
+    if not path45.exists():
+        path45 = HERE / 'arrange_search_4sh5tc.json'
+    if path45.exists():
+        for i, (k, cost) in enumerate(json.load(open(path45))):
+            cs[f'sh4tc5_anneal{i}'] = k
+    path_crc6 = STUDY_OUT / 'arrange_search_4sh5tc_crc6.json'
+    if path_crc6.exists():
+        for i, (k, cost) in enumerate(json.load(open(path_crc6))):
+            cs[f'crc6cand_{i}'] = k
     return cs
+
+
+def logical_links(nl):
+    """The mapper's logical links without requiring a particular cell count."""
+    links = []
+
+    def src(sig):
+        s = nl.signals[sig]
+        return s['block'] if s['type'] == 'base' else s['fsm'] if s['type'] == 'mux' else None
+
+    def read(sig, at):
+        s = nl.signals[sig]
+        if s['type'] == 'mux':
+            for alt in nl.mux_alts(sig):
+                if src(alt):
+                    links.append((src(alt), s['fsm']))
+        if src(sig) and at:
+            links.append((src(sig), at))
+
+    for c in nl.consumers:
+        read(c['sig'], c['block'])
+    for b, v in nl.blocks.items():
+        if v['kind'] == 'fsm':
+            for _, sig, _ in v['on']:
+                read(sig, b)
+    if nl.words and nl.words.get('capture_signal'):
+        sig = nl.words['capture_signal']
+        if sig in nl.signals and src(sig):
+            links.append((src(sig), '#wp'))
+    return links
+
+
+def demand_weights(ds):
+    """Count the common producer-consumer links in the corrected corpus."""
+    from mapping.router import Netlist
+    counts = Counter()
+    for d in ds.values():
+        nl = Netlist([d])
+        for a, b in logical_links(nl):
+            pair = '-'.join(sorted((kind(nl, a), kind(nl, b))))
+            if pair in ('sh-tc', 'io-sh', 'io-tc'):
+                counts[pair] += 1
+    return dict(counts)
 
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode == 'search':
+    if mode in ('search', 'search45'):
+        if mode == 'search45':
+            from sweep import designs, combo_designs
+            ds = dict(designs())
+            ds.update(combo_designs(1000, 13, '3', fit_resources=False))
+            weights = demand_weights(ds)
+            base = ['sh'] * 4 + ['tc'] * 5 + ['io'] * 2 + ['lg'] * 3 + ['crc']
+            found = search(n=20000, seed=45, keep=8, base_kinds=base, weights=weights)
+            json.dump(found, open(STUDY_OUT / 'arrange_search_4sh5tc.json', 'w'))
+            print('demand weights', weights)
+            for k, c in found:
+                print('sh4tc5', c); print(show(k))
+            sys.exit()
         for name, k in [('A3H', A3H_KINDS)] + list(HAND.items()):
             print(name, 'legal' if legal(k) else 'ILLEGAL', round(proxy(k))); print(show(k))
         found = search()
-        json.dump(found, open(HERE / 'arrange_search.json', 'w'))
+        json.dump(found, open(STUDY_OUT / 'arrange_search.json', 'w'))
         for k, c in found:
             print('anneal', c); print(show(k))
+    elif mode == 'search45fixed':
+        from sweep import designs, combo_designs
+        ds = dict(designs())
+        ds.update(combo_designs(1000, 13, '3', fit_resources=False))
+        weights = demand_weights(ds)
+        base = ['sh'] * 4 + ['tc'] * 5 + ['io'] * 2 + ['lg'] * 3 + ['crc']
+        base[6], base[14] = base[14], base[6]
+        found = search(n=20000, seed=46, keep=12, base_kinds=base, weights=weights, fixed_crc_cell=6)
+        json.dump(found, open(STUDY_OUT / 'arrange_search_4sh5tc_crc6.json', 'w'))
+        print('demand weights', weights)
+        for i, (k, cost) in enumerate(found):
+            print(f'crc6cand_{i} proxy {cost}'); print(show(k), flush=True)
+    elif mode == 'map45singles':
+        from sweep import designs
+        ds = dict(designs())
+        weights = demand_weights(ds)
+        path = STUDY_OUT / 'arrange_search_4sh5tc_crc6.json'
+        candidates_ = json.load(open(path))
+        out = {}
+        for i, (k, _) in enumerate(candidates_):
+            name = f'crc6cand_{i}'
+            out[name] = evaluate(k, name, ds, weights)
+            r = out[name]
+            native_failed = [n for n in r['failed'] if not n.startswith('combo_')]
+            print(name, f"mapped {r['mapped']}/{r['programs']} failures {r['failures']} native {native_failed}", flush=True)
+        json.dump(out, open(STUDY_OUT / 'arrange_map45singles_crc6.json', 'w'), indent=1, default=dict)
+    elif mode == 'map45':
+        from sweep import designs, combo_designs
+        ds = dict(designs())
+        ds.update(combo_designs(1000, 13, '3', fit_resources=False))
+        weights = demand_weights(ds)
+        cs = candidates()
+        names = sys.argv[2:] or ['A3H', 'anneal0', 'sh4tc5_anneal0', 'sh4tc5_anneal1']
+        out = {}
+        for n in names:
+            out[n] = evaluate(cs[n], n, ds, weights)
+            r = out[n]
+            print(n, f"proxy {r['proxy']} mapped {r['mapped']}/{r['programs']} window {r['mean_window']} "
+                     f"grid {r['mean_grid']} tries {r['mean_tries']} {r['failures']}", flush=True)
+            print(show(cs[n])); print('  ', r['grid_by_pair'])
+        json.dump(out, open(STUDY_OUT / f'arrange_map45_{"_".join(names)}.json', 'w'), indent=1, default=dict)
+        print('demand weights', weights)
     else:
         from sweep import designs, combo_designs
         ds = dict(designs()); ds.update(combo_designs(1000, 12, '2'))
@@ -192,7 +325,7 @@ if __name__ == '__main__':
             print(n, f"proxy {r['proxy']} mapped {r['mapped']}/{r['programs']} window {r['mean_window']} "
                      f"grid {r['mean_grid']} tries {r['mean_tries']} {r['failures']}", flush=True)
             print(show(cs[n])); print('  ', r['grid_by_pair'])
-        json.dump(out, open(HERE / f'arrange_map_{"_".join(names)}.json', 'w'), indent=1, default=dict)
+        json.dump(out, open(STUDY_OUT / f'arrange_map_{"_".join(names)}.json', 'w'), indent=1, default=dict)
 
 
 # Die geometry of windows-edge (46652730724): SRAMs at x 2.88-150 and

@@ -1,0 +1,8728 @@
+{
+  "programs": 1030,
+  "candidate4_failure_count": 651,
+  "candidate4_failure_axes_any": {
+    "sh": 119,
+    "tc": 601,
+    "io": 216,
+    "logic": 58
+  },
+  "candidate4_failure_axis_combinations": {
+    "sh+tc": 11,
+    "sh+tc+io+logic": 58,
+    "sh": 50,
+    "tc": 374,
+    "tc+io": 158
+  },
+  "failed_program_demand_histograms": {
+    "sh": {
+      "6": 11,
+      "5": 108,
+      "3": 244,
+      "4": 224,
+      "2": 64
+    },
+    "tc": {
+      "6": 75,
+      "7": 526,
+      "5": 50
+    },
+    "io": {
+      "2": 435,
+      "3": 216
+    },
+    "logic": {
+      "0": 61,
+      "4": 58,
+      "2": 308,
+      "3": 224
+    }
+  },
+  "profiles": {
+    "baseline_A3H": {
+      "sh": 3,
+      "tc": 6,
+      "io": 2,
+      "logic": 3,
+      "resource_only_mapped_upper_bound": 305
+    },
+    "candidate4": {
+      "sh": 4,
+      "tc": 5,
+      "io": 2,
+      "logic": 3,
+      "resource_only_mapped_upper_bound": 379
+    }
+  },
+  "capacity_only_optima": {
+    "14": [
+      {
+        "sh": 3,
+        "tc": 7,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 495
+      },
+      {
+        "sh": 4,
+        "tc": 6,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 438
+      },
+      {
+        "sh": 6,
+        "tc": 6,
+        "io": 2,
+        "logic": 0,
+        "mapped_upper_bound": 426
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 424
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 3,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 5,
+        "tc": 6,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 6,
+        "tc": 5,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 4,
+        "logic": 0,
+        "mapped_upper_bound": 415
+      },
+      {
+        "sh": 5,
+        "tc": 6,
+        "io": 3,
+        "logic": 0,
+        "mapped_upper_bound": 415
+      },
+      {
+        "sh": 5,
+        "tc": 7,
+        "io": 2,
+        "logic": 0,
+        "mapped_upper_bound": 415
+      },
+      {
+        "sh": 6,
+        "tc": 5,
+        "io": 3,
+        "logic": 0,
+        "mapped_upper_bound": 415
+      },
+      {
+        "sh": 7,
+        "tc": 5,
+        "io": 2,
+        "logic": 0,
+        "mapped_upper_bound": 415
+      },
+      {
+        "sh": 4,
+        "tc": 5,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 379
+      },
+      {
+        "sh": 4,
+        "tc": 4,
+        "io": 2,
+        "logic": 4,
+        "mapped_upper_bound": 376
+      },
+      {
+        "sh": 4,
+        "tc": 4,
+        "io": 3,
+        "logic": 3,
+        "mapped_upper_bound": 376
+      },
+      {
+        "sh": 5,
+        "tc": 4,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 376
+      },
+      {
+        "sh": 4,
+        "tc": 5,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 374
+      },
+      {
+        "sh": 4,
+        "tc": 4,
+        "io": 4,
+        "logic": 2,
+        "mapped_upper_bound": 373
+      },
+      {
+        "sh": 5,
+        "tc": 4,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 373
+      },
+      {
+        "sh": 6,
+        "tc": 4,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 373
+      }
+    ],
+    "15": [
+      {
+        "sh": 4,
+        "tc": 7,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 633
+      },
+      {
+        "sh": 3,
+        "tc": 7,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 544
+      },
+      {
+        "sh": 3,
+        "tc": 7,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 500
+      },
+      {
+        "sh": 3,
+        "tc": 8,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 495
+      },
+      {
+        "sh": 5,
+        "tc": 6,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 488
+      },
+      {
+        "sh": 4,
+        "tc": 6,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 443
+      },
+      {
+        "sh": 4,
+        "tc": 6,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 438
+      },
+      {
+        "sh": 6,
+        "tc": 6,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 430
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 429
+      },
+      {
+        "sh": 6,
+        "tc": 6,
+        "io": 3,
+        "logic": 0,
+        "mapped_upper_bound": 426
+      },
+      {
+        "sh": 6,
+        "tc": 7,
+        "io": 2,
+        "logic": 0,
+        "mapped_upper_bound": 426
+      },
+      {
+        "sh": 7,
+        "tc": 6,
+        "io": 2,
+        "logic": 0,
+        "mapped_upper_bound": 426
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 424
+      },
+      {
+        "sh": 6,
+        "tc": 5,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 424
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 4,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 5,
+        "tc": 6,
+        "io": 3,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 5,
+        "tc": 7,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 6,
+        "tc": 5,
+        "io": 3,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 7,
+        "tc": 5,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 419
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 5,
+        "logic": 0,
+        "mapped_upper_bound": 415
+      }
+    ],
+    "16": [
+      {
+        "sh": 4,
+        "tc": 7,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 753
+      },
+      {
+        "sh": 5,
+        "tc": 7,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 683
+      },
+      {
+        "sh": 4,
+        "tc": 7,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 682
+      },
+      {
+        "sh": 4,
+        "tc": 8,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 633
+      },
+      {
+        "sh": 3,
+        "tc": 7,
+        "io": 3,
+        "logic": 3,
+        "mapped_upper_bound": 549
+      },
+      {
+        "sh": 3,
+        "tc": 7,
+        "io": 4,
+        "logic": 2,
+        "mapped_upper_bound": 544
+      },
+      {
+        "sh": 3,
+        "tc": 8,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 544
+      },
+      {
+        "sh": 3,
+        "tc": 7,
+        "io": 2,
+        "logic": 4,
+        "mapped_upper_bound": 500
+      },
+      {
+        "sh": 3,
+        "tc": 8,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 500
+      },
+      {
+        "sh": 6,
+        "tc": 6,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 499
+      },
+      {
+        "sh": 3,
+        "tc": 9,
+        "io": 2,
+        "logic": 2,
+        "mapped_upper_bound": 495
+      },
+      {
+        "sh": 5,
+        "tc": 6,
+        "io": 2,
+        "logic": 3,
+        "mapped_upper_bound": 493
+      },
+      {
+        "sh": 5,
+        "tc": 6,
+        "io": 3,
+        "logic": 2,
+        "mapped_upper_bound": 488
+      },
+      {
+        "sh": 4,
+        "tc": 6,
+        "io": 2,
+        "logic": 4,
+        "mapped_upper_bound": 443
+      },
+      {
+        "sh": 4,
+        "tc": 6,
+        "io": 3,
+        "logic": 3,
+        "mapped_upper_bound": 443
+      },
+      {
+        "sh": 4,
+        "tc": 6,
+        "io": 4,
+        "logic": 2,
+        "mapped_upper_bound": 438
+      },
+      {
+        "sh": 6,
+        "tc": 6,
+        "io": 3,
+        "logic": 1,
+        "mapped_upper_bound": 430
+      },
+      {
+        "sh": 6,
+        "tc": 7,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 430
+      },
+      {
+        "sh": 7,
+        "tc": 6,
+        "io": 2,
+        "logic": 1,
+        "mapped_upper_bound": 430
+      },
+      {
+        "sh": 5,
+        "tc": 5,
+        "io": 2,
+        "logic": 4,
+        "mapped_upper_bound": 429
+      }
+    ]
+  },
+  "interpretation": "Capacity-only upper bounds; counts exact actor blocks and IO capacities, but ignores placement topology, routing, CRC adjacency, dynamic-slot constraints, and physical area/timing.",
+  "program_demands": {
+    "crc_link_trace": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 0,
+      "io": 1,
+      "io_out": 1,
+      "io_drv": 1
+    },
+    "ethernet_rx": {
+      "sh": 1,
+      "tc": 2,
+      "logic": 1,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 0
+    },
+    "ethernet_tx_coded": {
+      "sh": 1,
+      "tc": 4,
+      "logic": 1,
+      "io": 1,
+      "io_out": 1,
+      "io_drv": 2
+    },
+    "i2c_target": {
+      "sh": 1,
+      "tc": 0,
+      "logic": 2,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "i2c_target_rw": {
+      "sh": 2,
+      "tc": 0,
+      "logic": 3,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 1
+    },
+    "i2c_uart_tx": {
+      "sh": 2,
+      "tc": 1,
+      "logic": 2,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "i3c_sdr_target": {
+      "sh": 2,
+      "tc": 0,
+      "logic": 3,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 1
+    },
+    "jtag": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "loopback": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "memory_bandwidth": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 1
+    },
+    "memory_bandwidth_bit2": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 1
+    },
+    "memory_bandwidth_fast": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 1
+    },
+    "protocol_control": {
+      "sh": 0,
+      "tc": 1,
+      "logic": 0,
+      "io": 0,
+      "io_out": 0,
+      "io_drv": 0
+    },
+    "protocol_control_controller": {
+      "sh": 1,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 1
+    },
+    "protocol_control_extended_actor": {
+      "sh": 1,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 1
+    },
+    "protocol_control_extended_actor_fast": {
+      "sh": 0,
+      "tc": 2,
+      "logic": 0,
+      "io": 0,
+      "io_out": 0,
+      "io_drv": 0
+    },
+    "ps2": {
+      "sh": 1,
+      "tc": 0,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 0
+    },
+    "ps2_host": {
+      "sh": 2,
+      "tc": 1,
+      "logic": 2,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "spi": {
+      "sh": 1,
+      "tc": 5,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 3
+    },
+    "spi_target": {
+      "sh": 2,
+      "tc": 0,
+      "logic": 1,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 1
+    },
+    "stored_bytes": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 1
+    },
+    "swd": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 2,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "uart": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "uart_pair_rx": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "uart_pair_tx": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "uart_trio": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "usb": {
+      "sh": 1,
+      "tc": 3,
+      "logic": 3,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "usb_device": {
+      "sh": 2,
+      "tc": 5,
+      "logic": 3,
+      "io": 1,
+      "io_out": 3,
+      "io_drv": 2
+    },
+    "usb_device_in": {
+      "sh": 2,
+      "tc": 5,
+      "logic": 3,
+      "io": 1,
+      "io_out": 3,
+      "io_drv": 2
+    },
+    "usb_device_rx": {
+      "sh": 1,
+      "tc": 1,
+      "logic": 1,
+      "io": 1,
+      "io_out": 3,
+      "io_drv": 0
+    },
+    "combo_sfull23_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_spi1h8_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_stx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull37_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull16_spi0h5_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx23_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_stx16_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx37_srx64_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull16_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h5_sfull37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx64_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_stx16_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_stx23_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_spi1h8_sfull16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull23_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull16_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx16_spi1h8_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx16_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull64_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_srx16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_stx16_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx16_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx23_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_spi1h5_srx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx37_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx16_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx64_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull64_stx16_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_spi0h8_sfull37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_stx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx64_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx64_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx16_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_spi1h5_stx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_srx37_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull16_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h5_sfull23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull16_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_sfull37_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx37_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi0h8_srx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull64_sfull23_sfull64": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_srx37_spi1h8_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull23_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull37_spi0h8_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_stx37_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull37_spi1h8_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx23_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx64_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx23_spi1h8_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_spi1h8_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull37_spi0h5_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_srx37_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_sfull23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_sfull64_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx37_sfull64_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull37_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx16_sfull37_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx23_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_spi1h8_stx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_spi1h5_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx23_spi1h5_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx37_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx64_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h5_srx23_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_srx16_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_spi1h8_stx23_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_sfull64_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_sfull23_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h5_srx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi0h5_stx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull64_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx37_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx37_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_srx23_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_spi0h5_sfull23_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_srx64_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull16_spi0h5_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull64_spi1h8_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_spi0h5_sfull37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx37_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull64_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull16_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx37_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx64_spi0h8_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull64_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h5_sfull37_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi0h5_sfull16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_spi0h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx16_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull23_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h5_stx37_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_stx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx64_spi1h5_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_sfull37_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx64_sfull37_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h8_sfull37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx64_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx16_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx16_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx23_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx23_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx37_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull64_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx64_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull23_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx37_sfull64_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_sfull16_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull16_srx64_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_spi0h5_stx16_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx23_sfull37_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull37_sfull16_stx23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx23_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx16_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx37_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull16_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_srx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx64_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull23_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_srx64_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_sfull16_spi1h5_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull64_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx64_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx37_spi0h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_srx16_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_spi1h8_srx64_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx16_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx23_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull64_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_stx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx23_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h5_stx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h5_stx37_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx37_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_srx16_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx64_stx64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_stx64_spi1h8_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_srx23_spi0h8_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx23_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_stx37_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull23_stx16_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx37_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi1h8_stx64_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_stx37_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_srx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull37_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull23_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx64_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx37_stx23_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx64_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx16_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx64_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx64_spi0h8_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx64_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx23_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull16_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx23_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h5_stx23_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_stx16_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_spi1h5_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_spi1h5_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h8_srx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx16_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx64_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx64_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull37_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h8_sfull16_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull16_spi0h5_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_sfull23_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx16_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx64_srx37_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull16_srx64_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull23_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx23_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx16_stx23_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h8_stx37": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_sfull64_stx23_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_spi0h8_srx23_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx16_stx23_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx23_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx64_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx16_spi0h5_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull16_stx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull23_stx37_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx16_srx64_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_srx64_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_srx16_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx37_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx23_stx64_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull16_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull64_spi1h5_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx64_srx64_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_sfull16_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx37_sfull37_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_stx37_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx37_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_sfull37_stx16_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_srx23_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx37_srx64_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_stx23_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull37_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_sfull64_sfull23": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_srx37_sfull64_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_srx16_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx16_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull37_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull37_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx23_sfull23_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull16_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h5_stx23_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_stx64_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h5_sfull23_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx64_stx23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h8_stx16_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx16_stx64_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx64_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull64_spi1h8_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull23_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_srx16_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_spi1h8_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx64_stx64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx23_srx16_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx16_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull16_stx37_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx37_sfull23_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_sfull23_sfull16_srx37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx23_stx64_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_spi0h8_stx37_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_stx16_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull16_sfull37_stx37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx16_stx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx64_spi1h8_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx37_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx23_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi0h8_stx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi1h5_stx16_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h8_sfull64_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull37_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx37_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h5_srx23_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull37_spi0h8_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull23_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull37_stx23_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx37_sfull64_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_spi1h8_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx64_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h5_sfull23_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_stx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx37_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_stx64_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_stx64_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx23_srx37_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h8_stx37_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull64_spi0h5_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull16_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_sfull16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx64_spi0h8_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx16_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_srx16_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_stx16_spi0h5_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx16_spi1h5_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx23_stx16_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull23_sfull64_stx64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_spi1h8_stx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull37_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_stx16_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx23_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx23_spi0h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_srx16_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h8_srx16_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h5_srx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull16_stx23_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull23_sfull37_spi1h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx16_sfull23_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_sfull23_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull64_stx64_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx16_spi1h5_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_spi0h5_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx64_sfull23_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull37_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull23_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx37_stx23_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx16_sfull23_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx23_srx16_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx37_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull23_spi0h8_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx16_srx16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull23_stx37_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_spi1h8_srx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi1h8_stx37_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx16_spi1h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull23_sfull64_srx64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx16_spi0h8_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx64_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h5_srx16_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_stx16_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_sfull23_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx64_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_stx23_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull16_stx37_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_sfull37_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h5_srx23_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_srx64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull37_srx23_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx23_srx16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_srx16_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull23_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_srx16_sfull37_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_stx37_sfull37_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_sfull37_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h5_stx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx23_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_spi0h5_stx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx23_spi1h5_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx16_stx64_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx23_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_spi0h8_stx23_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_sfull37_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx23_stx16_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h5_stx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_stx37_sfull37_srx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx37_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_srx64_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx37_srx23_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_spi1h5_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx37_stx16_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx37_spi1h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull37_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h5_srx64_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_spi0h5_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull64_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx16_sfull16_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_srx16_srx64_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx23_stx37_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_srx23_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx37_srx37_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull37_sfull64_spi0h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx16_stx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_stx16_spi0h5_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx37_srx37_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_spi0h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_stx23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_spi1h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx23_spi1h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_spi0h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_sfull16_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx23_spi0h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_sfull16_sfull16_spi1h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_srx37_spi1h8_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull64_srx23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_stx16_stx16_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_spi0h8_stx16_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx37_spi1h8": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull16_stx16": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_spi1h5_srx16_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull23_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx37_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_sfull16_stx37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx23_spi0h8_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull64_srx16_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx16_stx64_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_srx37_srx64": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_spi0h8_srx64_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_stx37_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h8_sfull23_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull37_sfull23_sfull16": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_stx37_sfull23_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull23_stx37_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx37_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull64_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_stx16_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx64_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_srx64_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx16_srx37_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_stx64_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx37_spi0h8_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx64_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_stx64_srx23_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull37_stx64_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_spi0h8_srx23_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx64_sfull37_srx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull23_sfull23_srx64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx37_srx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_sfull16_stx37_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx23_srx37_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_srx64": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull64_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx23_srx16_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_srx37_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull16_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx64_sfull16_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx23_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_srx23": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx37_stx16_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx23_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull23_spi0h8_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx64_spi0h5_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull64_srx16_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_srx64_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_stx23": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 0,
+      "io_drv": 2
+    },
+    "combo_stx37_sfull16_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx16_spi0h5_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h5_srx37_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull16_spi1h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi0h8_stx16": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 3,
+      "io_drv": 4
+    },
+    "combo_srx23_spi0h5": {
+      "sh": 2,
+      "tc": 6,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 3
+    },
+    "combo_stx16_sfull23_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull37_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_spi1h8_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_srx23_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h5_stx16_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_spi1h5_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx64_stx64_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull64_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx23_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull64_sfull23_srx23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_spi1h5_sfull23_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx23_sfull64_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull23_spi1h5_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx37_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull37_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_srx37_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx16_spi0h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx64_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx23_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx64_stx64_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_sfull16_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx37_stx64_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx64_spi0h8_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx64_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx23_stx64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h8_srx37_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx64_spi1h5_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_sfull37_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_stx16_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx23_stx23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_sfull16_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_srx23_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx23_srx16_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx23_spi0h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_spi1h5_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull16_sfull23_spi0h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx16_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx64_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_srx16_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_sfull64_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h5_sfull16_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_stx16_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h8_sfull16_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx16_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_stx37_sfull64_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull23_sfull16_sfull16": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_stx23_spi0h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx23_stx16_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_srx23_spi1h8_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx37_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_stx64_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_sfull37_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_spi1h8_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx23_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_spi0h5_stx37_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx16_spi1h8_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx37_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_spi0h5_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx37_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull16_spi1h8_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull37_sfull23_spi1h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_srx37_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h8_sfull64_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_stx37_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx23_srx16_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx64_sfull16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h5_srx16_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx16_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull64_sfull37_spi0h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx16_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx16_spi0h8_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_sfull64_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_sfull23_spi1h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx64_sfull37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull64_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx37_stx23_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_sfull23_sfull16_stx23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx23_stx16_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_srx23_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull16_stx64_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx16_spi1h5_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_sfull23_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx37_sfull64_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_spi0h5_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_spi1h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_spi1h5_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull23_stx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull64_srx23_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_spi1h5_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_srx16_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull37_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h5_stx16_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_stx64_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_srx23_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx37_sfull23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull37_stx23_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx23_srx64_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx16_srx16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull23_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_stx37_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx23_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx23_spi0h5_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull64_stx23_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull64_srx37_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx64_spi1h8_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx23_srx23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx23_srx16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull37_spi1h8_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx23_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h5_stx37_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_srx64_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx16_spi0h5_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_srx37_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h8_stx23_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull64_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx23_spi1h8_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_srx16_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_spi1h8_sfull16_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx64_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h8_srx64_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_spi1h8_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx37_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_sfull37_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx37_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_spi1h8_stx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx23_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_sfull23_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h8_sfull64_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull16_sfull37_spi0h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx16_spi1h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_stx23_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx16_srx23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_spi0h5_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_srx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull16_spi1h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx37_stx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 1
+    },
+    "combo_sfull37_spi1h5_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx23_spi1h5_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_stx64_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h8_srx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_srx23_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx37_spi1h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull64_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_srx64_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h8_stx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx37_spi0h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull64_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_srx64_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull23_stx37_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_sfull37_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull16_sfull37_sfull64": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_srx64_sfull23_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx16_srx64_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_stx64_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx16_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx23_sfull37_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx64_sfull37_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx64_stx23_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h8_sfull23_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_srx23_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx23_spi0h5_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx64_stx37_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull23_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull16_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h8_sfull37_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_stx16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx23_stx64_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_spi0h5_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx37_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_spi1h5_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx23_stx64_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_srx23_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx37_stx23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h5_srx37_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull37_stx23_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_srx23_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull37_sfull23_sfull64": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_sfull64_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h8_sfull23_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_stx64_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h5_sfull64_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull23_stx23_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx64_spi1h5_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_stx37_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_srx64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx64_stx23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx37_srx37": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_spi0h5_sfull64_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx37_srx16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx64_sfull37_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull37_sfull16_sfull23": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_spi1h8_sfull16_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx64_spi1h8_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull23_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_srx23_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_sfull37_spi0h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx16_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx16_srx23_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h8_stx23_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_stx64_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_srx37_sfull37_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx16_sfull37_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx37_sfull64_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx37_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx37_sfull64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx64_stx16_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_srx37_srx16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx16_stx23_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_sfull16_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_sfull23_stx23_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx16_srx16_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h8_srx16_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_spi0h5_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_sfull37_stx23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_sfull23_srx64_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_stx16_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx16_srx16_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull64_spi0h5_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx64_sfull37_sfull16": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_sfull64_stx23_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_spi0h8_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx23_spi0h8_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_sfull37_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_spi0h8_stx64_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_stx23_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_stx37_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull16_sfull16_sfull16": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_spi1h8_stx23_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull64_stx64_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx64_stx16_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_srx16_stx16_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_stx37_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx23_spi0h5_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull37_stx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_spi1h5_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_spi0h5_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h8_sfull64_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_stx64_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull37_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_srx16_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull16_spi1h5_stx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_spi1h5_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx64_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx23_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_spi1h8_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx37_srx16_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx23_spi0h5_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_stx64_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_spi0h8_stx37_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull23_srx16_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h5_srx37_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx64_spi0h5_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx23_srx64_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h5_stx64_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx16_stx23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull64_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx64_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx16_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull16_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull37_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_sfull16_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx23_srx64_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull23_stx64_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx23_srx37_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_stx37_srx16_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h8_sfull16_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx64_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_stx16_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx23_stx16_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_sfull37_spi1h8_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_spi0h8_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_srx64_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx64_srx23_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx37_stx37_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx23_sfull64_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_spi0h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx64_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull16_sfull64_srx16": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx16_sfull37_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h5_sfull64_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx23_sfull64_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_sfull37_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx64_sfull64_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_srx16_srx16_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_sfull64_srx16_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi0h8_stx16_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx16_srx23_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx37_spi0h8_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_srx23_sfull16_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_spi0h8_stx37_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_stx23_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h5_stx16_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_stx23_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx23_sfull64_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx16_stx16_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx37_stx23_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull16_spi1h5_srx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_stx23_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx64_srx37_stx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx64_spi1h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx23_spi1h8_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_sfull64_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx37_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h8_stx23_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull16_sfull37_sfull23": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_sfull37_stx23_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_sfull37_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_spi1h8_srx16_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx23_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_spi0h8_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h8_sfull64_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi0h8_stx23_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull64_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx23_spi0h8_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx37_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx37_sfull37_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull64_spi0h5_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_spi0h5_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_sfull16_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx23_stx37_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull37_srx64_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_srx64_sfull64_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_stx23_spi0h8_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx23_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull23_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx16_srx37_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx64_stx37_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull16_stx64_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx16_spi0h8_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_sfull16_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx64_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull64_sfull64_spi1h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx16_spi0h5_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_stx23_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_sfull37_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx64_stx64_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_srx23_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_srx37_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h8_srx37_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx37_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull23_spi1h8_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx64_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_spi0h8_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull23_sfull16_srx23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_spi0h5_srx64_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull16_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_stx16_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx64_sfull23_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_srx23_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx23_sfull16_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h8_srx37_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull23_stx23_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx64_sfull16_sfull16": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx23_sfull23_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx16_stx37_srx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h5_sfull16_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_srx64_stx64_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi0h8_stx23_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx16_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx23_sfull23_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx23_sfull64_stx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h8_srx37_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull23_stx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx16_spi1h5_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_srx64_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx64_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_srx23_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx37_sfull16": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_sfull16_srx64_sfull16": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_sfull23_spi1h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_spi1h5_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx64_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_spi1h5_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_sfull37_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_stx16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx37_spi1h8_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx37_sfull16_stx23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx16_stx16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull64_sfull37_srx37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx64_spi1h5_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi1h8_stx64_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_stx37_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull16_spi0h8_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_srx23_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_spi1h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull16_sfull37_sfull37": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_spi1h5_srx64_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx64_stx37_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_spi0h8_srx64_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_spi1h5_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx16_stx64_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_sfull23_stx16_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx23_srx16_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi1h8_stx64_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h5_srx16_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull23_sfull64_spi0h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull64_srx37_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_sfull37_sfull23_spi0h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx23_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx64_srx16": {
+      "sh": 2,
+      "tc": 2,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 0
+    },
+    "combo_stx64_stx37_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx64_srx23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_sfull37_srx64_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull64_stx64_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx37_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h5_stx64_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h5_sfull16_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_stx23_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull37_spi1h5_sfull16": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx16_spi0h8_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull37_srx16_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_sfull23_sfull16_spi1h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_sfull16_stx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx64_sfull64_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull37_stx16_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_sfull23_srx23_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_sfull23_stx37_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx37_sfull37_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx23_stx64_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_stx37_stx37_sfull16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx16_spi0h8_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx64_sfull37_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_stx37_srx23_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_sfull37_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h5_srx64_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_sfull16_sfull64": {
+      "sh": 6,
+      "tc": 6,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 3
+    },
+    "combo_spi1h5_stx64_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx37_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull64_stx23_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_stx23_sfull23_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_sfull64_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_stx37_srx16_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx64_spi0h8_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_srx23_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx16_stx23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_spi1h8_stx16_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull16_srx37_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_stx23_sfull37_srx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_stx23_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull16_sfull16_spi0h8": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_stx23_spi0h8_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_stx23_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_stx37_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_sfull64_spi1h8_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h5_sfull37_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx64_stx23_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx23_sfull37_srx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx16_srx64_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_stx37_srx16_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_spi1h8_stx64_srx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_stx37_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull23_stx23_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_srx64_sfull16_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx64_sfull64_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull64_stx16_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx23_sfull37_sfull64": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx23_srx64_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_srx16_srx16_sfull64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_spi1h8_stx23_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull23_srx64_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_spi1h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h8_sfull64_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx64_sfull23_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx64_stx23_sfull37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_srx37_srx37_stx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_srx64_spi1h5_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull23_spi0h8_sfull37": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull23_spi0h8_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull37_srx37_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h8_srx37_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx16_sfull16_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_stx23_spi1h8_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull37_srx64_spi1h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx64_sfull64_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx37_spi0h5_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi0h8_stx37_sfull64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h8_stx16_sfull16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_srx37_srx37_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_sfull23_stx16_sfull37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_spi0h8_srx23_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_spi1h5_sfull23_srx16": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi1h5_srx37_stx23": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_stx23_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_stx64_spi1h5_stx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx64_spi0h5_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx64_spi1h5_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull64_sfull64_spi0h5": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_sfull23_srx16_stx64": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_spi0h8_sfull64_sfull23": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi0h8_srx16_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx64_stx16_srx64": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_sfull37_srx64_spi0h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_stx23_stx16": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_srx64_srx16_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx64_spi0h5_srx64": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_srx16_stx64_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx37_srx16_spi1h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_stx37_stx64_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_sfull23_sfull16_stx37": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 4,
+      "io_drv": 3
+    },
+    "combo_spi1h8_sfull37_stx64": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi0h5_srx37_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_stx37_spi1h8_stx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_spi1h5_sfull37_srx23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_srx16_sfull37_stx37": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 2
+    },
+    "combo_stx37_stx64_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 2,
+      "io_drv": 2
+    },
+    "combo_stx64_stx16_stx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 0,
+      "io_drv": 3
+    },
+    "combo_srx23_spi1h5_srx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_spi0h5_sfull23_srx37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_spi0h5_srx37_sfull23": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull64_srx23_sfull23": {
+      "sh": 5,
+      "tc": 5,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 2
+    },
+    "combo_srx37_srx16_srx23": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 0
+    },
+    "combo_srx64_spi1h8_sfull37": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_stx37_sfull64_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 3,
+      "io_out": 5,
+      "io_drv": 5
+    },
+    "combo_spi1h5_stx64_stx37": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 3,
+      "io_out": 3,
+      "io_drv": 5
+    },
+    "combo_stx37_stx16_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx23_stx16_srx37": {
+      "sh": 3,
+      "tc": 3,
+      "logic": 0,
+      "io": 1,
+      "io_out": 4,
+      "io_drv": 1
+    },
+    "combo_stx16_stx16_sfull23": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 2,
+      "io_drv": 3
+    },
+    "combo_srx16_stx23_spi0h5": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_srx23_sfull23_srx16": {
+      "sh": 4,
+      "tc": 4,
+      "logic": 0,
+      "io": 2,
+      "io_out": 6,
+      "io_drv": 1
+    },
+    "combo_srx37_srx23_spi0h8": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 3
+    },
+    "combo_sfull23_srx16_spi0h5": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    },
+    "combo_sfull37_spi1h8_sfull64": {
+      "sh": 5,
+      "tc": 7,
+      "logic": 4,
+      "io": 3,
+      "io_out": 7,
+      "io_drv": 5
+    },
+    "combo_spi1h8_stx23_srx16": {
+      "sh": 3,
+      "tc": 7,
+      "logic": 2,
+      "io": 2,
+      "io_out": 5,
+      "io_drv": 4
+    },
+    "combo_sfull23_srx64_spi1h8": {
+      "sh": 4,
+      "tc": 7,
+      "logic": 3,
+      "io": 2,
+      "io_out": 7,
+      "io_drv": 4
+    }
+  }
+}

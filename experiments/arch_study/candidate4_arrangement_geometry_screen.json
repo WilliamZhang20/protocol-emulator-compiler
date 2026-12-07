@@ -1,0 +1,593 @@
+{
+  "compiler_git_head": "33e9e96f884d6a5767dbd2976e9decdaeb5668f7",
+  "compiler_worktree_dirty": true,
+  "cross_reference": {
+    "full_1030_map_file": "arrange_map45_20261202.json",
+    "single_program_map_file": "arrange_map45singles_crc6_20261202.json"
+  },
+  "demand_weights": {
+    "io-sh": 5506,
+    "io-tc": 3145,
+    "sh-tc": 11376
+  },
+  "inputs_sha256": {
+    "arrange.py": "6a8b65ced99d55f279b3c49da58fe071158c6d9e13d63a123a1d669f577d91da",
+    "arrange_map45_20261202.json": "233fb1b2af2f43bd65336b7ab00501e685baa0301280565f51f6533e86f3c32f",
+    "arrange_map45singles_crc6_20261202.json": "40c952e460d1ed30b6f41e77a7cc356893295c17d7a6cd0d035457fe3a66e76a",
+    "arrange_search_4sh5tc_crc6_20261202.json": "1cea7684d8f4e25ab5b61d93417d5b89ca07aa290c1a9057033f2baf803bd708",
+    "backend/circt/dialect.cpp": "815e576d9cb77034ac8d6e6ffe7f74c611f41bfa54edf6fc688fbf0fbfb85650",
+    "backend/circt/frontend_bridge.cpp": "05cda56c30524fb4d8a77b2463e69d3f8479798ecc3af20d9aa5ebde10c65009",
+    "backend/lowering/frontend.py": "d888920bf7be2f33d0e495cdffd099540c35d3ee174f67755bb4b008c8f4df43",
+    "combo_designs3.json": "c280764bc880729359c61f809366f68ae20198e01cea4cc976c7884f33a97009",
+    "compare_candidate4_arrangements.py": "3c6edd968bbac8647f5e83dcb5d7878498789af00212e86f0b364a9c64b9533c",
+    "experiments/arch_study/product_screen_v0_inputs.json": "6c2767d73f16125c504a69d3e57ca2f7046a8bb8d0c86118984530d7396adc04",
+    "experiments/arch_study/sweep.py": "9b7d886717bc43d6c16cbd2319f0aad69f2fef22132dde378ee25186df460361",
+    "external/libspatial_frontend_anneal0.so": "95f5653e28116b6b3c7d3fbe313940a29e57dc3d199089cb86aeb3ecc6772cdb",
+    "external/spatial-frontend-container-wrapper": "f52c30f9dc6e62cde639cf9dd4c51e89accef86a108cbb78bd3a8de669da5f1a",
+    "target/debug/spatial": "ad16af266a8a3818a5db503bbd1762a77f550ca326c35a027d504f6b6825435a"
+  },
+  "limitations": [
+    "1,000 cached generated combinations only; named standalone programs are not included in this run",
+    "not a physical placement, congestion, timing, routing, or signoff result",
+    "pad and stream locations are fixed approximations from the historical die geometry",
+    "Anneal0-LR rebalances are a controlled compiler screen, not applied to RTL"
+  ],
+  "method": "compiler mapping plus fixed mesh-region-centre Manhattan-distance proxy",
+  "rows": {
+    "anneal0_lr_tc10_to_sh": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "io",
+        "tc",
+        "tc",
+        "tc",
+        "tc",
+        "sh",
+        "sh",
+        "crc",
+        "lg",
+        "lg",
+        "sh",
+        "io",
+        "sh",
+        "tc",
+        "lg"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.781,
+      "mean_window_distance": 0.134,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 473,
+          "mapped": 349,
+          "pad_um": 697,
+          "stream_um": 444
+        },
+        "1": {
+          "link_um": 473,
+          "mapped": 349,
+          "pad_um": 1538,
+          "stream_um": 1096
+        },
+        "2": {
+          "link_um": 473,
+          "mapped": 349,
+          "pad_um": 675,
+          "stream_um": 615
+        },
+        "3": {
+          "link_um": 473,
+          "mapped": 349,
+          "pad_um": 1516,
+          "stream_um": 1267
+        }
+      },
+      "programs": 1000,
+      "proxy": 38664
+    },
+    "anneal0_lr_tc13_to_sh": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "io",
+        "tc",
+        "tc",
+        "tc",
+        "tc",
+        "sh",
+        "sh",
+        "crc",
+        "lg",
+        "lg",
+        "tc",
+        "io",
+        "sh",
+        "sh",
+        "lg"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 2.017,
+      "mean_window_distance": 0.265,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 529,
+          "mapped": 349,
+          "pad_um": 702,
+          "stream_um": 521
+        },
+        "1": {
+          "link_um": 529,
+          "mapped": 349,
+          "pad_um": 1539,
+          "stream_um": 1030
+        },
+        "2": {
+          "link_um": 529,
+          "mapped": 349,
+          "pad_um": 674,
+          "stream_um": 681
+        },
+        "3": {
+          "link_um": 529,
+          "mapped": 349,
+          "pad_um": 1511,
+          "stream_um": 1190
+        }
+      },
+      "programs": 1000,
+      "proxy": 27092
+    },
+    "anneal0_lr_tc1_to_sh": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "io",
+        "sh",
+        "tc",
+        "tc",
+        "tc",
+        "sh",
+        "sh",
+        "crc",
+        "lg",
+        "lg",
+        "tc",
+        "io",
+        "sh",
+        "tc",
+        "lg"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.442,
+      "mean_window_distance": 0.13,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 390,
+          "mapped": 349,
+          "pad_um": 729,
+          "stream_um": 580
+        },
+        "1": {
+          "link_um": 390,
+          "mapped": 349,
+          "pad_um": 1546,
+          "stream_um": 1083
+        },
+        "2": {
+          "link_um": 390,
+          "mapped": 349,
+          "pad_um": 667,
+          "stream_um": 628
+        },
+        "3": {
+          "link_um": 390,
+          "mapped": 349,
+          "pad_um": 1484,
+          "stream_um": 1131
+        }
+      },
+      "programs": 1000,
+      "proxy": 27288
+    },
+    "anneal0_lr_tc2_to_sh": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "io",
+        "tc",
+        "sh",
+        "tc",
+        "tc",
+        "sh",
+        "sh",
+        "crc",
+        "lg",
+        "lg",
+        "tc",
+        "io",
+        "sh",
+        "tc",
+        "lg"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.297,
+      "mean_window_distance": 0.066,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 344,
+          "mapped": 349,
+          "pad_um": 719,
+          "stream_um": 556
+        },
+        "1": {
+          "link_um": 344,
+          "mapped": 349,
+          "pad_um": 1544,
+          "stream_um": 1069
+        },
+        "2": {
+          "link_um": 344,
+          "mapped": 349,
+          "pad_um": 669,
+          "stream_um": 642
+        },
+        "3": {
+          "link_um": 344,
+          "mapped": 349,
+          "pad_um": 1494,
+          "stream_um": 1155
+        }
+      },
+      "programs": 1000,
+      "proxy": 21404
+    },
+    "anneal0_lr_tc3_to_sh": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "io",
+        "tc",
+        "tc",
+        "sh",
+        "tc",
+        "sh",
+        "sh",
+        "crc",
+        "lg",
+        "lg",
+        "tc",
+        "io",
+        "sh",
+        "tc",
+        "lg"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.37,
+      "mean_window_distance": 0.069,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 365,
+          "mapped": 349,
+          "pad_um": 712,
+          "stream_um": 601
+        },
+        "1": {
+          "link_um": 365,
+          "mapped": 349,
+          "pad_um": 1542,
+          "stream_um": 1040
+        },
+        "2": {
+          "link_um": 365,
+          "mapped": 349,
+          "pad_um": 671,
+          "stream_um": 671
+        },
+        "3": {
+          "link_um": 365,
+          "mapped": 349,
+          "pad_um": 1501,
+          "stream_um": 1110
+        }
+      },
+      "programs": 1000,
+      "proxy": 22780
+    },
+    "anneal0_lr_tc4_to_sh": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "io",
+        "tc",
+        "tc",
+        "tc",
+        "sh",
+        "sh",
+        "sh",
+        "crc",
+        "lg",
+        "lg",
+        "tc",
+        "io",
+        "sh",
+        "tc",
+        "lg"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.455,
+      "mean_window_distance": 0.045,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 387,
+          "mapped": 349,
+          "pad_um": 702,
+          "stream_um": 606
+        },
+        "1": {
+          "link_um": 387,
+          "mapped": 349,
+          "pad_um": 1539,
+          "stream_um": 1006
+        },
+        "2": {
+          "link_um": 387,
+          "mapped": 349,
+          "pad_um": 674,
+          "stream_um": 705
+        },
+        "3": {
+          "link_um": 387,
+          "mapped": 349,
+          "pad_um": 1511,
+          "stream_um": 1105
+        }
+      },
+      "programs": 1000,
+      "proxy": 24156
+    },
+    "crc6cand_3": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "lg",
+        "lg",
+        "lg",
+        "sh",
+        "tc",
+        "tc",
+        "crc",
+        "sh",
+        "io",
+        "sh",
+        "sh",
+        "io",
+        "tc",
+        "tc",
+        "tc"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.256,
+      "mean_window_distance": 0.0,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 326,
+          "mapped": 349,
+          "pad_um": 1242,
+          "stream_um": 950
+        },
+        "1": {
+          "link_um": 326,
+          "mapped": 349,
+          "pad_um": 1184,
+          "stream_um": 743
+        },
+        "2": {
+          "link_um": 326,
+          "mapped": 349,
+          "pad_um": 1029,
+          "stream_um": 968
+        },
+        "3": {
+          "link_um": 326,
+          "mapped": 349,
+          "pad_um": 971,
+          "stream_um": 761
+        }
+      },
+      "programs": 1000,
+      "proxy": 20027
+    },
+    "crc6cand_4": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "lg",
+        "lg",
+        "lg",
+        "tc",
+        "tc",
+        "tc",
+        "crc",
+        "sh",
+        "io",
+        "sh",
+        "sh",
+        "io",
+        "tc",
+        "sh",
+        "tc"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.225,
+      "mean_window_distance": 0.0,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 1229,
+          "stream_um": 787
+        },
+        "1": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 1216,
+          "stream_um": 695
+        },
+        "2": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 997,
+          "stream_um": 1016
+        },
+        "3": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 984,
+          "stream_um": 924
+        }
+      },
+      "programs": 1000,
+      "proxy": 20027
+    },
+    "deltas_candidate4_minus_alternate": {
+      "as_drawn_link_um": -8,
+      "best_orientation_link_um": -8,
+      "mean_grid_steps_per_link": -0.031
+    },
+    "p10_current": {
+      "failures": {
+        "resources": 651
+      },
+      "kinds": [
+        "lg",
+        "lg",
+        "lg",
+        "tc",
+        "tc",
+        "tc",
+        "crc",
+        "sh",
+        "io",
+        "sh",
+        "sh",
+        "io",
+        "tc",
+        "sh",
+        "tc"
+      ],
+      "mapped": 349,
+      "mean_grid_steps_per_link": 1.225,
+      "mean_window_distance": 0.0,
+      "physical_region_center_screen_by_orientation": {
+        "0": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 1229,
+          "stream_um": 787
+        },
+        "1": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 1216,
+          "stream_um": 695
+        },
+        "2": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 997,
+          "stream_um": 1016
+        },
+        "3": {
+          "link_um": 318,
+          "mapped": 349,
+          "pad_um": 984,
+          "stream_um": 924
+        }
+      },
+      "programs": 1000,
+      "proxy": 20027
+    }
+  },
+  "supplemental_mapping_screens": {
+    "concurrent_flexibility_cases": {
+      "demand_weights": {
+        "io-sh": 19,
+        "io-tc": 9,
+        "sh-tc": 34
+      },
+      "input_names": [
+        "combo_srx16_srx64_stx23",
+        "combo_stx23_stx16_srx37",
+        "combo_srx64_stx64_srx16",
+        "combo_srx37_spi1h8_stx37"
+      ],
+      "results": {
+        "anneal0_lr_tc2_to_sh": {
+          "failed": [
+            "combo_srx37_spi1h8_stx37"
+          ],
+          "failures": {
+            "resources": 1
+          },
+          "mapped": 3,
+          "mean_grid_steps_per_link": 1.244,
+          "mean_window_distance": 0.024,
+          "total": 4
+        },
+        "p10_current": {
+          "failed": [
+            "combo_srx37_spi1h8_stx37"
+          ],
+          "failures": {
+            "resources": 1
+          },
+          "mapped": 3,
+          "mean_grid_steps_per_link": 1.22,
+          "mean_window_distance": 0.0,
+          "total": 4
+        }
+      }
+    },
+    "scope_limit": "These mapping and compiler-distance screens do not establish RTL pin behavior, GL behavior, physical fit, timing, congestion, routing, or signoff.",
+    "standalone_workloads": {
+      "demand_weights": {
+        "io-sh": 65,
+        "io-tc": 20,
+        "sh-tc": 86
+      },
+      "input": "PRODUCT_SCREEN_V0 named standalone list (30 workloads); not product-approved",
+      "results": {
+        "anneal0_lr_tc2_to_sh": {
+          "failures": {},
+          "mapped": 30,
+          "mean_grid_steps_per_link": 2.013,
+          "mean_window_distance": 0.365,
+          "total": 30
+        },
+        "p10_current": {
+          "failures": {},
+          "mapped": 30,
+          "mean_grid_steps_per_link": 1.748,
+          "mean_window_distance": 0.193,
+          "total": 30
+        }
+      }
+    },
+    "status": "compiler-only; no RTL or physical placement was changed",
+    "toolchain": {
+      "circt_frontend": "built from current source against /scratch CIRCT firtool-1.164.0 and run in LibreLane container",
+      "compiler_git_head": "33e9e96f884d6a5767dbd2976e9decdaeb5668f7",
+      "compiler_worktree_dirty": true,
+      "frontend": "target/debug/spatial; built from current source"
+    }
+  }
+}

@@ -212,6 +212,16 @@ public:
           if (!input || !inputPins.count(input.getValue().str()))
             return emitOpError("parallel receiver inputs must be declared input pins");
         }
+      } else if (child.getName().getStringRef() == "spatial.window.capture") {
+        auto pin = child.getAttrOfType<StringAttr>("clock");
+        auto inputs = child.getAttrOfType<ArrayAttr>("inputs");
+        if (!pin || !inputs || !inputPins.count(pin.getValue().str()))
+          return emitOpError("window capture clock must be a declared input pin");
+        for (auto raw : inputs) {
+          auto input = dyn_cast<StringAttr>(raw);
+          if (!input || !inputPins.count(input.getValue().str()))
+            return emitOpError("window capture inputs must be declared input pins");
+        }
       } else if (!isa<FrontendItemOp, MachineOp, ProtocolOp>(child))
         return emitOpError("body contains an unsupported operation");
     }

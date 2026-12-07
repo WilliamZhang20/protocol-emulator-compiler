@@ -1,0 +1,458 @@
+{
+  "label": "regression-derived exploratory screen; not product-approved or weighted",
+  "candidate4_target": "mesh_3x5_sh4tc5_win",
+  "expanded_target": "mesh_3x6_sh4tc7_io3_abi_win_T2",
+  "single_programs": [
+    "crc_link_trace",
+    "ethernet_rx",
+    "ethernet_tx_coded",
+    "i2c_target",
+    "i2c_target_rw",
+    "i2c_uart_tx",
+    "i3c_sdr_target",
+    "jtag",
+    "loopback",
+    "memory_bandwidth",
+    "memory_bandwidth_bit2",
+    "memory_bandwidth_fast",
+    "protocol_control",
+    "protocol_control_controller",
+    "protocol_control_extended_actor",
+    "protocol_control_extended_actor_fast",
+    "ps2",
+    "ps2_host",
+    "spi",
+    "spi_target",
+    "stored_bytes",
+    "swd",
+    "uart",
+    "uart_pair_rx",
+    "uart_pair_tx",
+    "uart_trio",
+    "usb",
+    "usb_device",
+    "usb_device_in",
+    "usb_device_rx"
+  ],
+  "concurrent_cases": [
+    "combo_srx16_srx64_stx23",
+    "combo_stx23_stx16_srx37",
+    "combo_srx64_stx64_srx16",
+    "combo_srx37_spi1h8_stx37"
+  ],
+  "n": 34,
+  "results": {
+    "candidate4_3x5": {
+      "crc_link_trace": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ethernet_rx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ethernet_tx_coded": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i2c_target": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i2c_target_rw": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i2c_uart_tx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i3c_sdr_target": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "jtag": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "loopback": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "memory_bandwidth": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "memory_bandwidth_bit2": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "memory_bandwidth_fast": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control_controller": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control_extended_actor": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control_extended_actor_fast": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ps2": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ps2_host": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "spi": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "spi_target": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "stored_bytes": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "swd": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart_pair_rx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart_pair_tx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart_trio": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "usb": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 2
+      },
+      "usb_device": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "usb_device_in": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "usb_device_rx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_srx16_srx64_stx23": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_stx23_stx16_srx37": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_srx64_stx64_srx16": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_srx37_spi1h8_stx37": {
+        "ok": false,
+        "class": "resources",
+        "reason": "resources: not enough timer 6 > 5, timer + counter 7 > 5 (merged)",
+        "tries": 0
+      }
+    },
+    "generic_3x6_abi": {
+      "crc_link_trace": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ethernet_rx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ethernet_tx_coded": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i2c_target": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i2c_target_rw": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 12
+      },
+      "i2c_uart_tx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "i3c_sdr_target": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 269
+      },
+      "jtag": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "loopback": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "memory_bandwidth": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "memory_bandwidth_bit2": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "memory_bandwidth_fast": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control_controller": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control_extended_actor": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "protocol_control_extended_actor_fast": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ps2": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "ps2_host": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "spi": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "spi_target": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "stored_bytes": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "swd": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart_pair_rx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart_pair_tx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "uart_trio": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "usb": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 42
+      },
+      "usb_device": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "usb_device_in": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "usb_device_rx": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_srx16_srx64_stx23": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_stx23_stx16_srx37": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_srx64_stx64_srx16": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      },
+      "combo_srx37_spi1h8_stx37": {
+        "ok": true,
+        "class": null,
+        "reason": null,
+        "tries": 1
+      }
+    }
+  }
+}

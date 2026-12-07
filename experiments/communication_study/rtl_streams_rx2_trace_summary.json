@@ -1,0 +1,69 @@
+{
+  "baud": "3.125 Mbaud UART, 50 MHz fabric clock, 160 clocks per 8N1 byte",
+  "contract": "mesh_3x5_sh4tc5_win",
+  "host_polls": 5,
+  "note": "I3C test entrypoint was filtered to a no-op by CHIP_PROGRAM and is not part of this result.",
+  "overrun_seen_at_cycle": 1782,
+  "poll_durations_cycles": [
+    136,
+    156,
+    240,
+    198,
+    188
+  ],
+  "poll_starts_cycles": [
+    864,
+    1000,
+    1156,
+    1396,
+    1594
+  ],
+  "polls": [
+    {
+      "delivered": 0,
+      "duration_cycles": 136,
+      "full_mask": 0,
+      "overrun_mask": 0,
+      "poll": 1,
+      "start_cycle": 864
+    },
+    {
+      "delivered": 0,
+      "duration_cycles": 156,
+      "full_mask": 0,
+      "overrun_mask": 0,
+      "poll": 2,
+      "start_cycle": 1000
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 240,
+      "full_mask": 512,
+      "overrun_mask": 0,
+      "poll": 3,
+      "start_cycle": 1156
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 198,
+      "full_mask": 512,
+      "overrun_mask": 0,
+      "poll": 4,
+      "start_cycle": 1396
+    },
+    {
+      "delivered": 1,
+      "duration_cycles": 188,
+      "full_mask": 512,
+      "overrun_mask": 512,
+      "poll": 5,
+      "start_cycle": 1594
+    }
+  ],
+  "polls_over_160_cycles": 3,
+  "reproduced_with": "TRACE_HOST_SERVICE=1 CHIP_PROGRAM=streams_rx2 make sim SIM=verilator",
+  "result": "FAIL: host RX overrun on cell 9 (mask 0x0200)",
+  "source": "experiments/arch_study/programs/streams_rx2.spt",
+  "test": "receive on two links while answering on a third",
+  "topology": "recv0 -> SRAM writer; recv1 -> host-held RX at cell 9; send -> SRAM reader"
+}

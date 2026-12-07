@@ -1,0 +1,2113 @@
+[
+  {
+    "bit_nets": 8,
+    "bit_sink_edges": 9,
+    "cells": [
+      2,
+      5,
+      7,
+      8,
+      10
+    ],
+    "declared_streams": {
+      "recv": {
+        "port": "writer"
+      },
+      "send": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 2,
+      "timer": 2
+    },
+    "program": "uart",
+    "source": "examples/uart.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "uart/rx_fall",
+        2
+      ],
+      [
+        "uart/receiver.stop",
+        1
+      ],
+      [
+        "uart/rx",
+        1
+      ]
+    ],
+    "tracks": 1,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "uart",
+      "rx2_shifter": null,
+      "rx_shifter": "uart/receiver",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "uart/sender",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 8,
+    "bit_sink_edges": 9,
+    "cells": [
+      2,
+      5,
+      7,
+      8,
+      10
+    ],
+    "declared_streams": {
+      "recv": {
+        "port": "writer"
+      },
+      "send": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 2,
+      "timer": 2
+    },
+    "program": "uart",
+    "source": "examples/uart.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "uart/rx_fall",
+        2
+      ],
+      [
+        "uart/receiver.stop",
+        1
+      ],
+      [
+        "uart/rx",
+        1
+      ]
+    ],
+    "tracks": 1,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "uart",
+      "rx2_shifter": null,
+      "rx_shifter": "uart/receiver",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "uart/sender",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 15,
+    "bit_sink_edges": 22,
+    "cells": [
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "transfer": {
+        "args": {
+          "data": "reader"
+        },
+        "returns": "writer"
+      }
+    },
+    "max_bit_fanout": 3,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 1,
+      "timer": 5
+    },
+    "program": "spi_controller",
+    "source": "examples/spi.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "spi/begin",
+        3
+      ],
+      [
+        "spi/bits.active",
+        3
+      ],
+      [
+        "spi/cs_off.tick",
+        3
+      ]
+    ],
+    "tracks": 3,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "spi",
+      "rx2_shifter": null,
+      "rx_shifter": "spi/bits",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "spi/bits",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 15,
+    "bit_sink_edges": 22,
+    "cells": [
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "transfer": {
+        "args": {
+          "data": "reader"
+        },
+        "returns": "writer"
+      }
+    },
+    "max_bit_fanout": 3,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 1,
+      "timer": 5
+    },
+    "program": "spi_controller",
+    "source": "examples/spi.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "spi/begin",
+        3
+      ],
+      [
+        "spi/bits.active",
+        3
+      ],
+      [
+        "spi/cs_off.tick",
+        3
+      ]
+    ],
+    "tracks": 3,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "spi",
+      "rx2_shifter": null,
+      "rx_shifter": "spi/bits",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "spi/bits",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 7,
+    "bit_sink_edges": 11,
+    "cells": [
+      2,
+      3,
+      5,
+      7,
+      9
+    ],
+    "declared_streams": {
+      "frames": {
+        "port": "writer"
+      },
+      "reply": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 4,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 1,
+      "shifter": 2
+    },
+    "program": "spi_target",
+    "source": "examples/spi_target.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "spi_target/cs",
+        4
+      ],
+      [
+        "spi_target/cs_fall",
+        2
+      ],
+      [
+        "spi_target/_logic0.q0",
+        1
+      ]
+    ],
+    "tracks": 5,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "spi_target",
+      "rx2_shifter": null,
+      "rx_shifter": "spi_target/rx",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "spi_target/tx",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 7,
+    "bit_sink_edges": 11,
+    "cells": [
+      2,
+      3,
+      5,
+      7,
+      9
+    ],
+    "declared_streams": {
+      "frames": {
+        "port": "writer"
+      },
+      "reply": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 4,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 1,
+      "shifter": 2
+    },
+    "program": "spi_target",
+    "source": "examples/spi_target.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "spi_target/cs",
+        4
+      ],
+      [
+        "spi_target/cs_fall",
+        2
+      ],
+      [
+        "spi_target/_logic0.q0",
+        1
+      ]
+    ],
+    "tracks": 5,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "spi_target",
+      "rx2_shifter": null,
+      "rx_shifter": "spi_target/rx",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "spi_target/tx",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 15,
+    "bit_sink_edges": 16,
+    "cells": [
+      1,
+      2,
+      3,
+      7,
+      9
+    ],
+    "declared_streams": {
+      "data": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 1
+    },
+    "program": "i2c_target",
+    "source": "examples/fabric/i2c_target.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "i2c_target/scl_fall",
+        2
+      ],
+      [
+        "#match",
+        1
+      ],
+      [
+        "#mismatch",
+        1
+      ]
+    ],
+    "tracks": 4,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "cmp_mask": 255,
+      "cmp_value": 144,
+      "design": "i2c_target",
+      "gate": "rx",
+      "rx2_shifter": null,
+      "rx_shifter": "i2c_target/rx",
+      "tap": "rx",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "gate"
+    }
+  },
+  {
+    "bit_nets": 15,
+    "bit_sink_edges": 16,
+    "cells": [
+      1,
+      2,
+      3,
+      7,
+      9
+    ],
+    "declared_streams": {
+      "data": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 1
+    },
+    "program": "i2c_target",
+    "source": "examples/fabric/i2c_target.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "i2c_target/scl_fall",
+        2
+      ],
+      [
+        "#match",
+        1
+      ],
+      [
+        "#mismatch",
+        1
+      ]
+    ],
+    "tracks": 4,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "cmp_mask": 255,
+      "cmp_value": 144,
+      "design": "i2c_target",
+      "gate": "rx",
+      "rx2_shifter": null,
+      "rx_shifter": "i2c_target/rx",
+      "tap": "rx",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "gate"
+    }
+  },
+  {
+    "bit_nets": 16,
+    "bit_sink_edges": 24,
+    "cells": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      12
+    ],
+    "declared_streams": {
+      "data": {
+        "port": "writer"
+      },
+      "reply": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 4,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 3,
+      "shifter": 2
+    },
+    "program": "i2c_target_rw",
+    "source": "examples/i2c_target_rw.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "i2c_target_rw/scl_fall",
+        4
+      ],
+      [
+        "#match",
+        2
+      ],
+      [
+        "i2c_target_rw/scl_rise",
+        2
+      ]
+    ],
+    "tracks": 9,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "cmp_mask": 254,
+      "cmp_value": 144,
+      "design": "i2c_target_rw",
+      "gate": "rx",
+      "rx2_shifter": null,
+      "rx_shifter": "i2c_target_rw/rx",
+      "tap": "rx",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "i2c_target_rw/tx",
+      "writer": "gate"
+    }
+  },
+  {
+    "bit_nets": 16,
+    "bit_sink_edges": 24,
+    "cells": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      12
+    ],
+    "declared_streams": {
+      "data": {
+        "port": "writer"
+      },
+      "reply": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 4,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 3,
+      "shifter": 2
+    },
+    "program": "i2c_target_rw",
+    "source": "examples/i2c_target_rw.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "i2c_target_rw/scl_fall",
+        4
+      ],
+      [
+        "#match",
+        2
+      ],
+      [
+        "i2c_target_rw/scl_rise",
+        2
+      ]
+    ],
+    "tracks": 9,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "cmp_mask": 254,
+      "cmp_value": 144,
+      "design": "i2c_target_rw",
+      "gate": "rx",
+      "rx2_shifter": null,
+      "rx_shifter": "i2c_target_rw/rx",
+      "tap": "rx",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "i2c_target_rw/tx",
+      "writer": "gate"
+    }
+  },
+  {
+    "bit_nets": 9,
+    "bit_sink_edges": 13,
+    "cells": [
+      0,
+      2,
+      7,
+      8,
+      9,
+      13
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "scan8": {
+        "args": {
+          "tdi": "value",
+          "tms": "value"
+        },
+        "returns": "writer"
+      },
+      "step": {
+        "args": {
+          "tdi": "value",
+          "tms": "value"
+        },
+        "returns": "writer"
+      }
+    },
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "shifter": 2,
+      "timer": 2
+    },
+    "program": "jtag",
+    "source": "examples/jtag.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "jtag/clock.fall",
+        2
+      ],
+      [
+        "jtag/data.active",
+        2
+      ],
+      [
+        "jtag/data.stop",
+        2
+      ]
+    ],
+    "tracks": 3,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "jtag",
+      "rx2_shifter": null,
+      "rx_shifter": "jtag/data",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 9,
+    "bit_sink_edges": 13,
+    "cells": [
+      0,
+      2,
+      7,
+      8,
+      9,
+      13
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "scan8": {
+        "args": {
+          "tdi": "value",
+          "tms": "value"
+        },
+        "returns": "writer"
+      },
+      "step": {
+        "args": {
+          "tdi": "value",
+          "tms": "value"
+        },
+        "returns": "writer"
+      }
+    },
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "shifter": 2,
+      "timer": 2
+    },
+    "program": "jtag",
+    "source": "examples/jtag.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "jtag/clock.fall",
+        2
+      ],
+      [
+        "jtag/data.active",
+        2
+      ],
+      [
+        "jtag/data.stop",
+        2
+      ]
+    ],
+    "tracks": 3,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "jtag",
+      "rx2_shifter": null,
+      "rx_shifter": "jtag/data",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 14,
+    "bit_sink_edges": 15,
+    "cells": [
+      2,
+      3,
+      7,
+      8,
+      9,
+      12
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "receive5": {
+        "args": {},
+        "returns": "writer"
+      },
+      "receive6": {
+        "args": {},
+        "returns": "writer"
+      },
+      "receive8": {
+        "args": {},
+        "returns": "writer"
+      },
+      "send1": {
+        "args": {
+          "value": "value"
+        },
+        "returns": null
+      },
+      "send8": {
+        "args": {
+          "value": "value"
+        },
+        "returns": null
+      }
+    },
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "swd",
+    "source": "examples/swd.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "swd/clock.fall",
+        2
+      ],
+      [
+        "swd/_ctl0.q0",
+        1
+      ],
+      [
+        "swd/_ctl0.q1",
+        1
+      ]
+    ],
+    "tracks": 1,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "swd",
+      "rx2_shifter": null,
+      "rx_shifter": "swd/bits",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 14,
+    "bit_sink_edges": 15,
+    "cells": [
+      2,
+      3,
+      7,
+      8,
+      9,
+      12
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "receive5": {
+        "args": {},
+        "returns": "writer"
+      },
+      "receive6": {
+        "args": {},
+        "returns": "writer"
+      },
+      "receive8": {
+        "args": {},
+        "returns": "writer"
+      },
+      "send1": {
+        "args": {
+          "value": "value"
+        },
+        "returns": null
+      },
+      "send8": {
+        "args": {
+          "value": "value"
+        },
+        "returns": null
+      }
+    },
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "swd",
+    "source": "examples/swd.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "swd/clock.fall",
+        2
+      ],
+      [
+        "swd/_ctl0.q0",
+        1
+      ],
+      [
+        "swd/_ctl0.q1",
+        1
+      ]
+    ],
+    "tracks": 1,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "swd",
+      "rx2_shifter": null,
+      "rx_shifter": "swd/bits",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 8,
+    "bit_sink_edges": 12,
+    "cells": [
+      0,
+      2,
+      3,
+      7,
+      8,
+      9,
+      12
+    ],
+    "declared_streams": {
+      "commands": {
+        "port": "reader"
+      },
+      "scan_codes": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 2,
+      "timer": 1
+    },
+    "program": "ps2_host",
+    "source": "examples/ps2_host.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "ps2_host/_logic0.q0",
+        2
+      ],
+      [
+        "ps2_host/cmd.active",
+        2
+      ],
+      [
+        "ps2_host/inhibit.tick",
+        2
+      ]
+    ],
+    "tracks": 4,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "ps2_host",
+      "rx2_shifter": null,
+      "rx_shifter": "ps2_host/receiver",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "ps2_host/cmd",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 8,
+    "bit_sink_edges": 12,
+    "cells": [
+      0,
+      2,
+      3,
+      7,
+      8,
+      9,
+      12
+    ],
+    "declared_streams": {
+      "commands": {
+        "port": "reader"
+      },
+      "scan_codes": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 2,
+      "shifter": 2,
+      "timer": 1
+    },
+    "program": "ps2_host",
+    "source": "examples/ps2_host.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "ps2_host/_logic0.q0",
+        2
+      ],
+      [
+        "ps2_host/cmd.active",
+        2
+      ],
+      [
+        "ps2_host/inhibit.tick",
+        2
+      ]
+    ],
+    "tracks": 4,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "ps2_host",
+      "rx2_shifter": null,
+      "rx_shifter": "ps2_host/receiver",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "ps2_host/cmd",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 6,
+    "bit_sink_edges": 9,
+    "cells": [
+      1,
+      2,
+      7,
+      8
+    ],
+    "declared_streams": {
+      "packets": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 3,
+    "max_hops": 0,
+    "pe_counts": {
+      "io": 1,
+      "logic": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "usb_device_rx",
+    "source": "examples/usb_device_rx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "usb_device_rx/dp_rise",
+        3
+      ],
+      [
+        "usb_device_rx/dp",
+        2
+      ],
+      [
+        "usb_device_rx/_logic0.q0",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "usb_device_rx",
+      "rx2_shifter": null,
+      "rx_shifter": "usb_device_rx/rx",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 6,
+    "bit_sink_edges": 9,
+    "cells": [
+      1,
+      2,
+      7,
+      8
+    ],
+    "declared_streams": {
+      "packets": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 3,
+    "max_hops": 0,
+    "pe_counts": {
+      "io": 1,
+      "logic": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "usb_device_rx",
+    "source": "examples/usb_device_rx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "usb_device_rx/dp_rise",
+        3
+      ],
+      [
+        "usb_device_rx/dp",
+        2
+      ],
+      [
+        "usb_device_rx/_logic0.q0",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "usb_device_rx",
+      "rx2_shifter": null,
+      "rx_shifter": "usb_device_rx/rx",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 21,
+    "bit_sink_edges": 37,
+    "cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "declared_streams": {
+      "packets": {
+        "port": "writer"
+      },
+      "reply": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 6,
+    "max_hops": 1,
+    "pe_counts": {
+      "crc": 1,
+      "io": 2,
+      "logic": 3,
+      "shifter": 2,
+      "timer": 5
+    },
+    "program": "usb_device",
+    "source": "examples/usb_device.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "usb_device/turn.tick",
+        6
+      ],
+      [
+        "usb_device/_logic0.q3",
+        3
+      ],
+      [
+        "usb_device/dp_rise",
+        3
+      ]
+    ],
+    "tracks": 10,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "cmp_mask": 119,
+      "cmp_value": 67,
+      "design": "usb_device",
+      "rx2_shifter": null,
+      "rx_shifter": "usb_device/rx",
+      "tap": "rx",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "usb_device/tx",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 21,
+    "bit_sink_edges": 37,
+    "cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "declared_streams": {
+      "packets": {
+        "port": "writer"
+      },
+      "reply": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 6,
+    "max_hops": 1,
+    "pe_counts": {
+      "crc": 1,
+      "io": 2,
+      "logic": 3,
+      "shifter": 2,
+      "timer": 5
+    },
+    "program": "usb_device",
+    "source": "examples/usb_device.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "usb_device/turn.tick",
+        6
+      ],
+      [
+        "usb_device/_logic0.q3",
+        3
+      ],
+      [
+        "usb_device/dp_rise",
+        3
+      ]
+    ],
+    "tracks": 10,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "cmp_mask": 119,
+      "cmp_value": 67,
+      "design": "usb_device",
+      "rx2_shifter": null,
+      "rx_shifter": "usb_device/rx",
+      "tap": "rx",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "usb_device/tx",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 12,
+    "bit_sink_edges": 15,
+    "cells": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      11,
+      13
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "transmit": {
+        "args": {},
+        "returns": null
+      }
+    },
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "crc": 1,
+      "io": 1,
+      "logic": 1,
+      "shifter": 1,
+      "timer": 4
+    },
+    "program": "ethernet_tx_coded",
+    "source": "examples/ethernet_tx_coded.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "ethernet_tx_coded/bits.stop",
+        2
+      ],
+      [
+        "ethernet_tx_coded/half_bit.tick",
+        2
+      ],
+      [
+        "ethernet_tx_coded/tail.tick",
+        2
+      ]
+    ],
+    "tracks": 1,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "ethernet_tx_coded",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "ethernet_tx_coded/bits"
+    }
+  },
+  {
+    "bit_nets": 12,
+    "bit_sink_edges": 15,
+    "cells": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      11,
+      13
+    ],
+    "declared_streams": {},
+    "evidence": "compiler architecture model only",
+    "functions": {
+      "transmit": {
+        "args": {},
+        "returns": null
+      }
+    },
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "crc": 1,
+      "io": 1,
+      "logic": 1,
+      "shifter": 1,
+      "timer": 4
+    },
+    "program": "ethernet_tx_coded",
+    "source": "examples/ethernet_tx_coded.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "ethernet_tx_coded/bits.stop",
+        2
+      ],
+      [
+        "ethernet_tx_coded/half_bit.tick",
+        2
+      ],
+      [
+        "ethernet_tx_coded/tail.tick",
+        2
+      ]
+    ],
+    "tracks": 1,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "ethernet_tx_coded",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "ethernet_tx_coded/bits"
+    }
+  },
+  {
+    "bit_nets": 6,
+    "bit_sink_edges": 11,
+    "cells": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "declared_streams": {
+      "frames": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 4,
+    "max_hops": 0,
+    "pe_counts": {
+      "crc": 1,
+      "io": 2,
+      "logic": 1,
+      "shifter": 1,
+      "timer": 2
+    },
+    "program": "ethernet_rx",
+    "source": "examples/ethernet_rx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "ethernet_rx/rd_p_rise",
+        4
+      ],
+      [
+        "ethernet_rx/gap.tick",
+        2
+      ],
+      [
+        "ethernet_rx/rx.stop",
+        2
+      ]
+    ],
+    "tracks": 0,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "ethernet_rx",
+      "rx2_shifter": null,
+      "rx_shifter": "ethernet_rx/rx",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 6,
+    "bit_sink_edges": 11,
+    "cells": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "declared_streams": {
+      "frames": {
+        "port": "writer"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 4,
+    "max_hops": 0,
+    "pe_counts": {
+      "crc": 1,
+      "io": 2,
+      "logic": 1,
+      "shifter": 1,
+      "timer": 2
+    },
+    "program": "ethernet_rx",
+    "source": "examples/ethernet_rx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "ethernet_rx/rd_p_rise",
+        4
+      ],
+      [
+        "ethernet_rx/gap.tick",
+        2
+      ],
+      [
+        "ethernet_rx/rx.stop",
+        2
+      ]
+    ],
+    "tracks": 0,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "ethernet_rx",
+      "rx2_shifter": null,
+      "rx_shifter": "ethernet_rx/rx",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 8,
+    "bit_sink_edges": 16,
+    "cells": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      8,
+      9,
+      14
+    ],
+    "declared_streams": {
+      "_parallel_capture_d0": {
+        "port": "writer"
+      },
+      "_parallel_capture_d1": {
+        "cell": 0,
+        "port": "host"
+      },
+      "_parallel_capture_d23": {
+        "cell": 5,
+        "port": "host"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 7,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 1,
+      "shifter": 3,
+      "timer": 2
+    },
+    "program": "sd_bounded_capture",
+    "source": "experiments/heldout/sd_parallel_receive.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "sd_parallel_receive/sd_clk_rise",
+        7
+      ],
+      [
+        "sd_parallel_receive/_parallel_capture_twice.tick",
+        3
+      ],
+      [
+        "sd_parallel_receive/_logic0.q0",
+        1
+      ]
+    ],
+    "tracks": 5,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "sd_parallel_receive",
+      "rx2_shifter": null,
+      "rx_shifter": "sd_parallel_receive/_parallel_capture_lane0",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 8,
+    "bit_sink_edges": 16,
+    "cells": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      8,
+      9,
+      14
+    ],
+    "declared_streams": {
+      "_parallel_capture_d0": {
+        "port": "writer"
+      },
+      "_parallel_capture_d1": {
+        "port": "writer2"
+      },
+      "_parallel_capture_d23": {
+        "cell": 5,
+        "port": "host"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 7,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 2,
+      "logic": 1,
+      "shifter": 3,
+      "timer": 2
+    },
+    "program": "sd_bounded_capture",
+    "source": "experiments/heldout/sd_parallel_receive.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "sd_parallel_receive/sd_clk_rise",
+        7
+      ],
+      [
+        "sd_parallel_receive/_parallel_capture_twice.tick",
+        3
+      ],
+      [
+        "sd_parallel_receive/_logic0.q0",
+        1
+      ]
+    ],
+    "tracks": 5,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "sd_parallel_receive",
+      "rx2_shifter": "sd_parallel_receive/_parallel_capture_lane1",
+      "rx_shifter": "sd_parallel_receive/_parallel_capture_lane0",
+      "tx2_shifter": null,
+      "tx_shifter": null,
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 2,
+    "bit_sink_edges": 3,
+    "cells": [
+      2,
+      7,
+      8
+    ],
+    "declared_streams": {
+      "waveform": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 0,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "hdmi_cec_header_tx",
+    "source": "experiments/heldout/cec_header_tx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "cec_header_tx/slot.tick",
+        2
+      ],
+      [
+        "cec_header_tx/bits.out",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "cec_header_tx",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "cec_header_tx/bits"
+    }
+  },
+  {
+    "bit_nets": 2,
+    "bit_sink_edges": 3,
+    "cells": [
+      2,
+      7,
+      8
+    ],
+    "declared_streams": {
+      "waveform": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 0,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "hdmi_cec_header_tx",
+    "source": "experiments/heldout/cec_header_tx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "cec_header_tx/slot.tick",
+        2
+      ],
+      [
+        "cec_header_tx/bits.out",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "cec_header_tx",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "cec_header_tx/bits"
+    }
+  },
+  {
+    "bit_nets": 2,
+    "bit_sink_edges": 3,
+    "cells": [
+      2,
+      7,
+      8
+    ],
+    "declared_streams": {
+      "waveform": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 0,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "qi_biphase_tx",
+    "source": "experiments/heldout/qi_biphase_tx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "qi_biphase_tx/half.tick",
+        2
+      ],
+      [
+        "qi_biphase_tx/bits.out",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "qi_biphase_tx",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "qi_biphase_tx/bits"
+    }
+  },
+  {
+    "bit_nets": 2,
+    "bit_sink_edges": 3,
+    "cells": [
+      2,
+      7,
+      8
+    ],
+    "declared_streams": {
+      "waveform": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 0,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "qi_biphase_tx",
+    "source": "experiments/heldout/qi_biphase_tx.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "qi_biphase_tx/half.tick",
+        2
+      ],
+      [
+        "qi_biphase_tx/bits.out",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "qi_biphase_tx",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "qi_biphase_tx/bits"
+    }
+  },
+  {
+    "bit_nets": 3,
+    "bit_sink_edges": 4,
+    "cells": [
+      2,
+      6,
+      7,
+      13
+    ],
+    "declared_streams": {
+      "frames": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 0,
+    "pe_counts": {
+      "crc": 1,
+      "io": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "can_window",
+    "source": "experiments/heldout/can_window.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "can_window/step.tick",
+        2
+      ],
+      [
+        "can_window/bits.out",
+        1
+      ],
+      [
+        "can_window/bits.stop",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "can_window",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "can_window/bits"
+    }
+  },
+  {
+    "bit_nets": 3,
+    "bit_sink_edges": 4,
+    "cells": [
+      2,
+      6,
+      7,
+      13
+    ],
+    "declared_streams": {
+      "frames": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 0,
+    "pe_counts": {
+      "crc": 1,
+      "io": 1,
+      "shifter": 1,
+      "timer": 1
+    },
+    "program": "can_window",
+    "source": "experiments/heldout/can_window.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "can_window/step.tick",
+        2
+      ],
+      [
+        "can_window/bits.out",
+        1
+      ],
+      [
+        "can_window/bits.stop",
+        1
+      ]
+    ],
+    "tracks": 0,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "can_window",
+      "rx2_shifter": null,
+      "rx_shifter": null,
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "can_window/bits"
+    }
+  },
+  {
+    "bit_nets": 12,
+    "bit_sink_edges": 14,
+    "cells": [
+      0,
+      2,
+      5,
+      7,
+      8,
+      10,
+      13
+    ],
+    "declared_streams": {
+      "recv0": {
+        "port": "writer"
+      },
+      "recv1": {
+        "cell": 0,
+        "port": "host"
+      },
+      "send": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 3,
+      "timer": 3
+    },
+    "program": "synthetic_2rx_1tx",
+    "source": "experiments/arch_study/programs/streams_rx2.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "streams_rx2/rx0_fall",
+        2
+      ],
+      [
+        "streams_rx2/rx1_fall",
+        2
+      ],
+      [
+        "streams_rx2/bit0.tick",
+        1
+      ]
+    ],
+    "tracks": 6,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "streams_rx2",
+      "rx2_shifter": null,
+      "rx_shifter": "streams_rx2/receiver0",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "streams_rx2/sender",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 12,
+    "bit_sink_edges": 14,
+    "cells": [
+      0,
+      2,
+      5,
+      7,
+      8,
+      10,
+      13
+    ],
+    "declared_streams": {
+      "recv0": {
+        "port": "writer"
+      },
+      "recv1": {
+        "port": "writer2"
+      },
+      "send": {
+        "port": "reader"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 3,
+      "timer": 3
+    },
+    "program": "synthetic_2rx_1tx",
+    "source": "experiments/arch_study/programs/streams_rx2.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "streams_rx2/rx0_fall",
+        2
+      ],
+      [
+        "streams_rx2/rx1_fall",
+        2
+      ],
+      [
+        "streams_rx2/bit0.tick",
+        1
+      ]
+    ],
+    "tracks": 6,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "streams_rx2",
+      "rx2_shifter": "streams_rx2/receiver1",
+      "rx_shifter": "streams_rx2/receiver0",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "streams_rx2/sender",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 12,
+    "bit_sink_edges": 13,
+    "cells": [
+      0,
+      2,
+      5,
+      7,
+      8,
+      11,
+      13
+    ],
+    "declared_streams": {
+      "recv": {
+        "port": "writer"
+      },
+      "send0": {
+        "port": "reader"
+      },
+      "send1": {
+        "cell": 5,
+        "port": "held"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 3,
+      "timer": 3
+    },
+    "program": "synthetic_1rx_2tx",
+    "source": "experiments/arch_study/programs/streams_tx2.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "streams_tx2/rx_fall",
+        2
+      ],
+      [
+        "streams_tx2/bit0.tick",
+        1
+      ],
+      [
+        "streams_tx2/bit1.tick",
+        1
+      ]
+    ],
+    "tracks": 5,
+    "variant": "one_shared_pair",
+    "word_routes": {
+      "design": "streams_tx2",
+      "rx2_shifter": null,
+      "rx_shifter": "streams_tx2/receiver",
+      "tx": "reader",
+      "tx2_shifter": null,
+      "tx_shifter": "streams_tx2/sender0",
+      "writer": "rx"
+    }
+  },
+  {
+    "bit_nets": 12,
+    "bit_sink_edges": 13,
+    "cells": [
+      0,
+      2,
+      5,
+      7,
+      8,
+      11,
+      13
+    ],
+    "declared_streams": {
+      "recv": {
+        "port": "writer"
+      },
+      "send0": {
+        "port": "reader"
+      },
+      "send1": {
+        "port": "reader2"
+      }
+    },
+    "evidence": "compiler architecture model only",
+    "functions": {},
+    "max_bit_fanout": 2,
+    "max_hops": 1,
+    "pe_counts": {
+      "io": 1,
+      "shifter": 3,
+      "timer": 3
+    },
+    "program": "synthetic_1rx_2tx",
+    "source": "experiments/arch_study/programs/streams_tx2.spt",
+    "status": "mapped",
+    "top_fanouts": [
+      [
+        "streams_tx2/rx_fall",
+        2
+      ],
+      [
+        "streams_tx2/bit0.tick",
+        1
+      ],
+      [
+        "streams_tx2/bit1.tick",
+        1
+      ]
+    ],
+    "tracks": 5,
+    "variant": "two_shared_pairs_model",
+    "word_routes": {
+      "design": "streams_tx2",
+      "rx2_shifter": null,
+      "rx_shifter": "streams_tx2/receiver",
+      "tx": "reader",
+      "tx2_shifter": "streams_tx2/sender1",
+      "tx_shifter": "streams_tx2/sender0",
+      "writer": "rx"
+    }
+  }
+]

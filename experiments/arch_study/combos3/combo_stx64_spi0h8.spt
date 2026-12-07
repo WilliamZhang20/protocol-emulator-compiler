@@ -1,0 +1,57 @@
+// Held-out: combo_stx64_spi0h8 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 64 cycles
+const u0_MID = 32 cycles
+pin u0_tx: out = u0_sender.out
+timer u0_tx_bit { every: u0_BIT, first: u0_BIT, pulse, run: u0_sender.busy until u0_sender.done }
+shifter u0_sender { frame: [0, data(8, lsb_first), even, 1], idle: 1, shift: u0_tx_bit.tick }
+export stream u0_send: host -> u0_sender
+const HALF = 8 cycles
+
+pin cs: out = cs_n
+pin sck: out = sck_clock.out
+pin mosi: out = bits.out
+pin miso: in
+
+event begin, finish
+
+reg selected = begin || (selected && !cs_off.tick)
+reg cs_n init 1 = !selected
+
+counter sent { count: bits.word, clear: begin }
+reg open = begin || (open && !(sent.at_least && bits.busy))
+
+timer sck_clock { every: HALF, run: bits.busy until bits.done }
+timer cs_off { every: HALF, pulse, run: finish until cs_off.tick }
+timer gap { every: 4 cycles, pulse, run: cs_off.tick until gap.tick }
+
+shifter bits {
+    frame: [data(8, msb_first)],
+    start: open,
+    shift: sck_clock.fall,
+    sample: miso at sck_clock.rise,
+}
+
+export fn transfer(data: bytes via bits) -> bytes via bits {
+    sent.limit = data.len - 1
+    fire begin
+    repeat data.len { wait bits.word }
+    fire finish
+    wait cs_off.tick
+    wait gap.tick
+}
+
+always "SCK only moves while CS is low" { sck.changed implies cs == 0 }
+
+test "u0_ sends" {
+    attach serial_device(from_chip: u0_tx, to_chip: u0_tx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    u0_send.write([0x0F, 0x85])
+    expect u0_dev.read(2) == [0x0F, 0x85]
+}
+
+test "exchanges bytes with a mode 0 device" {
+    attach spi_device(cs: cs, sck: sck, mosi: mosi, miso: miso, mode: 0, replies: [0x26, 0xBE]) as device
+    expect transfer([0x59, 0xEF]) == [0x26, 0xBE]
+    expect device.read(2) == [0x59, 0xEF]
+}

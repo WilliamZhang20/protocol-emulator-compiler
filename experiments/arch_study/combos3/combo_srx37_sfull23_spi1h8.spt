@@ -1,0 +1,88 @@
+// Held-out: combo_srx37_sfull23_spi1h8 (generated, heldout/combo_family.py)
+clock 50 MHz
+
+const u0_BIT = 37 cycles
+const u0_MID = 18 cycles
+pin u0_rx: in
+timer u0_rx_bit { every: u0_BIT, first: u0_MID, pulse, run: u0_rx.fall until u0_receiver.done }
+shifter u0_receiver { frame: [0, data(8, lsb_first), even, 1], start: u0_rx.fall, shift: u0_rx_bit.tick, sample: u0_rx at u0_rx_bit.tick }
+export stream u0_recv: u0_receiver -> host
+const u1_BIT = 23 cycles
+const u1_MID = 11 cycles
+pin u1_tx: out = u1_sender.out
+timer u1_tx_bit { every: u1_BIT, first: u1_BIT, pulse, run: u1_sender.busy until u1_sender.done }
+shifter u1_sender { frame: [0, data(8, lsb_first), 1], idle: 1, shift: u1_tx_bit.tick }
+export stream u1_send: host -> u1_sender
+pin u1_rx: in
+timer u1_rx_bit { every: u1_BIT, first: u1_MID, pulse, run: u1_rx.fall until u1_receiver.done }
+shifter u1_receiver { frame: [0, data(8, lsb_first), 1], start: u1_rx.fall, shift: u1_rx_bit.tick, sample: u1_rx at u1_rx_bit.tick }
+export stream u1_recv: u1_receiver -> host
+const HALF = 8 cycles
+
+pin cs: out = cs_n
+pin sck: out = sck_clock.out
+pin mosi: out = bits.out
+pin miso: in
+
+event begin, finish
+
+reg selected = begin || (selected && !cs_off.tick)
+reg cs_n init 1 = !selected
+
+counter sent { count: bits.word, clear: begin }
+reg open = begin || (open && !(sent.at_least && bits.busy))
+
+timer sck_clock { every: HALF, run: bits.busy until bits.done }
+timer cs_off { every: HALF, pulse, run: finish until cs_off.tick }
+timer gap { every: 4 cycles, pulse, run: cs_off.tick until gap.tick }
+
+shifter bits {
+    frame: [data(8, msb_first)],
+    lead,
+    end_on_sample,
+    start: open,
+    shift: sck_clock.rise,
+    sample: miso at sck_clock.fall,
+}
+
+export fn transfer(data: bytes via bits) -> bytes via bits {
+    sent.limit = data.len - 1
+    fire begin
+    repeat data.len { wait bits.word }
+    fire finish
+    wait cs_off.tick
+    wait gap.tick
+}
+
+always "SCK only moves while CS is low" { sck.changed implies cs == 0 }
+
+test "u0_ receives" {
+    attach serial_device(from_chip: u0_rx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    u0_dev.write([0x9C, 0xFB])
+    expect u0_recv.read(2) == [0x9C, 0xFB]
+}
+
+test "u1_ both ways" {
+    attach serial_device(from_chip: u1_tx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u1_send.write([0xFF, 0x22])
+    expect u1_dev.read(2) == [0xFF, 0x22]
+    u1_dev.write([0x22, 0xFF])
+    expect u1_recv.read(2) == [0x22, 0xFF]
+}
+
+test "exchanges bytes with a mode 1 device" {
+    attach spi_device(cs: cs, sck: sck, mosi: mosi, miso: miso, mode: 1, replies: [0x7D, 0x50]) as device
+    expect transfer([0x62, 0x2E]) == [0x7D, 0x50]
+    expect device.read(2) == [0x62, 0x2E]
+}
+
+test "every port at once" {
+    attach serial_device(from_chip: u0_rx, to_chip: u0_rx, bit: u0_BIT, bits: 8, parity: "even") as u0_dev
+    attach serial_device(from_chip: u1_tx, to_chip: u1_rx, bit: u1_BIT, bits: 8, parity: "none") as u1_dev
+    u0_dev.write([0x9E, 0xB6, 0xCC, 0xEE])
+    u1_send.write([0xA3, 0xDA, 0x7F, 0x5F])
+    u1_dev.write([0x5F, 0x7F, 0xDA, 0xA3])
+    expect u0_recv.read(4) == [0x9E, 0xB6, 0xCC, 0xEE]
+    expect u1_dev.read(4) == [0xA3, 0xDA, 0x7F, 0x5F]
+    expect u1_recv.read(4) == [0x5F, 0x7F, 0xDA, 0xA3]
+}
