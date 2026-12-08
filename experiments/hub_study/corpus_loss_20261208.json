@@ -1,0 +1,20 @@
+{
+ "programs": 1029,
+ "mapped_on_chip": 686,
+ "8 switches (chip)": {
+  "routed": 686,
+  "lost": []
+ },
+ "15 corners 3/2/6": {
+  "routed": 686,
+  "lost": []
+ },
+ "15 corners 3/2/8": {
+  "routed": 686,
+  "lost": []
+ },
+ "15 corners 4/2/6": {
+  "routed": 686,
+  "lost": []
+ }
+}
