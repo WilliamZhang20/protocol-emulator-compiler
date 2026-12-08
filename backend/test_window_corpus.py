@@ -2,6 +2,7 @@
 """Check window mapping against the baseline verified during the CIRCT migration."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -14,6 +15,7 @@ FIXTURE = ROOT / 'backend/fixtures/window_mapping_sha256.txt'
 
 
 def main():
+    os.chdir(ROOT)
     expected = {} if '--record' in sys.argv else dict(
         line.split('  ', 1)[::-1] for line in FIXTURE.read_text().splitlines())
     results, changed = {}, []
@@ -22,11 +24,13 @@ def main():
                          if 'target' not in p.relative_to(ROOT / 'examples').parts):
         name = str(source.relative_to(ROOT))
         try:
-            bits, plan, interface, _ = build(target, source)
+            # relative to the root (the cwd, below): a failure's message
+            # quotes the path, and build.py cuts it at 300 characters, so
+            # an absolute path would make the baseline depend on the checkout
+            bits, plan, interface, _ = build(target, source.relative_to(ROOT))
             result = ['ok', bits, plan, interface]
         except (LowerError, MapError) as error:
-            # an error quotes the source path: make the baseline machine-independent
-            result = ['error', error.cls, str(error).replace(str(ROOT) + '/', '')]
+            result = ['error', error.cls, str(error)]
         encoded = json.dumps(result, sort_keys=True, separators=(',', ':')).encode()
         results[name] = hashlib.sha256(encoded).hexdigest()
         if expected and name in expected and results[name] != expected[name]:
