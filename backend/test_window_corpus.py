@@ -25,7 +25,8 @@ def main():
             bits, plan, interface, _ = build(target, source)
             result = ['ok', bits, plan, interface]
         except (LowerError, MapError) as error:
-            result = ['error', error.cls, str(error)]
+            # an error quotes the source path: make the baseline machine-independent
+            result = ['error', error.cls, str(error).replace(str(ROOT) + '/', '')]
         encoded = json.dumps(result, sort_keys=True, separators=(',', ':')).encode()
         results[name] = hashlib.sha256(encoded).hexdigest()
         if expected and name in expected and results[name] != expected[name]:
