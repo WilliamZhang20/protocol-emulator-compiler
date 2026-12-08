@@ -72,21 +72,47 @@ def slot_field(g: int, s: int) -> Field:
     return Field(TOP + 528 + 80 * g + 5 * s, 5)
 
 
-def arrivals(g: int, s: int) -> dict:
-    """code -> the track arriving at switch g that slot s may select."""
+def span(col: int, length: int, step: int) -> int:
+    """Column a track driven at col reaches, `length` switches over in
+    direction step, truncated at the grid edge (FPGA segments are too)."""
+    return min(max(col + step * length, 0), 3)
+
+
+def span(col: int, length: int, step: int) -> int:
+    """Column a track driven at col reaches, `length` switches over in
+    direction step, truncated at the grid edge (FPGA segments are too)."""
+    return min(max(col + step * length, 0), 3)
+
+
+def arrival_codes(g: int, lengths=(1, 1, 1)) -> dict:
+    """code -> ('E'|'W'|'V', track arriving at switch g). Codes come in
+    fixed blocks, as in mesh.v (17-19 E, 20-22 W, 23-24 vertical for the
+    chip's (1, 1, 1)): E tracks from distance d, slot i at 17 + 3 (d - 1)
+    + i; then the W block; then the two vertical tracks. lengths[i] is the
+    span (switches) of horizontal slot i (E slot i, W slot 3 + i)."""
     row, col = divmod(g, 4)
+    far = max(lengths)
     out = {}
-    straight_e = s < 3 or s >= 6
-    straight_w = 3 <= s < 6 or s >= 6
-    if col > 0 and straight_e:
-        for i in range(3):
-            out[17 + i] = ('track', g - 1, i)        # E track i of the west switch
-    if col < 3 and straight_w:
-        for i in range(3):
-            out[20 + i] = ('track', g + 1, 3 + i)    # W track i of the east switch
-    if s >= 10:
-        for i in range(2):
-            out[23 + i] = ('track', g + 4, 6 + i) if row == 0 else ('track', g - 4, 8 + i)
+    for c in range(4):
+        h = 4 * row + c
+        for i, ln in enumerate(lengths):
+            if c < 3 and c < col and span(c, ln, +1) == col:
+                out[17 + 3 * (col - c - 1) + i] = ('E', ('track', h, i))
+            if c > 0 and c > col and span(c, ln, -1) == col:
+                out[17 + 3 * far + 3 * (c - col - 1) + i] = ('W', ('track', h, 3 + i))
+    for i in range(2):
+        out[17 + 6 * far + i] = ('V', ('track', g + 4, 6 + i) if row == 0 else ('track', g - 4, 8 + i))
+    return out
+
+
+def arrivals(g: int, s: int, lengths=(1, 1, 1)) -> dict:
+    """code -> the track arriving at switch g that slot s may select:
+    E slots take E arrivals, W slots W arrivals, N/S slots both (X then Y
+    turns), connection blocks everything."""
+    out = {}
+    for code, (d, n) in arrival_codes(g, lengths).items():
+        if (d == 'E' and (s < 3 or s >= 6)) or (d == 'W' and (3 <= s < 6 or s >= 6)) or (d == 'V' and s >= 10):
+            out[code] = n
     return out
 
 
@@ -116,8 +142,12 @@ def anchor(n) -> str | None:
     return None
 
 
-def build() -> Graph:
-    gr = Graph('mesh_3x5_edgeio_d_sw', IMAGE_BITS)
+def build(lengths=(1, 1, 1)) -> Graph:
+    """lengths: the span (switches) of horizontal track slot i; the chip is
+    (1, 1, 1). Other mixes are study variants: their selector codes are
+    the arrival order and their fields may need 6 bits (no image layout)."""
+    gr = Graph('mesh_3x5_edgeio_d_sw' if tuple(lengths) == (1, 1, 1) else f'switch_grid_L{"".join(map(str, lengths))}',
+               IMAGE_BITS)
     gr.add_node(('const', 0))
     gr.add_node(('const', 1))
     for c in range(CELLS):
@@ -129,7 +159,9 @@ def build() -> Graph:
     for g in range(SWITCHES):
         for s in range(16):
             if slot_exists(g, s):
-                gr.add_node(slot_node(g, s), slot_field(g, s))
+                f = slot_field(g, s)
+                top = max(arrival_codes(g, lengths))
+                gr.add_node(slot_node(g, s), f if top < 32 else Field(f.lo, 6))
     for g in range(SWITCHES):
         for s in range(16):
             if not slot_exists(g, s):
@@ -138,7 +170,7 @@ def build() -> Graph:
             for m in range(4):
                 for k in range(LOCALS):
                     gr.add_edge(('local', win_cell(g, m), k), n, 1 + 4 * m + k)
-            for code, src in arrivals(g, s).items():
+            for code, src in arrivals(g, s, lengths).items():
                 gr.add_edge(src, n, code)
     for c in range(CELLS):
         nb = sink_bits(c)
