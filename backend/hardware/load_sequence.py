@@ -34,6 +34,8 @@ has loaded (the release clears them, so zero words need no write):
            holding register (a host-fed byte): never part of a load.
   crc:     words 0-7 are registers 0-7 (poly, check, lines, shape, gates).
 """
+import json
+from pathlib import Path
 
 CFG = 0x1000
 CTL = 0x2000
@@ -53,6 +55,24 @@ def pe_held_cells(contract):
     n = contract['rows'] * contract['cols']
     return {i: (c['kind'], *PE_HELD[c['kind']])
             for i, c in enumerate(contract['cells'][:n]) if c['kind'] in PE_HELD}
+
+
+# mesh.json params KINDS: two bits per grid cell (architecture.verilog_params)
+KIND_CODES = {2: 'shifter', 3: 'crc'}
+
+
+def pe_held_from_params(params):
+    """The same cells from a program's mesh.json params (KINDS, ROWS, COLS),
+    for a contract this compiler has no definition of (the RTL repo's
+    translated switch-grid programs)."""
+    kinds = int(str(params['KINDS']).split("'d")[-1])
+    n = int(params['ROWS']) * int(params['COLS'])
+    out = {}
+    for i in range(n):
+        kind = KIND_CODES.get(kinds >> (2 * i) & 3)
+        if kind:
+            out[i] = (kind, *PE_HELD[kind])
+    return out
 
 
 def _write(addr, value, what=None):
@@ -76,9 +96,23 @@ def load_sequence(contract, bits, narrow=False):
     the first write holds the mesh and clears the old configuration, so a
     runtime reload does not need a reset."""
     from hardware.architecture import config_bits
-
     lay = contract['layout']
-    nbits = config_bits(contract)
+    return sequence(contract['name'], config_bits(contract), pe_held_cells(contract),
+                    lay['cell_bits'], lay['tile_lsb'], bits, narrow)
+
+
+def load_sequence_from_interface(interface, bits):
+    """The same, from a compiled program's mesh.json alone (its contract,
+    params KINDS/ROWS/COLS/CFG_BITS and 'narrow')."""
+    from hardware.architecture import LAYOUT
+    params = interface['params']
+    if 'CFG_BITS' not in params:
+        raise ValueError(f'{interface["contract"]}: mesh.json params have no CFG_BITS')
+    return sequence(interface['contract'], int(params['CFG_BITS']), pe_held_from_params(params),
+                    LAYOUT['cell_bits'], LAYOUT['tile_lsb'], bits, interface.get('narrow', False))
+
+
+def sequence(name, nbits, held_cells, cell_bits, tile_lsb, bits, narrow=False):
     if bits >> nbits:
         raise ValueError(f'configuration vector is wider than the contract ({nbits} bits)')
     mode = NARROW if narrow else 0       # every CTRL write keeps nibble mode
@@ -94,17 +128,32 @@ def load_sequence(contract, bits, narrow=False):
     load.append({'op': 'poll', 'addr': CTL + STATUS, 'mask': LOADED, 'tries': LOAD_POLLS,
                  'what': 'wait until the mesh reports loaded'})
     held = []
-    for cell, (kind, first_reg, words) in sorted(pe_held_cells(contract).items()):
-        base = cell * lay['cell_bits'] + lay['tile_lsb']
+    for cell, (kind, first_reg, words) in sorted(held_cells.items()):
+        base = cell * cell_bits + tile_lsb
         for w in range(words):
             value = bits >> (base + 16 * w) & 0xffff
             if value:
                 reg = first_reg + w
                 held.append({'cell': cell, 'kind': kind, 'reg': reg, 'value': value})
                 load += param_writes(cell, reg, value, what=f'{kind} cell {cell} register {reg} = 0x{value:04x}')
-    return {'format': FORMAT, 'contract': contract['name'], 'narrow': bool(narrow),
+    return {'format': FORMAT, 'contract': name, 'narrow': bool(narrow),
             'config_bits': nbits, 'pe_held': held, 'load': load,
             'run': [_write(CTL + CTRL, mode | RUN, 'run')]}
+
+
+def read_vector(hex_path):
+    """A $readmemh file of 32-bit words, least significant first."""
+    words = [int(line, 16) for line in Path(hex_path).read_text().split()]
+    return sum(w << (32 * i) for i, w in enumerate(words))
+
+
+def write_for_stem(stem):
+    """STEM.hex + STEM.mesh.json -> STEM.load.json; returns the sequence."""
+    stem = str(stem)
+    interface = json.loads(Path(stem + '.mesh.json').read_text())
+    seq = load_sequence_from_interface(interface, read_vector(stem + '.hex'))
+    Path(stem + '.load.json').write_text(json.dumps(seq, indent=1) + '\n')
+    return seq
 
 
 def replay(seq, write, read):
@@ -123,3 +172,16 @@ def replay(seq, write, read):
                 raise RuntimeError(f'poll 0x{step["addr"]:04x} & 0x{step["mask"]:02x} never set')
         else:
             raise ValueError(f'unknown load op {step["op"]!r}')
+
+
+if __name__ == '__main__':
+    # python3 backend/hardware/load_sequence.py STEM... : STEM.load.json from
+    # STEM.hex and STEM.mesh.json (a compiled folder: pass its *.hex stems).
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    if len(sys.argv) < 2:
+        raise SystemExit('usage: load_sequence.py STEM [STEM ...]   (STEM.hex, STEM.mesh.json -> STEM.load.json)')
+    for arg in sys.argv[1:]:
+        stem = arg[:-len('.hex')] if arg.endswith('.hex') else arg
+        seq = write_for_stem(stem)
+        print(f'  {stem}.load.json: {len(seq["load"])} steps, {len(seq["pe_held"])} PE-held registers')

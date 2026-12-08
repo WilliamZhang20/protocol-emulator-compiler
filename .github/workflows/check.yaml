@@ -55,6 +55,7 @@ jobs:
           python3 backend/test_fabric_map.py
           python3 backend/test_fabric_lower.py
           python3 backend/test_load_sequence.py
+          python3 backend/test_host_firmware.py
       - name: Programs pass at the chip's pins
         env:
           SPATIAL_RTL_DIR: ${{ github.workspace }}/chip-rtl
@@ -65,6 +66,27 @@ jobs:
                    experiments/heldout/constant_sample.spt; do
             target/debug/spatial run --test "$p"
           done
+      - name: The release chip from source (CIRCT -> mesh_3x5_edgeio_d -> its pins)
+        # The default chip above is the pinned window RTL; the chip being
+        # released is edge-io revision D. Compile its gate-level programs from
+        # source through the CIRCT frontend and run them at its pins, loaded
+        # by the chip test's own host; then check each committed program's
+        # load sequence against the writes that test derives from mesh.v.
+        env:
+          CHIP_RELEASE_RTL: 2a67fd22b5f0991168114dea09b935447dff575d   # baseline/c4-3x5, goal-2 release
+        run: |
+          git init -q chip-release
+          git -C chip-release fetch -q --depth=1 https://github.com/WilliamZhang20/protocol-emulator.git "$CHIP_RELEASE_RTL"
+          git -C chip-release checkout -q --detach FETCH_HEAD
+          out=$PWD/target/release-chip && mkdir -p "$out"
+          for pair in i2c_target:i2c_target_rw spi:spi uart:uart usb:usb uart_pair_tx:uart_pair_tx \
+                      uart_pair_rx:uart_pair_rx uart_trio:uart_trio; do
+            (cd backend && python3 build.py mesh_3x5_edgeio_d "../examples/${pair#*:}.spt" "$out/${pair%%:*}.mesh_3x5_edgeio_d")
+          done
+          make -C chip-release/test CHIP_COMPILED="$out" CHIP_CONTRACT=mesh_3x5_edgeio_d \
+               COCOTB_TEST_FILTER=chip_compiled_programs
+          test -s chip-release/test/results.xml && ! grep -q '<failure' chip-release/test/results.xml
+          RTL_ROOT=chip-release python3 backend/test_load_sequence.py
       - name: CAN and SD command components at window-fabric pins
         env:
           RTL_ROOT: ${{ github.workspace }}/chip-rtl

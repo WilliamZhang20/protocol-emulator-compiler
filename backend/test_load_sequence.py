@@ -9,8 +9,12 @@
    equal to the vector and the PE registers equal to the tile words, also
    when a second program is loaded over a first without a reset.
 3. In nibble mode every CTRL write keeps CTRL[3].
-4. With RTL_ROOT set: for every program the RTL repository committed for
-   mesh_3x5_edgeio_d, the sequence writes exactly what the chip test's host
+4. The sequence from a program's mesh.json alone (KINDS, CFG_BITS: for
+   contracts this compiler does not define, such as the RTL repo's
+   translated switch-grid programs) equals the one from the contract.
+5. With RTL_ROOT set: for every program the RTL repository committed in any
+   experiments/grid_fabric/reorg/compiled*/ folder whose mesh.json gives
+   CFG_BITS, the sequence writes exactly what the chip test's host
    (test/cocotb_tests/test_chip.py ChipPort.start) writes, derived here
    independently from src/mesh.v's kind() table.
 """
@@ -23,8 +27,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hardware.architecture import config_bits
 from hardware.edge_targets import edge_io_d
+from hardware.architecture import verilog_params
 from hardware.load_sequence import (CFG, CTL, CTRL, HOLD, NARROW, PARAM, STATUS, LOADED, CLEAR,
-                                    load_sequence, pe_held_cells, replay)
+                                    load_sequence, load_sequence_from_interface, pe_held_cells,
+                                    read_vector, replay)
 
 C = edge_io_d()
 LAY = C['layout']
@@ -134,6 +140,16 @@ def test_narrow():
     assert seq['load'][0].get('link') == 'nibble'
 
 
+def test_from_interface():
+    params = verilog_params(C)
+    assert int(params['CFG_BITS']) == config_bits(C)
+    for narrow in (False, True):
+        interface = {'contract': C['name'], 'params': params, 'narrow': narrow}
+        for seed in (7, 8):
+            bits = synthetic(seed)
+            assert load_sequence_from_interface(interface, bits) == load_sequence(C, bits, narrow)
+
+
 def test_too_wide():
     try:
         load_sequence(C, 1 << config_bits(C))
@@ -169,20 +185,25 @@ def test_rtl_programs():
         print('  skip: RTL_ROOT not set (the RTL repository cross-check)')
         return
     rtl = Path(rtl)
-    hexes = sorted((rtl / 'experiments/grid_fabric/reorg/compiled').glob(f'*.{C["name"]}.hex'))
-    assert hexes, f'no compiled {C["name"]} programs under {rtl}'
+    hexes = sorted((rtl / 'experiments/grid_fabric/reorg').glob('compiled*/*.hex'))
+    checked = {}
     for path in hexes:
-        words = [int(line, 16) for line in path.read_text().split()]
-        bits = sum(w << (32 * i) for i, w in enumerate(words))
         mesh_path = Path(str(path)[:-len('.hex')] + '.mesh.json')
-        mesh = json.loads(mesh_path.read_text()) if mesh_path.exists() else {}
-        seq = load_sequence(C, bits, mesh.get('narrow', False))
+        mesh = json.loads(mesh_path.read_text())
+        if 'CFG_BITS' not in mesh['params']:
+            continue                     # an older contract (no CFG_BITS): not a chip program
+        bits = read_vector(path)
+        seq = load_sequence_from_interface(mesh, bits)
+        if mesh['contract'] == C['name']:
+            assert seq == load_sequence(C, bits, mesh.get('narrow', False)), f'{path.name}: contract path differs'
         cfg, params = chip_test_writes(rtl, bits)
         ours_cfg = [(s['addr'], s['value']) for s in seq['load'] if s['op'] == 'write' and CFG <= s['addr'] < CTL]
         ours_params = sorted((h['cell'], h['reg'], h['value']) for h in seq['pe_held'])
-        assert ours_cfg == cfg, f'{path.name}: configuration bytes differ from test_chip.py'
-        assert ours_params == params, f'{path.name}: PE-held writes differ from test_chip.py'
-    print(f'  {len(hexes)} RTL programs: same writes as test_chip.py')
+        assert ours_cfg == cfg, f'{path.parent.name}/{path.name}: configuration bytes differ from test_chip.py'
+        assert ours_params == params, f'{path.parent.name}/{path.name}: PE-held writes differ from test_chip.py'
+        checked[path.parent.name] = checked.get(path.parent.name, 0) + 1
+    assert checked, f'no chip programs under {rtl}'
+    print('  RTL programs, same writes as test_chip.py: ' + ', '.join(f'{d} {n}' for d, n in sorted(checked.items())))
 
 
 if __name__ == '__main__':
