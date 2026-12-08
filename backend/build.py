@@ -7,6 +7,8 @@ repository's mesh runner (test/cocotb_tests/test_mesh_compiled.py) needs:
   NAME.plan.json  the source's tests (`spatial test-plan`)
   NAME.mesh.json  the mesh parameters and the program's interface: which
                   mesh port each host stream uses
+  NAME.load.json  the host's load sequence (hardware/load_sequence.py):
+                  every host replays it instead of re-deriving the load
 
 Pads are the plan's logical pins, so the plan's peers and wires attach to
 the same numbers the configuration drives.
@@ -17,6 +19,7 @@ from pathlib import Path
 
 from hardware.architecture import verilog_params
 from hardware.chip_pins import PinError, assign_pins, remap_plan
+from hardware.load_sequence import load_sequence
 from lowering.frontend import LowerError, lower, model_ir
 from lowering.parallel import expand, lower_test_plan
 from mapping.router import MapError, compile_designs, hexfile
@@ -134,6 +137,8 @@ def write(contract, source, stem, frontend=FRONTEND):
     Path(stem + '.hex').write_text(hexfile(contract, bits))
     Path(stem + '.plan.json').write_text(json.dumps(p, indent=1) + '\n')
     Path(stem + '.mesh.json').write_text(json.dumps(interface, indent=1) + '\n')
+    seq = load_sequence(contract, bits, interface.get('narrow', False))
+    Path(stem + '.load.json').write_text(json.dumps(seq, indent=1) + '\n')
     return r
 
 

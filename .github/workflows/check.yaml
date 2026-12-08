@@ -54,6 +54,7 @@ jobs:
           python3 experiments/switch_study/test_exact_status.py
           python3 backend/test_fabric_map.py
           python3 backend/test_fabric_lower.py
+          python3 backend/test_load_sequence.py
       - name: Programs pass at the chip's pins
         env:
           SPATIAL_RTL_DIR: ${{ github.workspace }}/chip-rtl

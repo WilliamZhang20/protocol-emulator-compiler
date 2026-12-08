@@ -3,8 +3,8 @@
 //! The flow's Python (standard library only) is embedded in the binary and
 //! unpacked into `target/compiler`, so an installed `spatial` works anywhere:
 //! `python3 build.py` lowers, places, routes, emits and checks the
-//! program for [`CONTRACT`], and writes `NAME.hex`, `NAME.plan.json` and
-//! `NAME.mesh.json`. Tests run at the mesh pins in the RTL's own runner
+//! program for [`CONTRACT`], and writes `NAME.hex`, `NAME.plan.json`,
+//! `NAME.mesh.json` and `NAME.load.json` (the host's load sequence). Tests run at the mesh pins in the RTL's own runner
 //! (`test/Makefile.mesh` at [`RTL_REVISION`]), inside the locked `uv`
 //! environment `sim/` provides (cocotb, `simulator.rs`).
 use crate::{AppResult, project::Project, simulator};
@@ -54,7 +54,7 @@ fn mesh_parameter_flags(params: &serde_json::Value, sim: &str) -> AppResult<Stri
     Ok(result.join(" "))
 }
 
-const FILES: [(&str, &str); 15] = [
+const FILES: [(&str, &str); 16] = [
     ("build.py", include_str!("../../backend/build.py")),
     (
         "hardware/__init__.py",
@@ -83,6 +83,10 @@ const FILES: [(&str, &str); 15] = [
     (
         "hardware/chip_pins.py",
         include_str!("../../backend/hardware/chip_pins.py"),
+    ),
+    (
+        "hardware/load_sequence.py",
+        include_str!("../../backend/hardware/load_sequence.py"),
     ),
     (
         "lowering/__init__.py",

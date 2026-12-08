@@ -658,7 +658,7 @@ fn run() -> AppResult<bool> {
             let out = base.target();
             let project = member(base, &set)?;
             let compiled = fabric_build(&project, &out)?;
-            for ext in ["hex", "plan.json", "mesh.json"] {
+            for ext in ["hex", "plan.json", "mesh.json", "load.json"] {
                 println!(
                     "  wrote  {}",
                     window::suffixed(&compiled.stem, ext).display()
