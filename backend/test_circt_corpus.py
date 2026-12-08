@@ -19,7 +19,13 @@ def main():
                       if 'target' not in p.relative_to(ROOT / 'examples').parts)
     fixture = ROOT / 'backend/fixtures/source_ir_sha256.txt'
     expected = {name: digest for digest, name in (line.split('  ', 1) for line in fixture.read_text().splitlines())}
-    assert set(expected) == {str(p.relative_to(ROOT)) for p in examples}
+    names = {str(p.relative_to(ROOT)) for p in examples}
+    missing, stale = sorted(names - set(expected)), sorted(set(expected) - names)
+    assert not missing and not stale, (
+        f'{fixture.relative_to(ROOT)} is out of step with examples/: '
+        f'no digest for {missing}, digest for a removed example {stale}. Add a new example\'s '
+        'line (sha256 of its verified items/protocols/connections) only after checking its IR.')
+    mismatched = []
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'program.mlir'
         for source in examples:
@@ -29,7 +35,9 @@ def main():
             verified = load_source_ir(os.environ['SPATIAL_CIRCT_LIB'], mlir)
             subset = {key: verified[key] for key in ('items', 'protocols', 'connections')}
             encoded = json.dumps(subset, sort_keys=True, separators=(',', ':')).encode()
-            assert hashlib.sha256(encoded).hexdigest() == expected[str(source.relative_to(ROOT))], source
+            if hashlib.sha256(encoded).hexdigest() != expected[str(source.relative_to(ROOT))]:
+                mismatched.append(str(source.relative_to(ROOT)))
+    assert not mismatched, f'structured source IR changed for {len(mismatched)} examples: {mismatched}'
     if os.environ.get('SPATIAL_CIRCT_LIB'):
         try:
             load_source_ir(os.environ['SPATIAL_CIRCT_LIB'], 'module { invalid }')

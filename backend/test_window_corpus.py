@@ -16,7 +16,7 @@ FIXTURE = ROOT / 'backend/fixtures/window_mapping_sha256.txt'
 def main():
     expected = {} if '--record' in sys.argv else dict(
         line.split('  ', 1)[::-1] for line in FIXTURE.read_text().splitlines())
-    results = {}
+    results, changed = {}, []
     target = contract_named('mesh_3x5_A3H_win')
     for source in sorted(p for p in (ROOT / 'examples').rglob('*.spt')
                          if 'target' not in p.relative_to(ROOT / 'examples').parts):
@@ -28,12 +28,15 @@ def main():
             result = ['error', error.cls, str(error)]
         encoded = json.dumps(result, sort_keys=True, separators=(',', ':')).encode()
         results[name] = hashlib.sha256(encoded).hexdigest()
-        if expected:
-            assert results[name] == expected.get(name), f'{name}: mapping changed'
+        if expected and name in expected and results[name] != expected[name]:
+            changed.append(name)
     if '--record' in sys.argv:
         FIXTURE.write_text(''.join(f'{digest}  {name}\n' for name, digest in results.items()))
     else:
-        assert expected.keys() == results.keys(), 'mapping corpus changed'
+        missing, stale = sorted(results.keys() - expected.keys()), sorted(expected.keys() - results.keys())
+        assert not changed and not missing and not stale, (
+            f'mapping changed for {changed}; no baseline for {missing}; baseline for a removed example '
+            f'{stale} ({FIXTURE.relative_to(ROOT)}: --record rewrites it, only after checking the change)')
     print(f'PASS window mapping baseline for {len(results)} examples')
 
 
