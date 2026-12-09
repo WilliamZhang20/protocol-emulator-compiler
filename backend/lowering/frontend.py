@@ -2097,6 +2097,13 @@ class Lowering:
         if 'run' in f and f['run'] is not None and f['run']['kind'] == 'integer':
             connect[f'{name}.start'] = 1 if _int(f['run'], self.env) else 0
             ports = {k: v for k, v in ports.items() if k != 'timer.run'}     # `run: 1` is the held start
+        elif 'timer.start' not in ports and 'timer.run' not in ports and f.get('run') is None:
+            # No `run` and no start: a free-running timer (free_running()
+            # above counts on it as a time reference), so the held start of
+            # `run: 1`. Left unconnected the start sink reads 0 and the timer
+            # never ran on the chip: a UART bit clock `{ every: BIT, pulse }`
+            # compiled, and its shifter held the start bit (tx stuck at 0).
+            connect[f'{name}.start'] = 1
         if 'timer.resync' in ports:
             # grid_timer mode 3 (resync, no limit): an aux pulse while
             # running moves the next tick `phase` clocks after it. The edge
@@ -2422,7 +2429,19 @@ class Lowering:
             if isinstance(start, str) and start.endswith('.active') and start[:-7] in shifted:
                 t['first'] -= lat['start_to_shift']
             if t['first'] < 1:
-                raise LowerError('hardware', f'{name}: first {t["first"]} after the pin latency correction')
+                hint = ''
+                if isinstance(start, str) and start.endswith('.active') and start[:-7] in shifted:
+                    # A bit clock gated by its shifter's busy restarts each
+                    # frame through `start_to_shift` clocks, so a bit shorter
+                    # than that plus one cannot be timed from the frame start.
+                    # A free-running bit clock with the frame started on its
+                    # tick has no such floor (2 cycles per bit passes at the
+                    # chip's pins; 1 matches bit for bit).
+                    sh = start[:-7]
+                    hint = (f': a bit clock gated by {sh}.busy needs every >= {lat["start_to_shift"] + 1} cycles; '
+                            f'for shorter bits let {name} run free (no `run`) and start the frame on its tick '
+                            f'(`start: {name}.tick` in {sh})')
+                raise LowerError('hardware', f'{name}: first {t["first"]} after the pin latency correction{hint}')
             if t.get('mode') == 3:
                 t['phase'] = t['first']
         self.pin_exact_samples(tiles, connect)

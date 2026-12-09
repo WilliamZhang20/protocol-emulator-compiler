@@ -159,6 +159,33 @@ def static_control(frontend):
     print('PASS static control (A1): LUT machines follow their machines; SWD one clock, I2C three')
 
 
+def free_running_timer(frontend):
+    """A timer with no `run` and no start runs from `run` on (free_running()
+    counts on it): it is lowered with the held start of `run: 1`. Before,
+    its start sink was left at 0, the timer never ticked on the chip, and a
+    UART with a free-running bit clock held its start bit (tx stuck at 0).
+    The tick-aligned form is the fast UART: 2 cycles per bit at the pins."""
+    from build import contract_named, model_ir, plan
+    from lowering.frontend import lower
+    src = '''clock 50 MHz
+const BIT = 2 cycles
+pin tx: out = sender.out
+pin rx: in
+timer tx_bit { every: BIT, pulse }
+shifter sender { frame: [0, data(8), 1], idle: 1, start: tx_bit.tick, shift: tx_bit.tick }
+export stream send: host -> sender
+'''
+    con = contract_named('mesh_3x5_edgeio_d')
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / 'free_uart.spt'
+        f.write_text(src)
+        d = lower(model_ir(frontend, f), 'free_uart', plan(frontend, f)['pins'], con,
+                  static_control=all(c['contexts'] == 1 for c in con['cells']))
+    assert d['connect'].get('tx_bit.start') == 1, f"free-running timer start: {d['connect'].get('tx_bit.start')!r}"
+    assert d['connect'].get('sender.start') == 'tx_bit.tick' and d['connect'].get('sender.shift') == 'tx_bit.tick'
+    print('PASS free-running timer: held start; frame started on its tick')
+
+
 def main():
     frontend = Path(os.environ.get('SPATIAL_FRONTEND', FRONTEND))
     rtl = os.environ.get('RTL_ROOT')
@@ -166,6 +193,7 @@ def main():
     if rtl:
         check_registers(rtl)
     static_control(frontend)
+    free_running_timer(frontend)
     for contract, must in [(test_mesh(), MUST_COMPILE)] + [(c, (MUST_COMPILE_LOGIC - HARDWARE_REFUSED.get(c['name'], set()))
                                                              | (MUST_COMPILE_HOST if c.get('host', {}).get('held_status')
                                                                 else set())
