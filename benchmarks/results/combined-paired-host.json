@@ -1,0 +1,3780 @@
+{
+  "benchmark_commit": "7d35abf",
+  "cpu_reference": "combined-study.json#comparison.fast_cpu",
+  "cpu_bytes_per_second": 1801801.801801802,
+  "spatial": {
+    "previous": {
+      "revisions": {
+        "chip": "d43b023c390dfc47deba42942f5b6a22a32b6878",
+        "compiler": "d5f3f0cb78fe266cbd7e21b25ceb8f4598e3dbbc"
+      },
+      "sha256": {
+        "compare.py": "e3a323530cb20231a83648840f7789a2a20e91362afbc291a20f9be243f1a8bc",
+        "spatial.py": "12fe3cff17fe00fc4749b8ce8bffe06f1c5f37d5a7c39f755281e612fa81d196",
+        "cpu.py": "a80538001259eb4676443bdd75c6a7e8be9a0c88d4a6daa35bed425c7a3bdac2",
+        "paired.py": "64f60ca8a8c18d024bf64a04d85ea87aa9a1d8b99c07fe4bfd7e1170c014cba6",
+        "test_combined.py": "f162e8e300e66a5d7e45a97e706a6c4821d0a5ab4c432e23fd62ab4230ca4c20",
+        "workload.hex": "df7bb4ec138f82cc97aac62a33f1f50a84aa8c2b76a1c4c271c2c0223f75e8d0",
+        "spatial": "f132d4248b7c70ae9f3036b59c71fa198736c8335aa76bde78a5b4268ac2736a",
+        "libspatial_frontend.so": "dc34918fc2060f6c706956bddc6619f7037935e728fce5b7cb7670300913d632"
+      },
+      "cases": [
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 101,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 4,
+            "phase_cycles": 0.25,
+            "seed": 301,
+            "pattern": "random"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 1980198.0198019801,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 495049.50495049503,
+            "uart_rx": 495049.50495049503,
+            "spi_tx": 495049.50495049503,
+            "spi_rx": 495049.50495049503
+          },
+          "delivered": {
+            "uart_tx": 5120,
+            "uart_rx": 5120,
+            "spi_tx": 5120,
+            "spi_rx": 5120
+          },
+          "measured": {
+            "uart_tx": 4096,
+            "uart_rx": 4096,
+            "spi_tx": 4096,
+            "spi_rx": 4096
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 103423,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1024,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 206847,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2048,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 310271,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3072,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 413695,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4096,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 517119,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5120,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 101,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.05,
+            "seed": 301,
+            "pattern": "zero"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 1980198.0198019801,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 495049.50495049503,
+            "uart_rx": 495049.50495049503,
+            "spi_tx": 495049.50495049503,
+            "spi_rx": 495049.50495049503
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 103423,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1024,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 206847,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2048,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 310271,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3072,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 413695,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4096,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 517119,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5120,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 620543,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6144,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 723967,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7168,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 827391,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8192,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 930815,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9216,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 101,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.45,
+            "seed": 301,
+            "pattern": "ones"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 1980198.0198019801,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 495049.50495049503,
+            "uart_rx": 495049.50495049503,
+            "spi_tx": 495049.50495049503,
+            "spi_rx": 495049.50495049503
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 103423,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1024,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 206847,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2048,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 310271,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3072,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 413695,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4096,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 517119,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5120,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 620543,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6144,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 723967,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7168,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 827391,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8192,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 930815,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9216,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 101,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.85,
+            "seed": 301,
+            "pattern": "alternating"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 1980198.0198019801,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 495049.50495049503,
+            "uart_rx": 495049.50495049503,
+            "spi_tx": 495049.50495049503,
+            "spi_rx": 495049.50495049503
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 103423,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1024,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 206847,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2048,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 310271,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3072,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 413695,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4096,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 517119,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5120,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 620543,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6144,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 723967,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7168,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 827391,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8192,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 930815,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9216,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 101,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.25,
+            "seed": 301,
+            "pattern": "random"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 1980198.0198019801,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 495049.50495049503,
+            "uart_rx": 495049.50495049503,
+            "spi_tx": 495049.50495049503,
+            "spi_rx": 495049.50495049503
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 103423,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1024,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 206847,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2048,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 310271,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3072,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 413695,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4096,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 517119,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5120,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 620543,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6144,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 723967,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7168,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 827391,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8192,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 930815,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 0,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9216,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true
+        }
+      ],
+      "payload_bytes_per_second": 1980198.0198019801
+    },
+    "paired_four": {
+      "revisions": {
+        "chip": "d43b023c390dfc47deba42942f5b6a22a32b6878",
+        "compiler": "d5f3f0cb78fe266cbd7e21b25ceb8f4598e3dbbc"
+      },
+      "sha256": {
+        "compare.py": "e3a323530cb20231a83648840f7789a2a20e91362afbc291a20f9be243f1a8bc",
+        "spatial.py": "12fe3cff17fe00fc4749b8ce8bffe06f1c5f37d5a7c39f755281e612fa81d196",
+        "cpu.py": "a80538001259eb4676443bdd75c6a7e8be9a0c88d4a6daa35bed425c7a3bdac2",
+        "paired.py": "64f60ca8a8c18d024bf64a04d85ea87aa9a1d8b99c07fe4bfd7e1170c014cba6",
+        "test_combined.py": "f162e8e300e66a5d7e45a97e706a6c4821d0a5ab4c432e23fd62ab4230ca4c20",
+        "workload.hex": "df7bb4ec138f82cc97aac62a33f1f50a84aa8c2b76a1c4c271c2c0223f75e8d0",
+        "spatial": "f132d4248b7c70ae9f3036b59c71fa198736c8335aa76bde78a5b4268ac2736a",
+        "libspatial_frontend.so": "dc34918fc2060f6c706956bddc6619f7037935e728fce5b7cb7670300913d632"
+      },
+      "cases": [
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 87,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 4,
+            "phase_cycles": 0.25,
+            "seed": 301,
+            "pattern": "random"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2298850.5747126434,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 574712.6436781608,
+            "uart_rx": 574712.6436781608,
+            "spi_tx": 574712.6436781608,
+            "spi_rx": 574712.6436781608
+          },
+          "delivered": {
+            "uart_tx": 5120,
+            "uart_rx": 5120,
+            "spi_tx": 5120,
+            "spi_rx": 5120
+          },
+          "measured": {
+            "uart_tx": 4096,
+            "uart_rx": 4096,
+            "spi_tx": 4096,
+            "spi_rx": 4096
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 89087,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 178175,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 267263,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 356351,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 445439,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 3,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 87,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.05,
+            "seed": 301,
+            "pattern": "zero"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2298850.5747126434,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 574712.6436781608,
+            "uart_rx": 574712.6436781608,
+            "spi_tx": 574712.6436781608,
+            "spi_rx": 574712.6436781608
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 89087,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 178175,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 267263,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 356351,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 445439,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 534527,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 623615,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 712703,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 801791,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 3,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 87,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.45,
+            "seed": 301,
+            "pattern": "ones"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2298850.5747126434,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 574712.6436781608,
+            "uart_rx": 574712.6436781608,
+            "spi_tx": 574712.6436781608,
+            "spi_rx": 574712.6436781608
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 257
+          },
+          "windows": [
+            {
+              "cycle": 89087,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 178175,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 267263,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 356351,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 445439,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 534527,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 623615,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 712703,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 801791,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 3,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 87,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.85,
+            "seed": 301,
+            "pattern": "alternating"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2298850.5747126434,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 574712.6436781608,
+            "uart_rx": 574712.6436781608,
+            "spi_tx": 574712.6436781608,
+            "spi_rx": 574712.6436781608
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 257
+          },
+          "windows": [
+            {
+              "cycle": 89087,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 178175,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 267263,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 356351,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 445439,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 534527,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 623615,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 712703,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 801791,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 3,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 87,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.25,
+            "seed": 301,
+            "pattern": "random"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2298850.5747126434,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 574712.6436781608,
+            "uart_rx": 574712.6436781608,
+            "spi_tx": 574712.6436781608,
+            "spi_rx": 574712.6436781608
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 89087,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1023,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 178175,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2047,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 267263,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3071,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 356351,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4095,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 445439,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5119,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 534527,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6143,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 623615,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7167,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 712703,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8191,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 801791,
+              "backlog": {
+                "uart_tx": 1,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9215,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 3,
+          "host_strobe_low": 1
+        }
+      ],
+      "payload_bytes_per_second": 2298850.5747126434
+    },
+    "paired_three": {
+      "revisions": {
+        "chip": "d43b023c390dfc47deba42942f5b6a22a32b6878",
+        "compiler": "d5f3f0cb78fe266cbd7e21b25ceb8f4598e3dbbc"
+      },
+      "sha256": {
+        "compare.py": "e3a323530cb20231a83648840f7789a2a20e91362afbc291a20f9be243f1a8bc",
+        "spatial.py": "12fe3cff17fe00fc4749b8ce8bffe06f1c5f37d5a7c39f755281e612fa81d196",
+        "cpu.py": "a80538001259eb4676443bdd75c6a7e8be9a0c88d4a6daa35bed425c7a3bdac2",
+        "paired.py": "64f60ca8a8c18d024bf64a04d85ea87aa9a1d8b99c07fe4bfd7e1170c014cba6",
+        "test_combined.py": "f162e8e300e66a5d7e45a97e706a6c4821d0a5ab4c432e23fd62ab4230ca4c20",
+        "workload.hex": "df7bb4ec138f82cc97aac62a33f1f50a84aa8c2b76a1c4c271c2c0223f75e8d0",
+        "spatial": "f132d4248b7c70ae9f3036b59c71fa198736c8335aa76bde78a5b4268ac2736a",
+        "libspatial_frontend.so": "dc34918fc2060f6c706956bddc6619f7037935e728fce5b7cb7670300913d632"
+      },
+      "cases": [
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 69,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 4,
+            "phase_cycles": 0.25,
+            "seed": 301,
+            "pattern": "random"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2898904.551630435,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 724637.6811594203,
+            "uart_rx": 724637.6811594203,
+            "spi_tx": 724637.6811594203,
+            "spi_rx": 724991.508152174
+          },
+          "delivered": {
+            "uart_tx": 5120,
+            "uart_rx": 5120,
+            "spi_tx": 5120,
+            "spi_rx": 5120
+          },
+          "measured": {
+            "uart_tx": 4096,
+            "uart_rx": 4096,
+            "spi_tx": 4096,
+            "spi_rx": 4098
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 257,
+            "spi_rx": 260
+          },
+          "windows": [
+            {
+              "cycle": 70655,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 2
+              },
+              "delivered": {
+                "uart_tx": 1022,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1022
+              }
+            },
+            {
+              "cycle": 141311,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 2
+              },
+              "delivered": {
+                "uart_tx": 2046,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2046
+              }
+            },
+            {
+              "cycle": 211967,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 2,
+                "spi_tx": 0,
+                "spi_rx": 2
+              },
+              "delivered": {
+                "uart_tx": 3070,
+                "uart_rx": 3070,
+                "spi_tx": 3072,
+                "spi_rx": 3070
+              }
+            },
+            {
+              "cycle": 282623,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4094,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 353279,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5118,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 2,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 69,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.05,
+            "seed": 301,
+            "pattern": "zero"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2898550.724637681,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 724637.6811594203,
+            "uart_rx": 724637.6811594203,
+            "spi_tx": 724637.6811594203,
+            "spi_rx": 724637.6811594203
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 70655,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1022,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 141311,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2046,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 211967,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3070,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 282623,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4094,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 353279,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5118,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 423935,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6142,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 494591,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7166,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 565247,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8190,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 635903,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9214,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 2,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 69,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.45,
+            "seed": 301,
+            "pattern": "ones"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2898550.724637681,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 724637.6811594203,
+            "uart_rx": 724637.6811594203,
+            "spi_tx": 724637.6811594203,
+            "spi_rx": 724637.6811594203
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 70655,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1022,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 141311,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2046,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 211967,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3070,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 282623,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4094,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 353279,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5118,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 423935,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6142,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 494591,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7166,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 565247,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8190,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 635903,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9214,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 2,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 69,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.85,
+            "seed": 301,
+            "pattern": "alternating"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2898550.724637681,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 724637.6811594203,
+            "uart_rx": 724637.6811594203,
+            "spi_tx": 724637.6811594203,
+            "spi_rx": 724637.6811594203
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8192,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "windows": [
+            {
+              "cycle": 70655,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 1022,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1024
+              }
+            },
+            {
+              "cycle": 141311,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 2046,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2048
+              }
+            },
+            {
+              "cycle": 211967,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 3070,
+                "uart_rx": 3071,
+                "spi_tx": 3072,
+                "spi_rx": 3072
+              }
+            },
+            {
+              "cycle": 282623,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4094,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 353279,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5118,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 423935,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6142,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 494591,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7166,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 565247,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8190,
+                "uart_rx": 8191,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 635903,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9214,
+                "uart_rx": 9215,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 2,
+          "host_strobe_low": 1
+        },
+        {
+          "status": "pass",
+          "spec": {
+            "workload": "combined",
+            "byte_cycles": 69,
+            "bit_cycles": 6,
+            "spi_half_cycles": 4,
+            "transaction_bytes": 256,
+            "warmup_bytes": 1024,
+            "window_bytes": 1024,
+            "windows": 8,
+            "phase_cycles": 0.25,
+            "seed": 301,
+            "pattern": "random"
+          },
+          "clock_hz": 50000000,
+          "payload_bytes_per_second": 2898639.1813858696,
+          "per_stream_payload_bytes_per_second": {
+            "uart_tx": 724637.6811594203,
+            "uart_rx": 724549.2244112319,
+            "spi_tx": 724637.6811594203,
+            "spi_rx": 724814.5946557971
+          },
+          "delivered": {
+            "uart_tx": 9216,
+            "uart_rx": 9216,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          },
+          "measured": {
+            "uart_tx": 8192,
+            "uart_rx": 8191,
+            "spi_tx": 8192,
+            "spi_rx": 8194
+          },
+          "capacity_bounds": {
+            "uart_tx": 3,
+            "uart_rx": 4,
+            "spi_tx": 518,
+            "spi_rx": 518
+          },
+          "boundary_allowances": {
+            "uart_tx": 1,
+            "uart_rx": 2,
+            "spi_tx": 256,
+            "spi_rx": 256
+          },
+          "global_capacity_bound": 1043,
+          "global_boundary_allowance": 515,
+          "maximum_backlog": {
+            "uart_tx": 3,
+            "uart_rx": 3,
+            "spi_tx": 257,
+            "spi_rx": 260
+          },
+          "windows": [
+            {
+              "cycle": 70655,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 2
+              },
+              "delivered": {
+                "uart_tx": 1022,
+                "uart_rx": 1023,
+                "spi_tx": 1024,
+                "spi_rx": 1022
+              }
+            },
+            {
+              "cycle": 141311,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 2
+              },
+              "delivered": {
+                "uart_tx": 2046,
+                "uart_rx": 2047,
+                "spi_tx": 2048,
+                "spi_rx": 2046
+              }
+            },
+            {
+              "cycle": 211967,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 2,
+                "spi_tx": 0,
+                "spi_rx": 2
+              },
+              "delivered": {
+                "uart_tx": 3070,
+                "uart_rx": 3070,
+                "spi_tx": 3072,
+                "spi_rx": 3070
+              }
+            },
+            {
+              "cycle": 282623,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 4094,
+                "uart_rx": 4095,
+                "spi_tx": 4096,
+                "spi_rx": 4096
+              }
+            },
+            {
+              "cycle": 353279,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 5118,
+                "uart_rx": 5119,
+                "spi_tx": 5120,
+                "spi_rx": 5120
+              }
+            },
+            {
+              "cycle": 423935,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 6142,
+                "uart_rx": 6143,
+                "spi_tx": 6144,
+                "spi_rx": 6144
+              }
+            },
+            {
+              "cycle": 494591,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 1,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 7166,
+                "uart_rx": 7167,
+                "spi_tx": 7168,
+                "spi_rx": 7168
+              }
+            },
+            {
+              "cycle": 565247,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 2,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 8190,
+                "uart_rx": 8190,
+                "spi_tx": 8192,
+                "spi_rx": 8192
+              }
+            },
+            {
+              "cycle": 635903,
+              "backlog": {
+                "uart_tx": 2,
+                "uart_rx": 2,
+                "spi_tx": 0,
+                "spi_rx": 0
+              },
+              "delivered": {
+                "uart_tx": 9214,
+                "uart_rx": 9214,
+                "spi_tx": 9216,
+                "spi_rx": 9216
+              }
+            }
+          ],
+          "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+          "host_mode": "four-bit",
+          "variant": "tuned",
+          "scored": true,
+          "uart_batch": 2,
+          "host_strobe_high": 2,
+          "host_strobe_low": 1
+        }
+      ],
+      "payload_bytes_per_second": 2898550.724637681
+    }
+  },
+  "matched_host_traces": {
+    "previous": {
+      "status": "pass",
+      "spec": {
+        "workload": "combined",
+        "byte_cycles": 101,
+        "bit_cycles": 6,
+        "spi_half_cycles": 4,
+        "transaction_bytes": 256,
+        "warmup_bytes": 256,
+        "window_bytes": 256,
+        "windows": 1,
+        "phase_cycles": 0.25,
+        "seed": 301,
+        "pattern": "random"
+      },
+      "clock_hz": 50000000,
+      "payload_bytes_per_second": 1980198.0198019801,
+      "per_stream_payload_bytes_per_second": {
+        "uart_tx": 495049.50495049503,
+        "uart_rx": 495049.50495049503,
+        "spi_tx": 495049.50495049503,
+        "spi_rx": 495049.50495049503
+      },
+      "delivered": {
+        "uart_tx": 512,
+        "uart_rx": 512,
+        "spi_tx": 512,
+        "spi_rx": 512
+      },
+      "measured": {
+        "uart_tx": 256,
+        "uart_rx": 256,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "capacity_bounds": {
+        "uart_tx": 3,
+        "uart_rx": 4,
+        "spi_tx": 518,
+        "spi_rx": 518
+      },
+      "boundary_allowances": {
+        "uart_tx": 1,
+        "uart_rx": 2,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "global_capacity_bound": 1043,
+      "global_boundary_allowance": 515,
+      "maximum_backlog": {
+        "uart_tx": 3,
+        "uart_rx": 2,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "windows": [
+        {
+          "cycle": 25855,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 0,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 255,
+            "uart_rx": 256,
+            "spi_tx": 256,
+            "spi_rx": 256
+          }
+        },
+        {
+          "cycle": 51711,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 0,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 511,
+            "uart_rx": 512,
+            "spi_tx": 512,
+            "spi_rx": 512
+          }
+        }
+      ],
+      "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+      "host_mode": "four-bit",
+      "variant": "tuned",
+      "scored": false,
+      "host_commands": {
+        "address": 1651,
+        "read reg 25": 1,
+        "nibble": 2585,
+        "write reg 1a": 256,
+        "write reg 1b": 256,
+        "write SRAM": 256,
+        "read reg 23": 256,
+        "read reg 3d": 256,
+        "write reg 02": 8,
+        "write reg 06": 8,
+        "clear": 1,
+        "event": 2,
+        "read reg 01": 69,
+        "read reg 0d": 61,
+        "read SRAM": 256,
+        "read reg 21": 24,
+        "read reg 15": 1,
+        "write reg 0c": 1
+      }
+    },
+    "paired_four": {
+      "status": "pass",
+      "spec": {
+        "workload": "combined",
+        "byte_cycles": 101,
+        "bit_cycles": 6,
+        "spi_half_cycles": 4,
+        "transaction_bytes": 256,
+        "warmup_bytes": 256,
+        "window_bytes": 256,
+        "windows": 1,
+        "phase_cycles": 0.25,
+        "seed": 301,
+        "pattern": "random"
+      },
+      "clock_hz": 50000000,
+      "payload_bytes_per_second": 1980198.0198019801,
+      "per_stream_payload_bytes_per_second": {
+        "uart_tx": 495049.50495049503,
+        "uart_rx": 495049.50495049503,
+        "spi_tx": 495049.50495049503,
+        "spi_rx": 495049.50495049503
+      },
+      "delivered": {
+        "uart_tx": 512,
+        "uart_rx": 512,
+        "spi_tx": 512,
+        "spi_rx": 512
+      },
+      "measured": {
+        "uart_tx": 256,
+        "uart_rx": 256,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "capacity_bounds": {
+        "uart_tx": 3,
+        "uart_rx": 4,
+        "spi_tx": 518,
+        "spi_rx": 518
+      },
+      "boundary_allowances": {
+        "uart_tx": 1,
+        "uart_rx": 2,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "global_capacity_bound": 1043,
+      "global_boundary_allowance": 515,
+      "maximum_backlog": {
+        "uart_tx": 2,
+        "uart_rx": 3,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "windows": [
+        {
+          "cycle": 25855,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 255,
+            "uart_rx": 255,
+            "spi_tx": 256,
+            "spi_rx": 256
+          }
+        },
+        {
+          "cycle": 51711,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 511,
+            "uart_rx": 511,
+            "spi_tx": 512,
+            "spi_rx": 512
+          }
+        }
+      ],
+      "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+      "host_mode": "four-bit",
+      "variant": "tuned",
+      "scored": false,
+      "uart_batch": 2,
+      "host_strobe_high": 3,
+      "host_strobe_low": 1,
+      "host_commands": {
+        "nibble": 2038,
+        "address": 1298,
+        "read reg 23": 256,
+        "read reg 3d": 256,
+        "read reg 25": 1,
+        "write reg 1a": 256,
+        "write reg 1b": 256,
+        "read reg 21": 128,
+        "write SRAM": 256,
+        "write reg 02": 8,
+        "write reg 06": 8,
+        "clear": 1,
+        "event": 2,
+        "read reg 01": 35,
+        "read reg 0d": 34,
+        "read SRAM": 256,
+        "read reg 15": 1,
+        "write reg 0c": 1
+      }
+    }
+  },
+  "longer_offers": [
+    {
+      "status": "candidate_failed",
+      "spec": {
+        "workload": "combined",
+        "byte_cycles": 68,
+        "bit_cycles": 6,
+        "spi_half_cycles": 4,
+        "transaction_bytes": 256,
+        "warmup_bytes": 1024,
+        "window_bytes": 1024,
+        "windows": 16,
+        "phase_cycles": 0.45,
+        "seed": 301,
+        "pattern": "ones"
+      },
+      "reason": "spi_tx: backlog 526 exceeds 518 at 644096",
+      "uart_batch": 2,
+      "host_strobe_high": 2,
+      "host_strobe_low": 1
+    },
+    {
+      "status": "pass",
+      "spec": {
+        "workload": "combined",
+        "byte_cycles": 69,
+        "bit_cycles": 6,
+        "spi_half_cycles": 4,
+        "transaction_bytes": 256,
+        "warmup_bytes": 1024,
+        "window_bytes": 1024,
+        "windows": 16,
+        "phase_cycles": 0.45,
+        "seed": 301,
+        "pattern": "ones"
+      },
+      "clock_hz": 50000000,
+      "payload_bytes_per_second": 2898550.724637681,
+      "per_stream_payload_bytes_per_second": {
+        "uart_tx": 724637.6811594203,
+        "uart_rx": 724637.6811594203,
+        "spi_tx": 724637.6811594203,
+        "spi_rx": 724637.6811594203
+      },
+      "delivered": {
+        "uart_tx": 17408,
+        "uart_rx": 17408,
+        "spi_tx": 17408,
+        "spi_rx": 17408
+      },
+      "measured": {
+        "uart_tx": 16384,
+        "uart_rx": 16384,
+        "spi_tx": 16384,
+        "spi_rx": 16384
+      },
+      "capacity_bounds": {
+        "uart_tx": 3,
+        "uart_rx": 4,
+        "spi_tx": 518,
+        "spi_rx": 518
+      },
+      "boundary_allowances": {
+        "uart_tx": 1,
+        "uart_rx": 2,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "global_capacity_bound": 1043,
+      "global_boundary_allowance": 515,
+      "maximum_backlog": {
+        "uart_tx": 3,
+        "uart_rx": 3,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "windows": [
+        {
+          "cycle": 70655,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 1022,
+            "uart_rx": 1023,
+            "spi_tx": 1024,
+            "spi_rx": 1024
+          }
+        },
+        {
+          "cycle": 141311,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 2046,
+            "uart_rx": 2047,
+            "spi_tx": 2048,
+            "spi_rx": 2048
+          }
+        },
+        {
+          "cycle": 211967,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 3070,
+            "uart_rx": 3071,
+            "spi_tx": 3072,
+            "spi_rx": 3072
+          }
+        },
+        {
+          "cycle": 282623,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 4094,
+            "uart_rx": 4095,
+            "spi_tx": 4096,
+            "spi_rx": 4096
+          }
+        },
+        {
+          "cycle": 353279,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 5118,
+            "uart_rx": 5119,
+            "spi_tx": 5120,
+            "spi_rx": 5120
+          }
+        },
+        {
+          "cycle": 423935,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 6142,
+            "uart_rx": 6143,
+            "spi_tx": 6144,
+            "spi_rx": 6144
+          }
+        },
+        {
+          "cycle": 494591,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 7166,
+            "uart_rx": 7167,
+            "spi_tx": 7168,
+            "spi_rx": 7168
+          }
+        },
+        {
+          "cycle": 565247,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 8190,
+            "uart_rx": 8191,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          }
+        },
+        {
+          "cycle": 635903,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 9214,
+            "uart_rx": 9215,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          }
+        },
+        {
+          "cycle": 706559,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 10238,
+            "uart_rx": 10239,
+            "spi_tx": 10240,
+            "spi_rx": 10240
+          }
+        },
+        {
+          "cycle": 777215,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 11262,
+            "uart_rx": 11263,
+            "spi_tx": 11264,
+            "spi_rx": 11264
+          }
+        },
+        {
+          "cycle": 847871,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 12286,
+            "uart_rx": 12287,
+            "spi_tx": 12288,
+            "spi_rx": 12288
+          }
+        },
+        {
+          "cycle": 918527,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 13310,
+            "uart_rx": 13311,
+            "spi_tx": 13312,
+            "spi_rx": 13312
+          }
+        },
+        {
+          "cycle": 989183,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 14334,
+            "uart_rx": 14335,
+            "spi_tx": 14336,
+            "spi_rx": 14336
+          }
+        },
+        {
+          "cycle": 1059839,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 15358,
+            "uart_rx": 15359,
+            "spi_tx": 15360,
+            "spi_rx": 15360
+          }
+        },
+        {
+          "cycle": 1130495,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 16382,
+            "uart_rx": 16383,
+            "spi_tx": 16384,
+            "spi_rx": 16384
+          }
+        },
+        {
+          "cycle": 1201151,
+          "backlog": {
+            "uart_tx": 2,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 17406,
+            "uart_rx": 17407,
+            "spi_tx": 17408,
+            "spi_rx": 17408
+          }
+        }
+      ],
+      "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+      "host_mode": "four-bit",
+      "variant": "tuned",
+      "scored": true,
+      "uart_batch": 2,
+      "host_strobe_high": 2,
+      "host_strobe_low": 1
+    },
+    {
+      "status": "candidate_failed",
+      "spec": {
+        "workload": "combined",
+        "byte_cycles": 86,
+        "bit_cycles": 6,
+        "spi_half_cycles": 4,
+        "transaction_bytes": 256,
+        "warmup_bytes": 1024,
+        "window_bytes": 1024,
+        "windows": 16,
+        "phase_cycles": 0.45,
+        "seed": 301,
+        "pattern": "ones"
+      },
+      "reason": "spi_tx: backlog 521 exceeds 518 at 792576",
+      "uart_batch": 2,
+      "host_strobe_high": 3,
+      "host_strobe_low": 1
+    },
+    {
+      "status": "pass",
+      "spec": {
+        "workload": "combined",
+        "byte_cycles": 87,
+        "bit_cycles": 6,
+        "spi_half_cycles": 4,
+        "transaction_bytes": 256,
+        "warmup_bytes": 1024,
+        "window_bytes": 1024,
+        "windows": 16,
+        "phase_cycles": 0.45,
+        "seed": 301,
+        "pattern": "ones"
+      },
+      "clock_hz": 50000000,
+      "payload_bytes_per_second": 2298850.5747126434,
+      "per_stream_payload_bytes_per_second": {
+        "uart_tx": 574712.6436781608,
+        "uart_rx": 574712.6436781608,
+        "spi_tx": 574712.6436781608,
+        "spi_rx": 574712.6436781608
+      },
+      "delivered": {
+        "uart_tx": 17408,
+        "uart_rx": 17408,
+        "spi_tx": 17408,
+        "spi_rx": 17408
+      },
+      "measured": {
+        "uart_tx": 16384,
+        "uart_rx": 16384,
+        "spi_tx": 16384,
+        "spi_rx": 16384
+      },
+      "capacity_bounds": {
+        "uart_tx": 3,
+        "uart_rx": 4,
+        "spi_tx": 518,
+        "spi_rx": 518
+      },
+      "boundary_allowances": {
+        "uart_tx": 1,
+        "uart_rx": 2,
+        "spi_tx": 256,
+        "spi_rx": 256
+      },
+      "global_capacity_bound": 1043,
+      "global_boundary_allowance": 515,
+      "maximum_backlog": {
+        "uart_tx": 3,
+        "uart_rx": 3,
+        "spi_tx": 256,
+        "spi_rx": 257
+      },
+      "windows": [
+        {
+          "cycle": 89087,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 1023,
+            "uart_rx": 1023,
+            "spi_tx": 1024,
+            "spi_rx": 1024
+          }
+        },
+        {
+          "cycle": 178175,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 2047,
+            "uart_rx": 2047,
+            "spi_tx": 2048,
+            "spi_rx": 2048
+          }
+        },
+        {
+          "cycle": 267263,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 3071,
+            "uart_rx": 3071,
+            "spi_tx": 3072,
+            "spi_rx": 3072
+          }
+        },
+        {
+          "cycle": 356351,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 4095,
+            "uart_rx": 4095,
+            "spi_tx": 4096,
+            "spi_rx": 4096
+          }
+        },
+        {
+          "cycle": 445439,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 5119,
+            "uart_rx": 5119,
+            "spi_tx": 5120,
+            "spi_rx": 5120
+          }
+        },
+        {
+          "cycle": 534527,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 6143,
+            "uart_rx": 6143,
+            "spi_tx": 6144,
+            "spi_rx": 6144
+          }
+        },
+        {
+          "cycle": 623615,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 7167,
+            "uart_rx": 7167,
+            "spi_tx": 7168,
+            "spi_rx": 7168
+          }
+        },
+        {
+          "cycle": 712703,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 8191,
+            "uart_rx": 8191,
+            "spi_tx": 8192,
+            "spi_rx": 8192
+          }
+        },
+        {
+          "cycle": 801791,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 9215,
+            "uart_rx": 9215,
+            "spi_tx": 9216,
+            "spi_rx": 9216
+          }
+        },
+        {
+          "cycle": 890879,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 10239,
+            "uart_rx": 10239,
+            "spi_tx": 10240,
+            "spi_rx": 10240
+          }
+        },
+        {
+          "cycle": 979967,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 11263,
+            "uart_rx": 11263,
+            "spi_tx": 11264,
+            "spi_rx": 11264
+          }
+        },
+        {
+          "cycle": 1069055,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 12287,
+            "uart_rx": 12287,
+            "spi_tx": 12288,
+            "spi_rx": 12288
+          }
+        },
+        {
+          "cycle": 1158143,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 13311,
+            "uart_rx": 13311,
+            "spi_tx": 13312,
+            "spi_rx": 13312
+          }
+        },
+        {
+          "cycle": 1247231,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 14335,
+            "uart_rx": 14335,
+            "spi_tx": 14336,
+            "spi_rx": 14336
+          }
+        },
+        {
+          "cycle": 1336319,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 15359,
+            "uart_rx": 15359,
+            "spi_tx": 15360,
+            "spi_rx": 15360
+          }
+        },
+        {
+          "cycle": 1425407,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 16383,
+            "uart_rx": 16383,
+            "spi_tx": 16384,
+            "spi_rx": 16384
+          }
+        },
+        {
+          "cycle": 1514495,
+          "backlog": {
+            "uart_tx": 1,
+            "uart_rx": 1,
+            "spi_tx": 0,
+            "spi_rx": 0
+          },
+          "delivered": {
+            "uart_tx": 17407,
+            "uart_rx": 17407,
+            "spi_tx": 17408,
+            "spi_rx": 17408
+          }
+        }
+      ],
+      "qualification": "finite RTL test at assumed 50 MHz; physical timing and area unverified",
+      "host_mode": "four-bit",
+      "variant": "tuned",
+      "scored": true,
+      "uart_batch": 2,
+      "host_strobe_high": 3,
+      "host_strobe_low": 1
+    }
+  ]
+}
